@@ -33,6 +33,17 @@ The earlier `profile_pca.R`/`profile_job.sh` alternative remains in
 
 See [OPT-001](../docs/optimization_OPT001.md) for versions, tests and commands.
 
+## Solver strategy experiments (OPT-002)
+
+- `compare_masuda_solvers.R`: compares cached Cholesky, matrix-free PCG and exact
+  dependency reduction with rotating order and fresh single-threaded R processes.
+- `solver_experiment_worker.R`: one PCA; saves fits, convergence diagnostics,
+  source snapshots and explicit failure status. No silent PCG fallback.
+- `render_solver_report.R`: offline English comparison HTML from measured CSVs.
+
+See [OPT-002](../docs/optimization_OPT002.md) for algorithms, tolerances, versions,
+the incremental ancestor-queue improvement and reproduction commands.
+
 ## Results and reports
 
 - `summarise_eddie.py`: merges and audits downloaded CSVs into comparison tables.

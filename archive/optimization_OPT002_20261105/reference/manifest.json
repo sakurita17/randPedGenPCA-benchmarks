@@ -1,0 +1,95 @@
+{
+  "change_id": "OPT-002",
+  "date": "2026-11-05",
+  "baseline": {
+    "pedigreeTools": "2977ee94e68004d0b046c7c6a50fdf500dc6deb6",
+    "randPedGenPCA": "b12eb49e5ecab86ebebd2c0c41f9f698415b5c1b"
+  },
+  "reference_files": [
+    {
+      "component": "pedigreeTools",
+      "file": "DESCRIPTION",
+      "sha256": "bd7adaa497d1d1a8f7fa8b9de2bf8dbcf81671bd909f2e054293c1de38059c25"
+    },
+    {
+      "component": "pedigreeTools",
+      "file": "NAMESPACE",
+      "sha256": "364280786028ac71ef5189ba977006c208141ddd712330bbc27382b83fca26d4"
+    },
+    {
+      "component": "pedigreeTools",
+      "file": "R/utils.R",
+      "sha256": "e3a27762918080976b9475bcce165c0572fcb9daea5d2678a09dbebf98bfabcf"
+    },
+    {
+      "component": "pedigreeTools",
+      "file": "R/pedigreeTools-package.R",
+      "sha256": "fe3a47448dd8bb674af9ade3f8e5a1c7bf31a9cb759901d14da72f5b9733724b"
+    },
+    {
+      "component": "pedigreeTools",
+      "file": "R/pedigree.R",
+      "sha256": "c59bc03e0d02bd688844c052cc09c675a994c169a8f8fc799c24b1fc40563c07"
+    },
+    {
+      "component": "pedigreeTools",
+      "file": "R/AllClass.R",
+      "sha256": "cccf142a4aff10b02bb7b787aedca5249e1921048936f39f666c72ac7be8b0d3"
+    },
+    {
+      "component": "pedigreeTools",
+      "file": "R/RcppExports.R",
+      "sha256": "03371ac3d71c2fac0dbfe25d30070945207a45162e5a9c8a16f39e630bd3c393"
+    },
+    {
+      "component": "pedigreeTools",
+      "file": "R/getASelfing.R",
+      "sha256": "100f49c3a0dd2b65712ce51b0be490e16e72c0f8708ba671251f9b43a25de999"
+    },
+    {
+      "component": "pedigreeTools",
+      "file": "R/genomic.R",
+      "sha256": "7907d441665c4fc7cb377382c3441d3117c9f941e58be31ee32f792d3df52d93"
+    },
+    {
+      "component": "pedigreeTools",
+      "file": "R/metafounders.R",
+      "sha256": "2fe3f416f04c0e35dea8da8efb2030d21539f46bcdcc3e4b527ee4578dc78dcb"
+    },
+    {
+      "component": "randPedGenPCA",
+      "file": "DESCRIPTION",
+      "sha256": "82adf7f820499eba95fae0583ce1f5cfcff5eb194b3cb41642fba37a147ee88a"
+    },
+    {
+      "component": "randPedGenPCA",
+      "file": "NAMESPACE",
+      "sha256": "8ae758bafee589d94b76a444e6c2d8620ff0bf89cc524a21d3093fa848e3c708"
+    },
+    {
+      "component": "randPedGenPCA",
+      "file": "R/plot.R",
+      "sha256": "a539f16af71284b9225c4ef56c877e175c3d2048fb68f666a1ee1ee31ceda5e4"
+    },
+    {
+      "component": "randPedGenPCA",
+      "file": "R/utils.R",
+      "sha256": "9277e3c3f270d443015e8a0c71e6c37e577ee21389b8112d3fb3ae60973f640e"
+    },
+    {
+      "component": "randPedGenPCA",
+      "file": "R/randPedGenPCA-package.R",
+      "sha256": "6ac9aba2b657a9c9d940b943d73e5eef307079f805130d70b5425fd9a029c06a"
+    },
+    {
+      "component": "randPedGenPCA",
+      "file": "R/rhpca.R",
+      "sha256": "c2fcbff2d00e7cb66eeb2fa8a8132ae5507df574a196121b261bdd3cb230d749"
+    },
+    {
+      "component": "randPedGenPCA",
+      "file": "R/hutchH.R",
+      "sha256": "916734b6f68d4974e70bd7757e44e2e3918ef04d10e34bb18e1d32d7ad891b9f"
+    }
+  ]
+}

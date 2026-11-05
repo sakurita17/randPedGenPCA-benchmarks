@@ -91,6 +91,16 @@
         "randPedGenPCA": "b12eb49e5ecab86ebebd2c0c41f9f698415b5c1b"
       },
       "target_size_measurements": "pending"
+    },
+    "OPT-002": {
+      "record": "reports/optimization/OPT002/change_record.json",
+      "guide": "docs/optimization_OPT002.md",
+      "comparison_html": "reports/optimization/OPT002/comparison.html",
+      "candidate_commits": {
+        "pedigreeTools": "4820a1eaffb825c7a5b64f42a1adf0c4d9d4aec6",
+        "randPedGenPCA": "a69bf3ca1bb5b045a36ced0cb5ff54965c5e5f45"
+      },
+      "target_data_measurements": "completed: 3 repetitions x 3 strategies x 2 saved genotype cases; all accuracy checks passed"
     }
   }
 }

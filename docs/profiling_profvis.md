@@ -186,3 +186,9 @@ The checker verifies the native widget/report, successful PCA, finite scores,
 eigenvalue-scaled score convention and, when supplied, comparable previous
 eigenvalues and score coordinates. Use identical inputs, seed, settings and
 scientific code. Profiling observations themselves will vary between runs.
+
+For the three current solver alternatives and their measured comparisons, see
+[OPT-002](optimization_OPT002.md). Optional profiler arguments after the seed are
+`SOLVER TOL MAXITER`, for example `reduced 1e-10 1000`. Source snapshots include
+PCG/reduction helpers and getGx. Use a new output folder for every profile;
+the old baseline profiles must remain unchanged.

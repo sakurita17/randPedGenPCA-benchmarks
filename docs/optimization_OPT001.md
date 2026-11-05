@@ -1,5 +1,9 @@
 # OPT-001: reuse the non-genotyped A-inverse block factorization
 
+This records the OPT-001 reference state. Current solver extensions and installed
+versions are documented in [OPT-002](optimization_OPT002.md). The version examples
+below describe OPT-001, not the newest installed dependency.
+
 Implemented on 5 November 2026. This changes repeated factorization work, not
 the Schur-complement formula, PCA parameters or score scaling.
 

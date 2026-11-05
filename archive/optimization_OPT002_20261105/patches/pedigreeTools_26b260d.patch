@@ -1,0 +1,450 @@
+commit 26b260d6452d473643797597369282acb1e9118c
+Author:     Jaime Ortiz <79160277+sakurita17@users.noreply.github.com>
+AuthorDate: Thu Nov 5 11:32:52 2026 +0000
+Commit:     Jaime Ortiz <79160277+sakurita17@users.noreply.github.com>
+CommitDate: Thu Nov 5 11:32:52 2026 +0000
+
+    Add matrix-free PCG and exact dependency reduction solvers
+
+diff --git a/CHANGELOG b/CHANGELOG
+index aba5b81..b51aa25 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -1,3 +1,10 @@
++version 0.2.0.9002 (2026-11-05)
++OPT-002: compare cached Cholesky, matrix-free Jacobi-PCG and exact dependency
++closure of the pedigree inverse factor followed by a reduced cached solve.
++Record PCG true residuals/iterations and reject non-convergence without fallback.
++Add plain solver diagnostics. Correct the oraculumLi A-product comment; its
++numerical implementation is unchanged. No explicit inverse is formed.
++
+ version 0.2.0.9001 (2026-11-05)
+ OPT-001: prepare and reuse the non-genotyped A-inverse block factorization.
+ Add prepareMasuda() and an optional bound cache argument to getHx().
+diff --git a/DESCRIPTION b/DESCRIPTION
+index 1f12222..a4cc432 100755
+--- a/DESCRIPTION
++++ b/DESCRIPTION
+@@ -1,5 +1,5 @@
+ Package: pedigreeTools
+-Version: 0.2.0.9001
++Version: 0.2.0.9002
+ Date: 2023-08-11
+ Title: Versatile Functions for Working with Pedigrees
+ Author: Ana I. Vazquez, Douglas M. Bates, Paulino Perez-Rodriguez, G. de los Campos, S. Avadhanam & Gregor Gorjanc
+diff --git a/NAMESPACE b/NAMESPACE
+index b9318cd..3c50174 100644
+--- a/NAMESPACE
++++ b/NAMESPACE
+@@ -21,6 +21,7 @@ export(getLInv)
+ export(getT)
+ export(getTInv)
+ export(inbreeding)
++export(masudaDiagnostics)
+ export(ped2DF)
+ export(pedigree)
+ export(prepareMasuda)
+diff --git a/R/masuda-solvers.R b/R/masuda-solvers.R
+new file mode 100644
+index 0000000..cf7e0d5
+--- /dev/null
++++ b/R/masuda-solvers.R
+@@ -0,0 +1,129 @@
++# Exact dependency closure of retained individuals in the inverse factor.
++# For ordinary pedigree factors these dependencies are the parents/ancestors.
++# Rows in K have no entries in columns outside K, so marginalizing the other
++# innovations leaves precision Li[K,K]' Li[K,K], preserving A[genotyped,genotyped].
++masuda_dependency_closure <- function(Li, genotyped) {
++    entries <- summary(methods::as(Matrix::Matrix(Li, sparse = TRUE), "generalMatrix"))
++    off <- entries$i != entries$j & entries$x != 0
++    parents <- split(entries$j[off], entries$i[off])
++    retained <- rep(FALSE, nrow(Li))
++    queue <- match(genotyped, rownames(Li))
++    retained[queue] <- TRUE
++    head <- 1L
++    while (head <= length(queue)) {
++        next_ids <- parents[[as.character(queue[head])]]
++        fresh <- next_ids[!retained[next_ids]]
++        if (length(fresh)) {
++            retained[fresh] <- TRUE
++            queue <- c(queue, fresh)
++        }
++        head <- head + 1L
++    }
++    which(retained)
++}
++
++masuda_vector_norm <- function(x) {
++    scale <- max(abs(x))
++    if (scale == 0) return(0)
++    scale * sqrt(sum((x / scale)^2))
++}
++
++# Independent preconditioned CG for one RHS; true residual verifies convergence.
++# No precision block or explicit inverse is formed. Jacobi is a vector scaling.
++masuda_pcg <- function(apply_B, b, inverse_diagonal, tol, maxiter) {
++    norm_b <- masuda_vector_norm(b)
++    x <- numeric(length(b))
++    if (norm_b == 0) return(list(x = x, iterations = 0L, residual = 0, converged = TRUE))
++    r <- b
++    z <- inverse_diagonal * r
++    p <- z
++    rz <- sum(r * z)
++    residual <- Inf
++    for (iteration in seq_len(maxiter)) {
++        Bp <- as.numeric(apply_B(matrix(p, ncol = 1L)))
++        curvature <- sum(p * Bp)
++        if (!is.finite(curvature) || curvature <= 0 || !is.finite(rz) || rz <= 0) {
++            residual <- masuda_vector_norm(b - as.numeric(apply_B(matrix(x, ncol = 1L)))) / norm_b
++            return(list(x = x, iterations = iteration - 1L, residual = residual,
++                        converged = FALSE, reason = "non-positive curvature or numerical breakdown"))
++        }
++        alpha <- rz / curvature
++        x <- x + alpha * p
++        r <- r - alpha * Bp
++        if (masuda_vector_norm(r) <= tol * norm_b || iteration == maxiter) {
++            r <- b - as.numeric(apply_B(matrix(x, ncol = 1L)))
++            residual <- masuda_vector_norm(r) / norm_b
++            if (is.finite(residual) && residual <= tol)
++                return(list(x = x, iterations = iteration, residual = residual, converged = TRUE))
++            # Reliable restart if a recursive residual understates the true one.
++            z <- inverse_diagonal * r
++            p <- z
++            rz <- sum(r * z)
++            next
++        }
++        z <- inverse_diagonal * r
++        next_rz <- sum(r * z)
++        p <- z + (next_rz / rz) * p
++        rz <- next_rz
++    }
++    list(x = x, iterations = maxiter, residual = residual, converged = FALSE,
++         reason = "iteration limit reached")
++}
++
++solve_masuda <- function(cache, v) {
++    v <- as.matrix(v)
++    if (any(!is.finite(v))) stop("Masuda right-hand side must be finite.", call. = FALSE)
++    if (!ncol(v)) return(v)
++    cache$records$calls <- cache$records$calls + 1L
++    call <- cache$records$calls
++    if (cache$method != "pcg") {
++        result <- as.matrix(Matrix::solve(cache$factor, v))
++        cache$records$history[[call]] <- data.frame(call = call, rhs = seq_len(ncol(v)),
++            iterations = NA_integer_, relative_residual = NA_real_, converged = TRUE)
++        return(result)
++    }
++    apply_B <- function(V) {
++        cache$records$matvec_calls <- cache$records$matvec_calls + 1L
++        Matrix::crossprod(cache$L_non_genotyped, cache$L_non_genotyped %*% V)
++    }
++    result <- matrix(0, nrow(v), ncol(v), dimnames = dimnames(v))
++    history <- list()
++    for (j in seq_len(ncol(v))) {
++        answer <- masuda_pcg(apply_B, v[, j], cache$inverse_diagonal, cache$tol, cache$maxiter)
++        result[, j] <- answer$x
++        history[[j]] <- data.frame(call = call, rhs = j, iterations = answer$iterations,
++                                  relative_residual = answer$residual, converged = answer$converged)
++        cache$records$history[[call]] <- do.call(rbind, history)
++        if (!answer$converged) {
++            condition <- structure(list(message = paste0("PCG did not converge for RHS ", j,
++                ": relative residual ", signif(answer$residual, 4), " (tolerance ", cache$tol,
++                "); ", answer$reason), call = NULL, diagnostics = masudaDiagnostics(cache)),
++                class = c("masuda_convergence_error", "error", "condition"))
++            stop(condition)
++        }
++    }
++    result
++}
++
++#' Inspect a prepared Masuda solver
++#' @param cache A context returned by \code{prepareMasuda}.
++#' @return Plain diagnostic metadata and per-right-hand-side PCG convergence.
++#'   Object sizes describe stored solver components, not peak process RSS.
++#' @export
++masudaDiagnostics <- function(cache) {
++    if (!inherits(cache, "masuda_cache")) stop("Expected a Masuda context.", call. = FALSE)
++    history <- if (length(cache$records$history)) do.call(rbind, cache$records$history) else
++        data.frame(call = integer(), rhs = integer(), iterations = integer(),
++                   relative_residual = numeric(), converged = logical())
++    list(method = cache$method, tolerance = cache$tol, maxiter = cache$maxiter,
++         preconditioner = cache$preconditioner,
++         original_n = nrow(cache$Li), retained_n = nrow(cache$work_Li),
++         original_non_genotyped = length(cache$non_genotyped),
++         system_dimension = length(cache$work_non_genotyped),
++         factorization_count = as.integer(!is.null(cache$factor)),
++         factor_class = class(cache$factor)[1], matvec_calls = cache$records$matvec_calls,
++         factor_bytes = as.numeric(object.size(cache$factor)),
++         matrix_free_factor_bytes = as.numeric(object.size(cache$L_non_genotyped)),
++         preparation_sec = cache$preparation_sec, solve_calls = cache$records$calls,
++         history = history)
++}
+diff --git a/R/utils.R b/R/utils.R
+index 91c6833..90be6d8 100644
+--- a/R/utils.R
++++ b/R/utils.R
+@@ -120,8 +120,8 @@ blockOperation <- function(M, FUN, block_size = 1024L) {
+ 
+ # Implicit linear algebra ------------------------------------------------------
+ 
+-# Implicit A^{-1} X product via the Cholesky factor L of A.
+-# Solves (L L')^{-1} X = L^{-T} (L^{-1} X) without forming A^{-1} explicitly.
++# Implicit A X product when Li = inverse(L), A = L L'.
++# Solves Li' Y = X followed by Li Z = Y, giving Z = A X.
+ # Supports both spam and Matrix sparse formats.
+ # If center = TRUE, columns of X and the result are mean-centered before/after.
+ oraculumLi <- function(Li, X, center = FALSE) {
+@@ -152,13 +152,28 @@ oraculumLi <- function(Li, X, center = FALSE) {
+ #' @param Li Inverse lower relationship factor, with identical row and column
+ #'   individual IDs. Ordinary matrices and Matrix objects are accepted.
+ #' @param genotyped Unique genotyped individual IDs in genotype-row order.
++#' @param method Cached direct solve, matrix-free PCG, or exact dependency
++#'   reduction followed by a cached direct solve.
++#' @param tol Relative true-residual tolerance for PCG.
++#' @param maxiter Maximum PCG iterations per right-hand side.
++#' @param preconditioner Jacobi diagonal scaling or no preconditioning for PCG.
+ #' @return A cache bound to the supplied Li and genotyped IDs. Rebuild it when
+ #'   either changes. No dense relationship matrix or explicit inverse is formed.
+ #' @details The coefficient matrix is the non-genotyped principal block of
+ #'   A inverse, not the corresponding block of A. Its factorization is reused
+ #'   for changing right-hand sides. All-genotyped pedigrees need no factor.
+ #' @export
+-prepareMasuda <- function(Li, genotyped) {
++prepareMasuda <- function(Li, genotyped, method = c("cholesky", "pcg", "reduced"),
++                          tol = 1e-10, maxiter = 1000L,
++                          preconditioner = c("jacobi", "none")) {
++    started <- proc.time()[["elapsed"]]
++    method <- match.arg(method)
++    preconditioner <- match.arg(preconditioner)
++    if (length(tol) != 1L || !is.finite(tol) || tol <= 0 || tol >= 1)
++        stop("tol must be finite and strictly between 0 and 1.", call. = FALSE)
++    if (length(maxiter) != 1L || !is.finite(maxiter) || maxiter < 1 ||
++        maxiter != floor(maxiter) || maxiter > .Machine$integer.max)
++        stop("maxiter must be a positive integer.", call. = FALSE)
+     if (!(is.matrix(Li) || is(Li, "Matrix")) || nrow(Li) != ncol(Li))
+         stop("Li must be a square matrix or Matrix object.", call. = FALSE)
+     all_idx <- rownames(Li)
+@@ -170,9 +185,20 @@ prepareMasuda <- function(Li, genotyped) {
+         !all(genotyped %in% all_idx))
+         stop("genotyped must contain unique IDs present in Li.", call. = FALSE)
+     non_genotyped <- setdiff(all_idx, genotyped)
++    keep <- if (method == "reduced") masuda_dependency_closure(Li, genotyped) else seq_len(nrow(Li))
++    work_Li <- Li[keep, keep, drop = FALSE]
++    work_non_genotyped <- setdiff(rownames(work_Li), genotyped)
+     factor <- NULL
+-    if (length(non_genotyped)) {
+-        Li_non_genotyped <- Li[, non_genotyped, drop = FALSE]
++    L_non_genotyped <- NULL
++    inverse_diagonal <- NULL
++    if (length(work_non_genotyped) && method == "pcg") {
++        L_non_genotyped <- work_Li[, work_non_genotyped, drop = FALSE]
++        diagonal <- as.numeric(Matrix::colSums(L_non_genotyped^2))
++        if (any(!is.finite(diagonal)) || any(diagonal <= 0))
++            stop("PCG requires a positive finite diagonal.", call. = FALSE)
++        inverse_diagonal <- if (preconditioner == "jacobi") 1 / diagonal else rep(1, length(diagonal))
++    } else if (length(work_non_genotyped)) {
++        Li_non_genotyped <- work_Li[, work_non_genotyped, drop = FALSE]
+         Ainv11 <- Matrix::crossprod(Li_non_genotyped)
+         # Match Matrix's sparse symmetric solve: permuted simplicial LDL'.
+         factor <- if (is(Ainv11, "sparseMatrix")) {
+@@ -180,8 +206,15 @@ prepareMasuda <- function(Li, genotyped) {
+                      error = function(e) Matrix::lu(Ainv11, errSing = TRUE))
+         } else Matrix::Cholesky(Ainv11)
+     }
++    records <- new.env(parent = emptyenv())
++    records$calls <- 0L; records$matvec_calls <- 0L; records$history <- list()
+     structure(list(Li = Li, genotyped = genotyped,
+-                   non_genotyped = non_genotyped, factor = factor),
++                   non_genotyped = non_genotyped, factor = factor,
++                   work_Li = work_Li, work_non_genotyped = work_non_genotyped,
++                   L_non_genotyped = L_non_genotyped, inverse_diagonal = inverse_diagonal,
++                   method = method, tol = tol, maxiter = as.integer(maxiter),
++                   preconditioner = preconditioner, records = records,
++                   preparation_sec = proc.time()[["elapsed"]] - started),
+               class = "masuda_cache")
+ }
+ 
+@@ -200,13 +233,14 @@ validate_masuda_cache <- function(cache, Li, genotyped) {
+ implicitMasuda <- function(x, Li, genotyped, masuda = NULL) {
+     if (!is.matrix(x)) x <- as.matrix(x)
+ 
+-    all_idx <- rownames(Li)
+-    non_genotyped <- setdiff(all_idx, genotyped)
+-
+     if (nrow(x) != length(genotyped)) {
+         stop("x must have length(genotyped) rows.")
+     }
+     if (!is.null(masuda)) validate_masuda_cache(masuda, Li, genotyped)
++    if (is.null(masuda)) masuda <- prepareMasuda(Li, genotyped)
++    Li <- masuda$work_Li
++    all_idx <- rownames(Li)
++    non_genotyped <- masuda$work_non_genotyped
+ 
+     sub_matrix <- matrix(
+         0,
+@@ -227,8 +261,7 @@ implicitMasuda <- function(x, Li, genotyped, masuda = NULL) {
+ 
+     # Ainv11 is the non-genotyped block of A inverse. A prepared cache avoids
+     # rebuilding and refactorizing it for each new right-hand side v.
+-    if (is.null(masuda)) masuda <- prepareMasuda(Li, genotyped)
+-    w <- as.matrix(Matrix::solve(masuda$factor, v))
++    w <- solve_masuda(masuda, v)
+ 
+     sub_matrix[,] <- 0
+     sub_matrix[non_genotyped, ] <- w
+diff --git a/man/masudaDiagnostics.Rd b/man/masudaDiagnostics.Rd
+new file mode 100644
+index 0000000..ca27280
+--- /dev/null
++++ b/man/masudaDiagnostics.Rd
+@@ -0,0 +1,18 @@
++% Generated by roxygen2: do not edit by hand
++% Please edit documentation in R/masuda-solvers.R
++\name{masudaDiagnostics}
++\alias{masudaDiagnostics}
++\title{Inspect a prepared Masuda solver}
++\usage{
++masudaDiagnostics(cache)
++}
++\arguments{
++\item{cache}{A context returned by \code{prepareMasuda}.}
++}
++\value{
++Plain diagnostic metadata and per-right-hand-side PCG convergence.
++  Object sizes describe stored solver components, not peak process RSS.
++}
++\description{
++Inspect a prepared Masuda solver
++}
+diff --git a/man/prepareMasuda.Rd b/man/prepareMasuda.Rd
+index b966cbc..5469a9a 100644
+--- a/man/prepareMasuda.Rd
++++ b/man/prepareMasuda.Rd
+@@ -4,13 +4,29 @@
+ \alias{prepareMasuda}
+ \title{Prepare the fixed sparse solve used by the Masuda product}
+ \usage{
+-prepareMasuda(Li, genotyped)
++prepareMasuda(
++  Li,
++  genotyped,
++  method = c("cholesky", "pcg", "reduced"),
++  tol = 1e-10,
++  maxiter = 1000L,
++  preconditioner = c("jacobi", "none")
++)
+ }
+ \arguments{
+ \item{Li}{Inverse lower relationship factor, with identical row and column
+ individual IDs. Ordinary matrices and Matrix objects are accepted.}
+ 
+ \item{genotyped}{Unique genotyped individual IDs in genotype-row order.}
++
++\item{method}{Cached direct solve, matrix-free PCG, or exact dependency
++reduction followed by a cached direct solve.}
++
++\item{tol}{Relative true-residual tolerance for PCG.}
++
++\item{maxiter}{Maximum PCG iterations per right-hand side.}
++
++\item{preconditioner}{Jacobi diagonal scaling or no preconditioning for PCG.}
+ }
+ \value{
+ A cache bound to the supplied Li and genotyped IDs. Rebuild it when
+diff --git a/tests/testthat/test-masuda-solvers.R b/tests/testthat/test-masuda-solvers.R
+new file mode 100644
+index 0000000..c1eaf9b
+--- /dev/null
++++ b/tests/testthat/test-masuda-solvers.R
+@@ -0,0 +1,91 @@
++solver_example <- function() {
++  ped <- pedigree(sire = c(NA,NA,1,1,3,3,1,7,NA),
++                  dam = c(NA,NA,2,2,4,4,2,2,NA), label = as.character(1:9))
++  list(ped = ped, Li = getLInv(ped), genotyped = c("5", "3"))
++}
++
++test_that("all solver strategies preserve the Masuda product", {
++  z <- solver_example()
++  A <- as.matrix(getA(z$ped))
++  inverse <- solve(A[z$genotyped, z$genotyped, drop = FALSE])
++  for (method in c("cholesky", "pcg", "reduced")) {
++    cache <- prepareMasuda(z$Li, z$genotyped, method = method, tol = 1e-12)
++    for (columns in c(1L, 4L)) {
++      x <- matrix(seq_len(2 * columns), 2, dimnames = list(z$genotyped, NULL))
++      expect_equal(as.matrix(pedigreeTools:::implicitMasuda(x, z$Li, z$genotyped, cache)),
++                   inverse %*% x, tolerance = 1e-10)
++    }
++    info <- masudaDiagnostics(cache)
++    expect_true(all(info$history$converged))
++    if (method == "pcg") {
++      expect_null(cache$factor)
++      expect_equal(info$factorization_count, 0L)
++      expect_true(all(info$history$relative_residual <= 1e-12))
++    }
++    if (method == "reduced") {
++      expect_equal(rownames(cache$work_Li), as.character(1:5))
++      expect_equal(info$system_dimension, 3L)
++    }
++  }
++})
++
++test_that("PCG checks true residuals and does not silently fall back", {
++  z <- solver_example()
++  x <- matrix(c(1, 2), 2)
++  cache <- prepareMasuda(z$Li, z$genotyped, method = "pcg", tol = 1e-14, maxiter = 1)
++  expect_error(pedigreeTools:::implicitMasuda(x, z$Li, z$genotyped, cache),
++               class = "masuda_convergence_error")
++  expect_false(all(masudaDiagnostics(cache)$history$converged))
++  expect_null(cache$factor)
++  expect_error(prepareMasuda(z$Li, z$genotyped, tol = 0), "tol")
++  expect_error(prepareMasuda(z$Li, z$genotyped, maxiter = 1.5), "maxiter")
++})
++
++test_that("PCG handles zero RHS and either preconditioner", {
++  z <- solver_example()
++  for (preconditioner in c("jacobi", "none")) {
++    cache <- prepareMasuda(z$Li, z$genotyped, method = "pcg", preconditioner = preconditioner)
++    x <- matrix(0, 2, 3)
++    expect_equal(unname(as.matrix(pedigreeTools:::implicitMasuda(x, z$Li, z$genotyped, cache))),
++                   matrix(0, 2, 3))
++    expect_true(all(masudaDiagnostics(cache)$history$iterations == 0))
++  }
++})
++
++test_that("dependency closure accounts for cycles and dense factors", {
++  z <- solver_example()
++  Li <- as.matrix(z$Li)
++  # An invertible non-triangular factor makes this a general closure test,
++  # rather than relying on generation order or dropping arbitrary animals.
++  Li[1, 9] <- 0.1
++  Li[9, 1] <- 0.05
++  A <- solve(crossprod(Li))
++  cache <- prepareMasuda(Li, z$genotyped, method = "reduced")
++  x <- matrix(1:4, 2)
++  expect_equal(unname(as.matrix(pedigreeTools:::implicitMasuda(x, Li, z$genotyped, cache))),
++               unname(solve(A[z$genotyped, z$genotyped]) %*% x), tolerance = 1e-10)
++  expect_true("9" %in% rownames(cache$work_Li))
++})
++
++test_that("all-genotyped cases and empty RHS avoid unnecessary solves", {
++  z <- solver_example()
++  for (method in c("cholesky", "pcg", "reduced")) {
++    ids <- rownames(z$Li)
++    cache <- prepareMasuda(z$Li, ids, method = method)
++    expect_null(cache$factor)
++    x <- matrix(1:18, 9)
++    expect_equal(as.matrix(pedigreeTools:::implicitMasuda(x, z$Li, ids, cache)),
++                   as.matrix(Matrix::crossprod(z$Li, z$Li %*% x)))
++    cache <- prepareMasuda(z$Li, z$genotyped, method = method)
++    empty <- matrix(numeric(), 2, 0)
++    result <- pedigreeTools:::implicitMasuda(empty, z$Li, z$genotyped, cache)
++    expect_equal(dim(result), c(2L, 0L))
++  }
++})
++
++test_that("oraculumLi is an A product, not an A-inverse product", {
++  z <- solver_example()
++  X <- matrix(1:18, 9, dimnames = list(rownames(z$Li), NULL))
++  expect_equal(as.matrix(pedigreeTools:::oraculumLi(z$Li, X)),
++               as.matrix(getA(z$ped)) %*% X, tolerance = 1e-12)
++})

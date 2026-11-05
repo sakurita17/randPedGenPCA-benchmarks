@@ -1,4 +1,4 @@
-# Rscript validation/profile_profvis.R DATASET PACKAGE_ROOT OUTPUT [CENTER Q L TRACE SEED]
+# Rscript validation/profile_profvis.R DATASET PACKAGE_ROOT OUTPUT [CENTER Q L TRACE SEED SOLVER TOL MAXITER]
 # Profiles one PCA in R and exports the unmodified native profvis HTML widget.
 options(keep.source = TRUE)
 driver <- normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[1]))
@@ -24,6 +24,9 @@ q <- if (length(args) >= 5L) as.integer(args[5]) else 4L
 l <- if (length(args) >= 6L) as.integer(args[6]) else 20L
 trace_vectors <- if (length(args) >= 7L) as.integer(args[7]) else 50L
 seed <- if (length(args) >= 8L) as.integer(args[8]) else 123L
+solver <- if (length(args) >= 9L) match.arg(args[9], c("cholesky", "pcg", "reduced")) else "cholesky"
+solver_tol <- if (length(args) >= 10L) as.numeric(args[10]) else 1e-10
+solver_maxiter <- if (length(args) >= 11L) as.integer(args[11]) else 1000L
 stopifnot(!is.na(center), q >= 0L, l >= 5L,
           trace_vectors == 0L || trace_vectors >= 2L, seed > 0L)
 if (file.exists(output)) stop("Output folder must be new: ", output)
@@ -69,6 +72,7 @@ if (length(dep_files)) {
 writeLines(capture.output(sessionInfo()), file.path(output, "session_info.txt"))
 saveRDS(list(profiler = "profvis", profiler_version = as.character(packageVersion("profvis")),
   dataset = dataset, package_root = package_root, seed = seed, rng_kind = RNGkind(),
+  solver = solver, solver_tol = solver_tol, solver_maxiter = solver_maxiter,
   interval = 0.02, timing = "elapsed", simplify = FALSE, rerun = FALSE,
   threads = Sys.getenv(c("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"))),
   file.path(output, "settings.rds"))
@@ -79,7 +83,8 @@ run_pca <- function() {
   withCallingHandlers({
     state$fit <- pkg$rhpca.pedigree(data$ped, data$M, rho = 5L, q = q, l = l,
       centredH = center, centred = "0.5", epsilon = 0.01,
-      numVectorsTrace = if (trace_vectors == 0L) NULL else trace_vectors)
+      numVectorsTrace = if (trace_vectors == 0L) NULL else trace_vectors,
+      solver = solver, solver_tol = solver_tol, solver_maxiter = solver_maxiter)
     state$completed <- TRUE
   }, warning = function(w) {
     state$warnings <- c(state$warnings, conditionMessage(w))
@@ -95,7 +100,8 @@ timing <- system.time(profile <- profvis::profvis(run_pca(), interval = 0.02,
   simplify = FALSE, rerun = FALSE, torture = 0))
 write.csv(data.frame(n = data$n, n_genotyped = nrow(data$M), markers = ncol(data$M),
   centredH = center, q = q, l = l, rho = 5L, trace_vectors = trace_vectors, seed = seed,
-  profiler = "profvis", profiled_elapsed_sec = unname(timing["elapsed"]),
+  profiler = "profvis", solver = solver, solver_tol = solver_tol,
+  solver_maxiter = solver_maxiter, profiled_elapsed_sec = unname(timing["elapsed"]),
   status = if (state$completed) "ok" else "error",
   warnings = paste(state$warnings, collapse = "; "), error = state$error),
   file.path(output, "timing.csv"), row.names = FALSE)

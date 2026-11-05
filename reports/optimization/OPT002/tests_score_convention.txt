@@ -1,0 +1,2 @@
+WARNING: ignoring environment value of R_HOME
+Passed: supplied algorithm vs implicit PCA, U*d worker scores, exact references, legacy-reference comparison and prcomp score scale.

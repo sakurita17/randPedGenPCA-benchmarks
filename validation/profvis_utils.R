@@ -4,6 +4,8 @@ profvis_source_status <- function() {
   functions <- c("getLInv", "getHx", "implicitMasuda", "oraculumLi")
   if (exists("prepareMasuda", envir = ns, inherits = FALSE))
     functions <- c(functions, "prepareMasuda")
+  optional <- c("solve_masuda", "masuda_pcg", "masuda_dependency_closure", "getGx")
+  functions <- c(functions, optional[vapply(optional, exists, logical(1), envir = ns, inherits = FALSE)])
   data.frame(function_name = functions, source_available = vapply(functions, function(n) {
     f <- get(n, envir = ns)
     length(getSrcFilename(f, full.names = TRUE)) > 0L &&

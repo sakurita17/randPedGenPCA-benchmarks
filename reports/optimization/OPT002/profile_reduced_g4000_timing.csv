@@ -1,0 +1,2 @@
+"n","n_genotyped","markers","centredH","q","l","rho","trace_vectors","seed","profiler","solver","solver_tol","solver_maxiter","profiled_elapsed_sec","status","warnings","error"
+20000,4000,1000,FALSE,4,20,5,50,123,"profvis","reduced",1e-10,1000,5.439,"ok","",""

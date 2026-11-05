@@ -69,4 +69,10 @@ measurements. Frozen code commit IDs are recorded in
 
 [OPT-001](docs/optimization_OPT001.md) reuses the non-genotyped A-inverse block
 factorization across Hutch++ and PCA. Small correctness/performance checks are
-recorded separately; measurements on the saved 20,000-animal cases remain pending.
+recorded separately; the original uncached-versus-cached target-size comparison
+remains separate from the three-strategy study below.
+
+[OPT-002](docs/optimization_OPT002.md) adds matrix-free PCG and exact pedigree
+dependency reduction alongside cached Cholesky. It records comparisons on the
+saved 500/4,000-genotyped cases, accuracy, peak RSS and native profvis component
+reviews. The English table report is `reports/optimization/OPT002/comparison.html`.

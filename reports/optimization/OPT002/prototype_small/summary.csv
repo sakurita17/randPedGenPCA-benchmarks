@@ -1,0 +1,4 @@
+"method","runs","valid_runs","median_pca_sec","median_peak_rss_mib","retained_n","system_dimension","factorization_count","max_eigenvalue_relative_error","max_aligned_score_relative_error","speedup_vs_cached_cholesky"
+"cholesky",3,3,0.066,284.484375,1200,1000,1,0,1.02037463147475e-16,1
+"pcg",3,3,1.158,312.328125,1200,1000,0,2.20139160152019e-11,7.36250210777515e-11,0.0569948186528497
+"reduced",3,3,0.073,286.4375,923,723,1,1.19442858388009e-15,1.2853425032215e-15,0.904109589041096
