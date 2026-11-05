@@ -1,0 +1,3 @@
+reference_pedigreeTools 3d8914d37fbe56fa82d58fab4dad72fe67799f6e
+reference_randPedGenPCA f1b8a45826dd62d209fd3851133b22768ebc0531
+candidate: working source snapshots, identified by hashes and function dumps

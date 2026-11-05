@@ -65,4 +65,8 @@ For the reference-version, correctness and before/after measurement workflow,
 read [the optimization protocol](docs/optimization_protocol.md). The initial
 [change log](reports/optimization/change_log.csv) records historical reference
 measurements. Frozen code commit IDs are recorded in
-`reports/optimization/baseline_versions.json`; no optimization has been measured.
+`reports/optimization/baseline_versions.json`.
+
+[OPT-001](docs/optimization_OPT001.md) reuses the non-genotyped A-inverse block
+factorization across Hutch++ and PCA. Small correctness/performance checks are
+recorded separately; measurements on the saved 20,000-animal cases remain pending.

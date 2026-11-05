@@ -1,0 +1,113 @@
+{
+  "change_id": "OPT-001",
+  "date": "2026-11-05",
+  "description": "Cache the fixed non-genotyped A-inverse block factorization and share the H operator across Hutch++ and PCA.",
+  "branch": "optimization/opt001-cached-factorization",
+  "published": false,
+  "components": {
+    "pedigreeTools": {
+      "baseline_commit": "3d8914d37fbe56fa82d58fab4dad72fe67799f6e",
+      "candidate_commit": "2977ee94e68004d0b046c7c6a50fdf500dc6deb6",
+      "candidate_version": "0.2.0.9001",
+      "patch": "archive/optimization_20261105/patches/pedigreeTools_3d8914d_to_2977ee9.patch",
+      "sha256": {
+        "DESCRIPTION": "bd7adaa497d1d1a8f7fa8b9de2bf8dbcf81671bd909f2e054293c1de38059c25",
+        "NAMESPACE": "364280786028ac71ef5189ba977006c208141ddd712330bbc27382b83fca26d4",
+        "R/utils.R": "e3a27762918080976b9475bcce165c0572fcb9daea5d2678a09dbebf98bfabcf",
+        "R/genomic.R": "7907d441665c4fc7cb377382c3441d3117c9f941e58be31ee32f792d3df52d93",
+        "tests/testthat/test-masuda-cache.R": "cce83805265484c0095b1881845be0ec3e4f6deef7d4b1258ca3be305d4bb1ce"
+      }
+    },
+    "randPedGenPCA": {
+      "baseline_commit": "f1b8a45826dd62d209fd3851133b22768ebc0531",
+      "candidate_commit": "b12eb49e5ecab86ebebd2c0c41f9f698415b5c1b",
+      "candidate_version": "0.0.0.9001",
+      "patch": "archive/optimization_20261105/patches/randPedGenPCA_f1b8a45_to_b12eb49.patch",
+      "sha256": {
+        "randPedGenPCA/DESCRIPTION": "82adf7f820499eba95fae0583ce1f5cfcff5eb194b3cb41642fba37a147ee88a",
+        "randPedGenPCA/R/utils.R": "9277e3c3f270d443015e8a0c71e6c37e577ee21389b8112d3fb3ae60973f640e",
+        "randPedGenPCA/R/rhpca.R": "c2fcbff2d00e7cb66eeb2fa8a8132ae5507df574a196121b261bdd3cb230d749",
+        "randPedGenPCA/R/hutchH.R": "916734b6f68d4974e70bd7757e44e2e3918ef04d10e34bb18e1d32d7ad891b9f",
+        "randPedGenPCA/tests/testthat/test-masuda-cache.R": "2a2f0957438435c7d4112bca025ddcbf37820c03572fd32fed4c657e79c5e7c9"
+      }
+    }
+  },
+  "small_validation": {
+    "H": {
+      "n": 1200,
+      "n_genotyped": 200,
+      "markers": 100,
+      "repetitions": 3,
+      "reference_candidate_max_abs_difference": 0.0,
+      "tolerance": 1e-08,
+      "results": "reports/optimization/OPT001/H",
+      "summary": [
+        {
+          "version": "candidate",
+          "pca_elapsed_sec": "0.0599999999999999",
+          "process_wall_sec": "0.771",
+          "peak_process_rss_mib": "282.734375",
+          "speedup_vs_reference": "1.41666666666667",
+          "peak_rss_reduction_pct": "2.85085364544185"
+        },
+        {
+          "version": "reference",
+          "pca_elapsed_sec": "0.085",
+          "process_wall_sec": "0.79",
+          "peak_process_rss_mib": "291.03125",
+          "speedup_vs_reference": "1",
+          "peak_rss_reduction_pct": "0"
+        }
+      ]
+    },
+    "CHC": {
+      "n": 1200,
+      "n_genotyped": 200,
+      "markers": 100,
+      "repetitions": 2,
+      "reference_candidate_max_abs_difference": 0.0,
+      "tolerance": 1e-08,
+      "results": "reports/optimization/OPT001/CHC",
+      "summary": [
+        {
+          "version": "candidate",
+          "pca_elapsed_sec": "0.065",
+          "process_wall_sec": "0.7895",
+          "peak_process_rss_mib": "303.3515625",
+          "speedup_vs_reference": "1.36923076923077",
+          "peak_rss_reduction_pct": "-5.18488419341732"
+        },
+        {
+          "version": "reference",
+          "pca_elapsed_sec": "0.089",
+          "process_wall_sec": "0.814",
+          "peak_process_rss_mib": "288.3984375",
+          "speedup_vs_reference": "1",
+          "peak_rss_reduction_pct": "0"
+        }
+      ]
+    }
+  },
+  "target_size_measurements": "pending; no 20000-animal optimization runs launched",
+  "tests": {
+    "pedigreeTools_existing_and_cache_suite": "passed",
+    "randPedGenPCA_source_existing_and_cache_suite": "passed",
+    "randPedGenPCA_installed_existing_and_cache_suite": "passed",
+    "sparse_factorizations_across_repeated_cached_getHx": 1,
+    "cache_preparations_per_PCA_including_HutchPP": 1,
+    "historical_raw_profile_rebuild_uses_verified_source_snapshots": "passed",
+    "score_convention_supplied_algorithm_exact_reference_legacy_reference": "passed",
+    "native_profvis_candidate_smoke_and_previous_fit_comparison": "passed"
+  },
+  "benchmark_record": "The containing benchmark commit versions these scripts and this record; worker SHA-256 hashes identify the exact measured source.",
+  "worker_sha256": {
+    "validation/measure_pca.R": "0622d59883b93b2b59f9d48b624e9b06c68ec2c3c4e3762f5070ce1a25d463df",
+    "validation/compare_pca_versions.R": "f9c2315470a769be8d5a37efbda1858aeaec49d5b4959e8d36ea0983cb826a49",
+    "validation/run_factorization_comparison.R": "f7a13abd11fa91d94626fab20007621b250de4dd80f2242d9b365a82ad920dfb"
+  },
+  "small_input": {
+    "path": "archive/optimization_20261105/small_input.rds",
+    "sha256": "5c64b998d197baec51e0d7fb2921cbfae04eba218a8a000f7a676cb39b5bfc34",
+    "simulation_seed": 20123
+  }
+}

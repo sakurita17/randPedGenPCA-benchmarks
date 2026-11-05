@@ -81,5 +81,16 @@
     "target_size_profiles_run": false,
     "previous_settings_scope": "The top-level lineprof settings describe the preserved historical baseline, not the current profiler.",
     "dependency_source_refs": "Reinstall the frozen local pedigreeTools source with --with-keep.source before target-size runs."
+  },
+  "optimizations": {
+    "OPT-001": {
+      "record": "reports/optimization/OPT001/change_record.json",
+      "guide": "docs/optimization_OPT001.md",
+      "candidate_commits": {
+        "pedigreeTools": "2977ee94e68004d0b046c7c6a50fdf500dc6deb6",
+        "randPedGenPCA": "b12eb49e5ecab86ebebd2c0c41f9f698415b5c1b"
+      },
+      "target_size_measurements": "pending"
+    }
   }
 }

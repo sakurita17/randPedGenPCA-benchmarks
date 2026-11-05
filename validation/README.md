@@ -23,6 +23,16 @@ preserved in `archive/profiling_lineprof_20261104/`, with their original hashes.
 The earlier `profile_pca.R`/`profile_job.sh` alternative remains in
 `archive/cleanup_20261102/`. Neither historical workflow is an active entry point.
 
+## Before/after factorization measurements
+
+- `run_factorization_comparison.R`: prepares isolated frozen-reference/candidate
+  libraries and runs an unprofiled comparison using saved input data.
+- `compare_pca_versions.R`: alternates fresh reference/candidate R processes,
+  checks numerical agreement, and records median time and peak process RSS.
+- `measure_pca.R`: internal one-PCA measurement worker.
+
+See [OPT-001](../docs/optimization_OPT001.md) for versions, tests and commands.
+
 ## Results and reports
 
 - `summarise_eddie.py`: merges and audits downloaded CSVs into comparison tables.

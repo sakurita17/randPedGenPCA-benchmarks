@@ -75,7 +75,9 @@ orthogonalization and garbage collection.
 The historical lineprof runs concentrated their sampled time in Cholesky within
 the non-genotyped block solve. Collect and inspect the new native profvis
 profiles before claiming the same proportions. Reusing a fixed factorization
-remains an optimization hypothesis; changing the profiler is not an optimization.
+was implemented as [OPT-001](optimization_OPT001.md), with small-data checks and
+separate source commits. Target-size before/after measurements remain pending;
+changing the profiler itself is not an optimization.
 
 ## 4. Make one change and verify equivalence
 

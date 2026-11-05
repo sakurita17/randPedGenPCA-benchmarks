@@ -1,0 +1,245 @@
+commit b12eb49e5ecab86ebebd2c0c41f9f698415b5c1b
+Author:     Jaime Ortiz <79160277+sakurita17@users.noreply.github.com>
+AuthorDate: Thu Nov 5 11:00:38 2026 +0000
+Commit:     Jaime Ortiz <79160277+sakurita17@users.noreply.github.com>
+CommitDate: Thu Nov 5 11:00:38 2026 +0000
+
+    Share one cached H operator between Hutch++ and PCA
+
+diff --git a/randPedGenPCA/DESCRIPTION b/randPedGenPCA/DESCRIPTION
+index 1178147..fec80dd 100644
+--- a/randPedGenPCA/DESCRIPTION
++++ b/randPedGenPCA/DESCRIPTION
+@@ -1,7 +1,7 @@
+ Package: randPedGenPCA
+ Type: Package
+ Title: Randomized PCA for Pedigree-Based Genomic Relationship Matrices
+-Version: 0.0.0.9000
++Version: 0.0.0.9001
+ Authors@R: person("Jaime", "Ortiz", role = c("aut", "cre"),
+     email = "jania_2004@hotmail.com")
+ Description: Fast randomized PCA and Hutch++ trace estimation for the implicit
+@@ -17,7 +17,7 @@ Imports:
+     ggplot2,
+     Matrix,
+     methods,
+-    pedigreeTools
++    pedigreeTools (>= 0.2.0.9001)
+ Suggests:
+     testthat (>= 3.0.0)
+ Config/testthat/edition: 3
+diff --git a/randPedGenPCA/NEWS.md b/randPedGenPCA/NEWS.md
+new file mode 100644
+index 0000000..43669a8
+--- /dev/null
++++ b/randPedGenPCA/NEWS.md
+@@ -0,0 +1,7 @@
++# randPedGenPCA 0.0.0.9001
++
++* OPT-001 (2026-11-05): prepare one bound Masuda factorization per fixed H/CHC
++  operator and share it between Hutch++ trace estimation and PCA iterations.
++* Require pedigreeTools >= 0.2.0.9001 for the prepared-cache API.
++* Preserve Gaussian/Rademacher draw order and the original U*d score convention.
++* No target-population speedup has been claimed; see the benchmark change record.
+diff --git a/randPedGenPCA/R/hutchH.R b/randPedGenPCA/R/hutchH.R
+index 18459f6..49ed388 100644
+--- a/randPedGenPCA/R/hutchH.R
++++ b/randPedGenPCA/R/hutchH.R
+@@ -82,6 +82,22 @@ hutchH <- function(
+     input         <- inputHx(Li = Li, Z = M, genotyped = genotyped)
+     nind          <- input$nind
+ 
++    oracle <- makeHxOperator(input, centredH, centred, alleleFreq,
++                             epsilon, na.rm, blockSize)
++    hutchHxOracle(oracle, nind, numVectors, sketchFrac, centredH, centred)
++}
++
++# Apply Hutch++ to an existing fixed operator without creating another cache.
++#' @noRd
++hutchHxOracle <- function(oracle, nind, numVectors, sketchFrac = 2 / 3,
++                           centredH = FALSE, centred = "0.5") {
++    numVectors <- as.integer(numVectors)
++    if (length(numVectors) != 1L || is.na(numVectors) || numVectors < 2L)
++        stop("numVectors must be greater than or equal to 2.", call. = FALSE)
++    if (!is.numeric(sketchFrac) || length(sketchFrac) != 1L ||
++        !is.finite(sketchFrac) || sketchFrac <= 0 || sketchFrac >= 1)
++        stop("sketchFrac must be between 0 and 1.", call. = FALSE)
++
+     dimension      <- length(nind)
+     sketchQueries  <- round(numVectors * sketchFrac / 2)
+     hutchQueries   <- numVectors - sketchQueries
+@@ -96,8 +112,6 @@ hutchH <- function(
+         ncol = sketchQueries
+     )
+     rownames(S) <- nind
+-    oracle <- makeHxOperator(input, centredH, centred, alleleFreq,
+-                             epsilon, na.rm, blockSize)
+     HS <- oracle(S)
+     Q <- orthHx(HS, centredH)
+ 
+diff --git a/randPedGenPCA/R/rhpca.R b/randPedGenPCA/R/rhpca.R
+index e35cf5e..e4f2caa 100644
+--- a/randPedGenPCA/R/rhpca.R
++++ b/randPedGenPCA/R/rhpca.R
+@@ -53,7 +53,8 @@ randHxSVD <- function(
+     rho,
+     q,
+     l,
+-    symmetryTol = 1e-8) {
++    symmetryTol = 1e-8,
++    oracle = NULL) {
+ 
+     centred    <- match.arg(centred)
+     for (name in c("rho", "q", "l")) {
+@@ -86,8 +87,9 @@ randHxSVD <- function(
+     input         <- inputHx(Li = Li, Z = M, genotyped = rownames(M))
+     all_idx       <- input$nind
+ 
+-    oracle <- makeHxOperator(input, centredH, centred, alleleFreq,
+-                             epsilon, na.rm, blockSize)
++    if (is.null(oracle))
++        oracle <- makeHxOperator(input, centredH, centred, alleleFreq,
++                                 epsilon, na.rm, blockSize)
+     max_rank <- length(all_idx) - as.integer(centredH)
+     if (rho > max_rank)
+         stop(sprintf("Requested rho = %d exceeds operator rank bound %d.", rho, max_rank), call. = FALSE)
+@@ -259,18 +261,13 @@ rhpca.default <- function(
+ 
+     centred    <- match.arg(centred)
+ 
++    if (is.matrix(X)) X <- Matrix::Matrix(X, sparse = TRUE)
++    input <- inputHx(Li = X, Z = M, genotyped = rownames(M))
++    oracle <- makeHxOperator(input, centredH, centred, alleleFreq,
++                             epsilon, na.rm, blockSize)
+     totVar <- if (!is.null(numVectorsTrace)) {
+-        hutchH(
+-            X          = X,
+-            M          = M,
+-            centredH   = centredH,
+-            centred    = centred,
+-            alleleFreq = alleleFreq,
+-            epsilon    = epsilon,
+-            na.rm      = na.rm,
+-            blockSize  = blockSize,
+-            numVectors = numVectorsTrace
+-        )
++        hutchHxOracle(oracle, input$nind, numVectorsTrace,
++                      centredH = centredH, centred = centred)
+     } else NULL
+ 
+     pc <- randHxSVD(
+@@ -286,7 +283,8 @@ rhpca.default <- function(
+         rho        = rho,
+         q          = q,
+         l          = l,
+-        symmetryTol = symmetryTol
++        symmetryTol = symmetryTol,
++        oracle     = oracle
+     )
+ 
+     class(pc) <- "rhpca"
+@@ -321,41 +319,16 @@ rhpca.pedigree <- function(
+         pedigreeTools::getLInv(X, gamma = gamma)
+     }
+ 
+-    totVar <- if (!is.null(numVectorsTrace)) {
+-        hutchH(
+-            X          = Li,
+-            M          = M,
+-            centredH   = centredH,
+-            centred    = centred,
+-            alleleFreq = alleleFreq,
+-            epsilon    = epsilon,
+-            na.rm      = na.rm,
+-            blockSize  = blockSize,
+-            numVectors = numVectorsTrace
+-        )
+-    } else NULL
+-
+-    pc <- randHxSVD(
+-        Li         = Li,
+-        M          = M,
+-        centredH   = centredH,
+-        centred    = centred,
+-        alleleFreq = alleleFreq,
+-        epsilon    = epsilon,
+-        na.rm      = na.rm,
+-        blockSize  = blockSize,
+-        totVar     = totVar,
+-        rho        = rho,
+-        q          = q,
+-        l          = l,
+-        symmetryTol = symmetryTol
++    rhpca.default(
++        X = Li, M = M, centredH = centredH, centred = centred,
++        alleleFreq = alleleFreq, epsilon = epsilon, na.rm = na.rm,
++        blockSize = blockSize, numVectorsTrace = numVectorsTrace,
++        rho = rho, q = q, l = l, symmetryTol = symmetryTol
+     )
+-
+-    class(pc) <- "rhpca"
+-    pc
+ }
+ 
+ 
++
+ #' @method summary rhpca
+ #' @export
+ summary.rhpca <- function(object, ...) {
+diff --git a/randPedGenPCA/R/utils.R b/randPedGenPCA/R/utils.R
+index 9fd26a2..95c67cd 100644
+--- a/randPedGenPCA/R/utils.R
++++ b/randPedGenPCA/R/utils.R
+@@ -63,7 +63,9 @@ makeHxOperator <- function(input, centredH, centred, alleleFreq, epsilon,
+         alleleFreq <- computeAlleleFreq(input$Z, na.rm, blockSize)
+         centred <- "alleleFreq"
+     }
+-    force(input); force(centredH); force(centred); force(alleleFreq)
++    # One context per fixed operator, shared by trace estimation and PCA.
++    masuda <- pedigreeTools::prepareMasuda(input$Li, input$genotyped)
++    force(input); force(centredH); force(centred); force(alleleFreq); force(masuda)
+     function(V) {
+         V <- as.matrix(V)
+         if (!ncol(V)) return(V)
+@@ -72,7 +74,7 @@ makeHxOperator <- function(input, centredH, centred, alleleFreq, epsilon,
+             Li = input$Li, M = input$Z, X = V,
+             genotyped = input$genotyped, non_genotyped = input$non_genotyped,
+             centred = centred, alleleFreq = alleleFreq, epsilon = epsilon,
+-            na.rm = na.rm, blockSize = blockSize
++            na.rm = na.rm, blockSize = blockSize, masuda = masuda
+         )
+         if (centredH) ans <- centerCols(ans)
+         ans
+diff --git a/randPedGenPCA/tests/testthat/test-masuda-cache.R b/randPedGenPCA/tests/testthat/test-masuda-cache.R
+new file mode 100644
+index 0000000..69a90b4
+--- /dev/null
++++ b/randPedGenPCA/tests/testthat/test-masuda-cache.R
+@@ -0,0 +1,27 @@
++test_that("PCA and Hutch++ share one prepared Masuda context", {
++  pkg <- load_pkg_env()
++  prepare <- pedigreeTools::prepareMasuda
++  calls <- 0L
++  local_mocked_bindings(prepareMasuda = function(...) {
++    calls <<- calls + 1L
++    prepare(...)
++  }, .package = "pedigreeTools")
++  set.seed(123)
++  fit <- pkg$rhpca.pedigree(ped26, M26, rho = 3, q = 2, l = 8,
++                            numVectorsTrace = 30, centred = "0.5")
++  expect_equal(calls, 1L)
++  expect_true(all(is.finite(fit$x)))
++  expect_equal(fit$x, sweep(fit$u, 2, fit$d, `*`))
++  calls <- 0L
++  set.seed(123)
++  fit_li <- pkg$rhpca.default(pedigreeTools::getLInv(ped26), M26,
++                              rho = 3, q = 2, l = 8, numVectorsTrace = 30,
++                              centred = "0.5")
++  expect_equal(calls, 1L)
++  expect_equal(fit_li$d, fit$d, tolerance = 1e-12)
++  expect_equal(fit_li$x, fit$x, tolerance = 1e-12)
++  calls <- 0L
++  set.seed(123)
++  pkg$hutchH(ped26, M26, numVectors = 30)
++  expect_equal(calls, 1L)
++})

@@ -81,7 +81,8 @@ source has changed. Restart RStudio's R session after reinstalling. Verify:
 Rscript -e 'source("validation/profvis_utils.R"); print(profvis_source_status())'
 ```
 
-All four `source_available` entries should be TRUE. The driver checks this
+All `source_available` entries should be TRUE (including `prepareMasuda` in
+the optimized package). The driver checks this
 before starting PCA. It also locates the Pandoc bundled with RStudio on the Mac
 to export a single self-contained HTML file. No report is published online.
 
@@ -159,6 +160,12 @@ The native profvis interface uses milliseconds in parts of its display:
 The old profiles pointed to Cholesky inside a sparse solve. The new profiles
 must be inspected before claiming the same proportions or any speedup. No
 optimization is implemented by changing the profiler.
+
+The separate cached-factorization change OPT-001 is documented in
+[the optimization record](optimization_OPT001.md). Its candidate profiles must
+use a new directory such as `output/profvis_OPT001_20261105/`, preserving the
+original baseline reports. Large before/after runs have not been performed by
+the implementation smoke checks.
 
 ## Saved files and numerical checks
 
