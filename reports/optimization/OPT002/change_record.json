@@ -338,5 +338,11 @@
     "g4000_oraculumLi_sampled_sec": 0.02,
     "times_are_inclusive": true
   },
-  "recommendation_scope": "For these two saved datasets/configuration, reduced was fastest and lowest median RSS; no universal default change."
+  "recommendation_scope": "For these two saved datasets/configuration, reduced was fastest and lowest median RSS; no universal default change.",
+  "post_study_production_policy": {
+    "backend": "reduced",
+    "randPedGenPCA_commit": "a85ab852f67ea2d9f2165a689fc298a4833d958b",
+    "record": "reports/optimization/production_default/change_record.json",
+    "measured_source_ids_are_unchanged": true
+  }
 }

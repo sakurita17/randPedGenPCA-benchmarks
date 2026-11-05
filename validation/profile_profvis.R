@@ -24,7 +24,7 @@ q <- if (length(args) >= 5L) as.integer(args[5]) else 4L
 l <- if (length(args) >= 6L) as.integer(args[6]) else 20L
 trace_vectors <- if (length(args) >= 7L) as.integer(args[7]) else 50L
 seed <- if (length(args) >= 8L) as.integer(args[8]) else 123L
-solver <- if (length(args) >= 9L) match.arg(args[9], c("cholesky", "pcg", "reduced")) else "cholesky"
+solver <- if (length(args) >= 9L) match.arg(args[9], c("reduced", "cholesky", "pcg")) else "reduced"
 solver_tol <- if (length(args) >= 10L) as.numeric(args[10]) else 1e-10
 solver_maxiter <- if (length(args) >= 11L) as.integer(args[11]) else 1000L
 stopifnot(!is.na(center), q >= 0L, l >= 5L,

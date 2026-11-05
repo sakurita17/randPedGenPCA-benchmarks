@@ -1,5 +1,10 @@
 # Local profiling with profvis
 
+The current [production route](production_solver.md) is exact reduction followed
+by cached Cholesky for every input size. The profiler uses that same default;
+no SOLVER argument is needed for ordinary use. Explicit alternatives remain
+available only when reproducing experiments.
+
 The active workflow uses **profvis**, directly in R on the Mac. It produces the
 native interactive HTML report, including the flame graph, source code and data
 view. The earlier lineprof scripts are historical records in

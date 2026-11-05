@@ -18,6 +18,9 @@
 - `view_profvis.R`: opens or rebuilds a saved native report without rerunning PCA.
 
 Read [the local profvis guide](../docs/profiling_profvis.md) before running.
+Ordinary profiling follows the single reduced-plus-cached-Cholesky production
+default, independent of the input size. Solver alternatives are explicit study
+references; see [the production guide](../docs/production_solver.md).
 The old lineprof driver, custom viewer, custom reports and Eddie wrapper are
 preserved in `archive/profiling_lineprof_20261104/`, with their original hashes.
 The earlier `profile_pca.R`/`profile_job.sh` alternative remains in

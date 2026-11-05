@@ -24,9 +24,13 @@ writeLines(unlist(lapply(c("getLInv", "getHx", "implicitMasuda", "prepareMasuda"
 writeLines(capture.output(sessionInfo()), file.path(out, "session_info.txt"))
 gc()
 set.seed(seed)
-elapsed <- system.time(fit <- pkg$rhpca.pedigree(data$ped, data$M,
+arguments <- list(X = data$ped, M = data$M,
   rho = 5L, q = 4L, l = 20L, centredH = center, centred = "0.5",
-  epsilon = 0.01, numVectorsTrace = 50L))[["elapsed"]]
+  epsilon = 0.01, numVectorsTrace = 50L)
+# OPT-001 is a historical uncached-versus-cached-Cholesky comparison. Pin the
+# reference backend explicitly when the newer API supports solver selection.
+if ("solver" %in% names(formals(pkg$rhpca.pedigree))) arguments$solver <- "cholesky"
+elapsed <- system.time(fit <- do.call(pkg$rhpca.pedigree, arguments))[["elapsed"]]
 saveRDS(fit, file.path(out, "fit.rds"), compress = FALSE)
 write.csv(data.frame(n = data$n, n_genotyped = nrow(data$M), markers = ncol(data$M),
   centredH = center, rho = 5L, q = 4L, l = 20L, trace_vectors = 50L, seed = seed,

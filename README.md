@@ -8,6 +8,10 @@ in Excel. These are local files; no website or server is required.
 
 ## Current workflows
 
+The [production implementation](docs/production_solver.md) uses one default
+route for all inputs: exact dependency reduction and a cached Cholesky solve
+shared by Hutch++ and PCA. No per-dataset solver choice is required.
+
 | Task | Entry point | Instructions |
 |---|---|---|
 | Original R simulation/scalability benchmark | `R/run_scalability_benchmark.R` | [R benchmark guide](R/README_scalability_benchmark.md) |

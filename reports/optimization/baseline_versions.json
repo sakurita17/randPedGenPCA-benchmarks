@@ -102,5 +102,12 @@
       },
       "target_data_measurements": "completed: 3 repetitions x 3 strategies x 2 saved genotype cases; all accuracy checks passed"
     }
+  },
+  "production_policy": {
+    "backend": "reduced",
+    "per_size_selection": false,
+    "randPedGenPCA_commit": "a85ab852f67ea2d9f2165a689fc298a4833d958b",
+    "record": "reports/optimization/production_default/change_record.json",
+    "guide": "docs/production_solver.md"
   }
 }

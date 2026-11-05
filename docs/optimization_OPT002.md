@@ -1,8 +1,14 @@
 # OPT-002: compare three non-genotyped block solvers
 
-Implemented and measured on the Mac on 5 November 2026. The normal solver
-remains cached Cholesky; alternatives are selected explicitly, not by an
-unvalidated automatic size heuristic. Production code forms no explicit inverse.
+After this study, randPedGenPCA 0.0.0.9003 adopted the reduced solver as one
+production default for all sizes. See [the production guide](production_solver.md).
+The comparison below records the explicitly selected study strategies and their
+original source versions; its measurements have not been relabelled.
+
+Implemented and measured on the Mac on 5 November 2026. The study used cached
+Cholesky as its reference and selected all strategies explicitly. The subsequent
+production policy uses one reduced-plus-cached-Cholesky route for all sizes.
+Production code forms no explicit inverse.
 
 ## Inputs and hardware
 
@@ -170,8 +176,8 @@ attr(fit, "diagnostics")$solver
 
 Use `solver="cholesky"` or `solver="reduced"` for direct alternatives. PCG
 controls do not change the direct-solver mathematical operation. Keep all other
-settings fixed when comparing solvers. The default remains Cholesky for
-compatibility; benchmark-specific recommendations are in the result report.
+settings fixed when comparing solvers. Cholesky was the default in the measured study version; the subsequent
+production default is reduction with cached Cholesky for every input size.
 
 ## Native profvis and component review
 

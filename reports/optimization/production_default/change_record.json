@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-05",
+  "policy": "one production route for all pedigree/genotyping sizes",
+  "backend": "reduced",
+  "pipeline": [
+    "sparse inverse pedigree factor",
+    "exact dependency closure",
+    "one cached direct factorization",
+    "shared operator for Hutch++ and PCA",
+    "scores for the full original pedigree"
+  ],
+  "size_based_backend_dispatch": false,
+  "randPedGenPCA_commit": "a85ab852f67ea2d9f2165a689fc298a4833d958b",
+  "randPedGenPCA_version": "0.0.0.9003",
+  "pedigreeTools_commit": "4820a1eaffb825c7a5b64f42a1adf0c4d9d4aec6",
+  "pedigreeTools_version": "0.2.0.9003",
+  "validation": {
+    "full_installed_test_suite": "passed",
+    "real_cases_genotyped": [
+      500,
+      4000
+    ],
+    "same_public_rhpca_call_without_solver_for_both": true,
+    "d_u_x_sdev_varProps_identical_to_explicit_reduced": true,
+    "standalone_HutchPP_default_matches_reduced": true,
+    "historical_OPT001_worker_still_pins_cholesky": true
+  },
+  "historical_measurements": "Unchanged. Study source commits remain recorded in OPT002/change_record.json; this post-study change adopts the selected backend as default.",
+  "published": false,
+  "source_sha256": {
+    "DESCRIPTION": "94030c00593bab63eec94fe793e47ee9011e19b96fc58c889b6f8070751e2810",
+    "R/utils.R": "973659ea5ea7ca7d44643bd8d349467652804c7c64089109781d53b63f307d41",
+    "R/rhpca.R": "d8d9a5652eb97b8944a785c68236b24cfb11aef1e3b59c15a52081de6c7ec1e8",
+    "R/hutchH.R": "619b761121017f980b2a3e4c69ea1f71893fecdf4d125ed033c5b531a059ee33",
+    "tests/testthat/test-production-default.R": "72e14ef1233dc0de4bf13e08ccc313ad94dbe198055573affdb5144772e8df9a"
+  }
+}

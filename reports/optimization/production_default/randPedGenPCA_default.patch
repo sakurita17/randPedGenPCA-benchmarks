@@ -1,0 +1,206 @@
+commit a85ab852f67ea2d9f2165a689fc298a4833d958b
+Author:     Jaime Ortiz <79160277+sakurita17@users.noreply.github.com>
+AuthorDate: Thu Nov 5 12:41:57 2026 +0000
+Commit:     Jaime Ortiz <79160277+sakurita17@users.noreply.github.com>
+CommitDate: Thu Nov 5 12:41:57 2026 +0000
+
+    Use reduced cached factorization as the single PCA production default
+
+diff --git a/randPedGenPCA/DESCRIPTION b/randPedGenPCA/DESCRIPTION
+index d702385..9a820cc 100644
+--- a/randPedGenPCA/DESCRIPTION
++++ b/randPedGenPCA/DESCRIPTION
+@@ -1,7 +1,7 @@
+ Package: randPedGenPCA
+ Type: Package
+ Title: Randomized PCA for Pedigree-Based Genomic Relationship Matrices
+-Version: 0.0.0.9002
++Version: 0.0.0.9003
+ Authors@R: person("Jaime", "Ortiz", role = c("aut", "cre"),
+     email = "jania_2004@hotmail.com")
+ Description: Fast randomized PCA and Hutch++ trace estimation for the implicit
+diff --git a/randPedGenPCA/NEWS.md b/randPedGenPCA/NEWS.md
+index 7840c4f..fb72bab 100644
+--- a/randPedGenPCA/NEWS.md
++++ b/randPedGenPCA/NEWS.md
+@@ -1,3 +1,11 @@
++# randPedGenPCA 0.0.0.9003
++
++* Use one production route for every pedigree/genotyping size: exact dependency
++  reduction followed by one cached direct factorization shared by Hutch++ and PCA.
++* Select reduced by default in PCA, standalone Hutch++ and implicit operators.
++* Cholesky and PCG remain explicit experimental/reference options; no size-based
++  strategy switch is introduced. Public calls need no solver selection.
++
+ # randPedGenPCA 0.0.0.9002
+ 
+ * OPT-002: expose solver, solver_tol, solver_maxiter and solver_preconditioner
+diff --git a/randPedGenPCA/R/hutchH.R b/randPedGenPCA/R/hutchH.R
+index 9c54bc1..f1faed4 100644
+--- a/randPedGenPCA/R/hutchH.R
++++ b/randPedGenPCA/R/hutchH.R
+@@ -26,8 +26,8 @@
+ #' @param genotyped Optional character vector of genotyped IDs.  If \code{NULL},
+ #'   \code{rownames(M)} is used.
+ #' @param numVectors Total number of random vectors (must be \eqn{\ge 2}).
+-#' @param solver Non-genotyped block solver: cached Cholesky, matrix-free PCG,
+-#'   or exact dependency reduction followed by Cholesky.
++#' @param solver Exact dependency reduction followed by cached Cholesky is the
++#'   production default for every size. Other options are explicit references.
+ #' @param solver_tol Relative true-residual PCG tolerance.
+ #' @param solver_maxiter Maximum PCG iterations per right-hand side.
+ #' @param solver_preconditioner Jacobi diagonal scaling or none for PCG.
+@@ -67,7 +67,7 @@ hutchH <- function(
+     genotyped  = NULL,
+     numVectors = 10,
+     sketchFrac = 2 / 3,
+-    solver = c("cholesky", "pcg", "reduced"), solver_tol = 1e-10,
++    solver = c("reduced", "cholesky", "pcg"), solver_tol = 1e-10,
+     solver_maxiter = 1000L, solver_preconditioner = c("jacobi", "none")) {
+ 
+     centred    <- match.arg(centred)
+diff --git a/randPedGenPCA/R/rhpca.R b/randPedGenPCA/R/rhpca.R
+index eccdb50..153365f 100644
+--- a/randPedGenPCA/R/rhpca.R
++++ b/randPedGenPCA/R/rhpca.R
+@@ -195,8 +195,9 @@ randHxSVD <- function(
+ #' @param l Integer. Total random vectors used for the range finder
+ #'   (default \code{rho + 10}). Must be at least \code{rho}; oversampling is
+ #'   \code{l - rho}.
+-#' @param solver Non-genotyped block solver: cached Cholesky (default),
+-#'   matrix-free PCG, or exact pedigree-factor dependency reduction plus Cholesky.
++#' @param solver The production default is exact dependency reduction followed
++#'   by cached Cholesky for every pedigree size. Unreduced cached Cholesky and
++#'   matrix-free PCG remain explicit reference/experimental alternatives.
+ #' @param solver_tol Relative true-residual tolerance for PCG. PCG is approximate.
+ #' @param solver_maxiter Maximum PCG iterations per right-hand side. Failure to
+ #'   converge is an error; no silent direct-solver fallback is used.
+@@ -269,7 +270,7 @@ rhpca.default <- function(
+     q               = 2,
+     l               = rho + 10L,
+     symmetryTol     = 1e-8,
+-    solver          = c("cholesky", "pcg", "reduced"),
++    solver          = c("reduced", "cholesky", "pcg"),
+     solver_tol      = 1e-10,
+     solver_maxiter  = 1000L,
+     solver_preconditioner = c("jacobi", "none"),
+@@ -326,7 +327,7 @@ rhpca.pedigree <- function(
+     q               = 2,
+     l               = rho + 10L,
+     symmetryTol     = 1e-8,
+-    solver          = c("cholesky", "pcg", "reduced"),
++    solver          = c("reduced", "cholesky", "pcg"),
+     solver_tol      = 1e-10,
+     solver_maxiter  = 1000L,
+     solver_preconditioner = c("jacobi", "none"),
+diff --git a/randPedGenPCA/R/utils.R b/randPedGenPCA/R/utils.R
+index 697cbd3..1685d86 100644
+--- a/randPedGenPCA/R/utils.R
++++ b/randPedGenPCA/R/utils.R
+@@ -56,8 +56,10 @@ inputHx <- function(Li, Z, genotyped = NULL) {
+ # Apply exactly the same operator in PCA and Hutch++, without forming H or C.
+ #' @noRd
+ makeHxOperator <- function(input, centredH, centred, alleleFreq, epsilon,
+-                           na.rm, blockSize, solver = "cholesky", solver_tol = 1e-10,
++                           na.rm, blockSize, solver = "reduced", solver_tol = 1e-10,
+                            solver_maxiter = 1000L, solver_preconditioner = "jacobi") {
++    solver <- match.arg(solver, c("reduced", "cholesky", "pcg"))
++    solver_preconditioner <- match.arg(solver_preconditioner, c("jacobi", "none"))
+     if (!is.logical(centredH) || length(centredH) != 1L || is.na(centredH))
+         stop("centredH must be TRUE or FALSE.", call. = FALSE)
+     if (identical(centred, "observed")) {
+diff --git a/randPedGenPCA/man/hutchH.Rd b/randPedGenPCA/man/hutchH.Rd
+index c9f0a5e..ce88e99 100644
+--- a/randPedGenPCA/man/hutchH.Rd
++++ b/randPedGenPCA/man/hutchH.Rd
+@@ -17,7 +17,7 @@ hutchH(
+   genotyped = NULL,
+   numVectors = 10,
+   sketchFrac = 2/3,
+-  solver = c("cholesky", "pcg", "reduced"),
++  solver = c("reduced", "cholesky", "pcg"),
+   solver_tol = 1e-10,
+   solver_maxiter = 1000L,
+   solver_preconditioner = c("jacobi", "none")
+@@ -60,8 +60,8 @@ or \code{"alleleFreq"}.}
+ vectors and the residual has t = numVectors - s. This convention is
+ preserved; numVectors is not a strict matrix-vector product budget.}
+ 
+-\item{solver}{Non-genotyped block solver: cached Cholesky, matrix-free PCG,
+-or exact dependency reduction followed by Cholesky.}
++\item{solver}{Exact dependency reduction followed by cached Cholesky is the
++production default for every size. Other options are explicit references.}
+ 
+ \item{solver_tol}{Relative true-residual PCG tolerance.}
+ 
+diff --git a/randPedGenPCA/man/rhpca.Rd b/randPedGenPCA/man/rhpca.Rd
+index 55877c7..fa827fb 100644
+--- a/randPedGenPCA/man/rhpca.Rd
++++ b/randPedGenPCA/man/rhpca.Rd
+@@ -22,7 +22,7 @@ rhpca(X, ...)
+   q = 2,
+   l = rho + 10L,
+   symmetryTol = 1e-08,
+-  solver = c("cholesky", "pcg", "reduced"),
++  solver = c("reduced", "cholesky", "pcg"),
+   solver_tol = 1e-10,
+   solver_maxiter = 1000L,
+   solver_preconditioner = c("jacobi", "none"),
+@@ -44,7 +44,7 @@ rhpca(X, ...)
+   q = 2,
+   l = rho + 10L,
+   symmetryTol = 1e-08,
+-  solver = c("cholesky", "pcg", "reduced"),
++  solver = c("reduced", "cholesky", "pcg"),
+   solver_tol = 1e-10,
+   solver_maxiter = 1000L,
+   solver_preconditioner = c("jacobi", "none"),
+@@ -99,8 +99,9 @@ of additional \code{getHx()} calls.}
+ matrix (default \code{1e-8}). This diagnostic threshold is not universal;
+ investigate conditioning and alignment before changing it.}
+ 
+-\item{solver}{Non-genotyped block solver: cached Cholesky (default),
+-matrix-free PCG, or exact pedigree-factor dependency reduction plus Cholesky.}
++\item{solver}{The production default is exact dependency reduction followed
++by cached Cholesky for every pedigree size. Unreduced cached Cholesky and
++matrix-free PCG remain explicit reference/experimental alternatives.}
+ 
+ \item{solver_tol}{Relative true-residual tolerance for PCG. PCG is approximate.}
+ 
+diff --git a/randPedGenPCA/tests/testthat/test-production-default.R b/randPedGenPCA/tests/testthat/test-production-default.R
+new file mode 100644
+index 0000000..b66e491
+--- /dev/null
++++ b/randPedGenPCA/tests/testthat/test-production-default.R
+@@ -0,0 +1,31 @@
++test_that("one production default applies to different genotype subsets", {
++  pkg <- load_pkg_env()
++  for (rows in list(1:6, seq_len(nrow(M26)))) {
++    for (center in c(FALSE, TRUE)) {
++      run <- function(...) {
++        set.seed(123)
++        pkg$rhpca.pedigree(ped26, M26[rows, , drop = FALSE], rho = 3,
++                           q = 2, l = 8, centredH = center, ...)
++      }
++      automatic <- run()
++      explicit <- run(solver = "reduced")
++      expect_identical(attr(automatic, "diagnostics")$solver$method, "reduced")
++      for (field in c("d", "u", "x", "sdev"))
++        expect_identical(automatic[[field]], explicit[[field]])
++    }
++  }
++})
++
++test_that("Hutch++ and direct factor-input PCA use the same production route", {
++  pkg <- load_pkg_env()
++  set.seed(123)
++  default_trace <- pkg$hutchH(ped26, M26, numVectors = 30)
++  set.seed(123)
++  explicit_trace <- pkg$hutchH(ped26, M26, numVectors = 30, solver = "reduced")
++  expect_identical(default_trace, explicit_trace)
++  set.seed(123)
++  fit <- pkg$rhpca.default(pedigreeTools::getLInv(ped26), M26,
++                           rho = 3, q = 2, l = 8, numVectorsTrace = 30)
++  expect_identical(attr(fit, "diagnostics")$solver$method, "reduced")
++  expect_equal(attr(fit, "diagnostics")$solver$factorization_count, 1L)
++})

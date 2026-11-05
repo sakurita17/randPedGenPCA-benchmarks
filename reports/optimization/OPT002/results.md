@@ -15,7 +15,7 @@ All 18 final runs passed convergence and the declared eigenvalue, aligned-score,
 
 ## Interpretation
 
-* For these two saved datasets, use the explicit `solver="reduced"` option when prioritizing measured end-to-end runtime. It also had the lowest median process peak RSS here. The normal default remains cached Cholesky.
+* For these two saved datasets, use the explicit `solver="reduced"` option when prioritizing measured end-to-end runtime. It also had the lowest median process peak RSS here. Cholesky was the default in the measured version; the subsequent production version uses this same reduced implementation by default for all sizes.
 * With 500 genotyped, the reduced solver was 2.60x as fast as cached Cholesky; with 4,000 it was 1.16x as fast. This does not establish a universal winner for other pedigrees.
 * This Jacobi-PCG implementation at tolerance 1e-10 was slower in both cases. It used less median RSS than Cholesky at 500 genotyped, but more at 4,000. Avoiding a factorization does not guarantee lower whole-process peak RSS; R allocations, RHS and genomic operations also matter.
 * Prototype measurements and the separate ancestor-traversal improvement are retained. The optimized traversal selected exactly the same individuals; it removed repeated named-list searches and queue copying.
