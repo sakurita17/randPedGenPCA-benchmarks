@@ -11,12 +11,24 @@ table_html <- function(data) {
          "</tr></thead><tbody>", paste(cells, collapse = ""), "</tbody></table></div>")
 }
 parts <- character()
+backend_audit <- file.path(dirname(output), "backend_audit.csv")
+audit <- if (file.exists(backend_audit)) read.csv(backend_audit) else NULL
+strategy_label <- function(x, setting, folder, runs) {
+  evidence <- if (!is.null(audit)) audit[audit$n == setting$n &
+    audit$n_genotyped == setting$n_genotyped & audit$method == "reduced" &
+    audit$saved_run_folder == normalizePath(folder), ] else NULL
+  verified <- !is.null(evidence) && nrow(evidence) > 0L &&
+    setequal(evidence$replicate, runs$replicate[runs$method == "reduced"]) &&
+    all(evidence$backend == "CHOLMOD")
+  ifelse(x == "reduced", if (verified) "reduced + CHOLMOD" else "reduced (backend not audited)",
+    ifelse(x == "cholesky", "cached full Cholesky", x))
+}
 for (folder in folders) {
   summary <- read.csv(file.path(folder, "summary.csv"))
   runs <- read.csv(file.path(folder, "comparison.csv"))
   setting <- runs[1, ]
   overview <- data.frame(
-    Strategy = summary$method, Runs = summary$runs, Valid = summary$valid_runs,
+    Strategy = strategy_label(summary$method, setting, folder, runs), Runs = summary$runs, Valid = summary$valid_runs,
     `Median PCA (s)` = number(summary$median_pca_sec),
     `Median peak RSS (MiB)` = number(summary$median_peak_rss_mib, 1),
     `Retained individuals in Masuda` = summary$retained_n,
@@ -24,7 +36,7 @@ for (folder in folders) {
     `Factorizations per PCA` = summary$factorization_count,
     `Speed vs cached Cholesky` = number(summary$speedup_vs_cached_cholesky, 2), check.names = FALSE)
   detail <- data.frame(
-    Strategy = runs$method, Repeat = runs$replicate, Status = runs$status,
+    Strategy = strategy_label(runs$method, setting, folder, runs), Repeat = runs$replicate, Status = runs$status,
     `Accuracy passed` = runs$accuracy_pass, `PCA (s)` = number(runs$pca_elapsed_sec),
     `Peak RSS (MiB)` = number(runs$peak_process_rss_mib, 1),
     `Max PCG iterations / RHS` = ifelse(is.na(runs$max_pcg_iterations), "—", runs$max_pcg_iterations),
@@ -42,6 +54,22 @@ for (folder in folders) {
     "; preconditioner=", setting$preconditioner, ".</p>",
     table_html(overview), "<details><summary>Every repetition and accuracy check</summary>", table_html(detail),
     "</details><p>Saved run folder: <code>", escape(normalizePath(folder)), "</code></p></section>"))
+}
+backend_audit <- file.path(dirname(output), "backend_audit.csv")
+if (file.exists(backend_audit)) {
+  audit <- read.csv(backend_audit)
+  parts <- c(parts, paste0("<section><h2>Saved factorization backend audit</h2>",
+    "<p>These diagnostics come from the original timed processes, not a replacement timing run. ",
+    "CHMfactor subclasses identify CHOLMOD factors. dCHMsimpl is simplicial; the recorded source ",
+    "requests permuted LDL-transpose (LDL=TRUE, super=FALSE). A sparse LU fallback would not pass this audit.</p>",
+    table_html(audit[, c("n", "n_genotyped", "method", "replicate", "backend", "factor_class", "factorization_count", "solve_calls")]),
+    "<p><b>Literature:</b> Strandén et al. (2017), <a href='https://doi.org/10.1111/jbg.12257'>doi:10.1111/jbg.12257</a>, ",
+    "describe the CM approach with sparse CHOLMOD factorization once and repeated direct solves. ",
+    "Our reduced strategy already uses this backend; it is not an additional independent algorithm. ",
+    "This is not a reproduction of their entire ssGBLUP/APY experiment or a claim to match its supernodal configuration.</p>",
+    "<p>Direct product equivalence is documented separately in ",
+    "<a href='../../validation/reduced_operators/summary.html'>the operator verification report</a>. ",
+    "The present timings use n=20,000; performance on larger pedigrees remains unmeasured by this comparison.</p></section>"))
 }
 component <- file.path(dirname(output), "component_profile_times.csv")
 if (file.exists(component)) {
@@ -70,7 +98,7 @@ html <- paste0("<!doctype html><html lang='en'><head><meta charset='utf-8'><meta
   "<p>Unprofiled PCA measurements on unchanged saved data. No explicit precision-block inverse is formed.</p>",
   "<ul><li><b>cholesky:</b> form the sparse non-genotyped A-inverse block once and reuse its factorization.</li>",
   "<li><b>pcg:</b> apply that block as Li_non-genotyped' (Li_non-genotyped V), with Jacobi-preconditioned CG and checked true residuals. Approximate solves must converge.</li>",
-  "<li><b>reduced:</b> retain genotyped individuals and the full dependency closure in the pedigree factor, then cache the smaller direct factorization. This preserves the genotype relationship block; final PCA still covers all pedigree individuals.</li></ul>",
+  "<li><b>reduced:</b> retain genotyped individuals and the full dependency closure in the pedigree factor, then cache the smaller direct factorization. The backend audit below identifies whether CHOLMOD was actually used. This preserves the genotype relationship block; final PCA still covers all pedigree individuals.</li></ul>",
   "<div class='note'><b>Interpretation.</b> Time and memory are separate objectives. Peak RSS is measured by the operating system for each fresh R process, not inferred from allocated bytes. ",
   "All methods use one computational thread and identical data, seed and PCA settings. Accuracy is checked against cached Cholesky: eigenvalue, aligned-score, trace and variance-proportion relative errors and subspace distance must be at most 1e-6. ",
   "Failed or inaccurate runs remain visible and receive no reported speedup. PCG's inner residual tolerance alone does not guarantee PCA accuracy.</div>",

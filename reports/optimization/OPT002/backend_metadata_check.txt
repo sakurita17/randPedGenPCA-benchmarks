@@ -1,0 +1,1 @@
+PASS: recorded dCHMsimpl/CHOLMOD; one factorization; d/u/x/sdev/varProps equal to saved reduced result at tolerance 1e-10.

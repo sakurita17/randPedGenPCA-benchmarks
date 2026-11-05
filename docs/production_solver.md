@@ -4,6 +4,9 @@ The production route is **exact dependency reduction followed by cached direct
 factorization**. It is the same route for every pedigree/genotyping size; no
 threshold chooses separate implementations for 500 versus 4,000 animals.
 
+In the final timed runs, the direct backend was CHOLMOD (`dCHMsimpl`), with one
+factorization per PCA. See the [backend audit and Strandén et al. reference](reduced_cholmod.md).
+
 1. Compute the sparse inverse relationship factor Li once.
 2. Retain genotyped individuals and their full dependency closure in that factor.
 3. Build the resulting non-genotyped precision block and factor it once.

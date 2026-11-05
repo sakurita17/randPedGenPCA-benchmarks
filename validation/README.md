@@ -43,6 +43,8 @@ See [OPT-001](../docs/optimization_OPT001.md) for versions, tests and commands.
 - `solver_experiment_worker.R`: one PCA; saves fits, convergence diagnostics,
   source snapshots and explicit failure status. No silent PCG fallback.
 - `render_solver_report.R`: offline English comparison HTML from measured CSVs.
+- `audit_solver_backends.R`: audits factor classes and reuse from the saved timed
+  runs, distinguishing CHOLMOD from a possible LU fallback without retiming them.
 
 See [OPT-002](../docs/optimization_OPT002.md) for algorithms, tolerances, versions,
 the incremental ancestor-queue improvement and reproduction commands.

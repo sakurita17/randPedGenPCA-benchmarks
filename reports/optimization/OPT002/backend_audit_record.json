@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-05",
+  "benchmark_parent_commit": "ff46084b53fc676f385fbe7eea49ada3582aac46",
+  "change": "Identify the existing reduced strategy as reduced + CHOLMOD using saved measured-process diagnostics; add backend metadata to future runs.",
+  "new_independent_solver": false,
+  "production_numerical_code_changed": false,
+  "historical_timing_csvs_changed": false,
+  "audited_runs": 18,
+  "reduced_CHOLMOD_runs": 6,
+  "reduced_factor_class": "dCHMsimpl",
+  "configured_factorization": "permuted simplicial LDL-transpose",
+  "factorizations_per_reduced_PCA": 1,
+  "new_worker_integration_check": "g500: successful, output fields equal to saved reduced result at tolerance 1e-10; not added to historical timing medians",
+  "literature_doi": "10.1111/jbg.12257",
+  "larger_pedigree_measurement": "pending; n=20000 is the largest pedigree in this solver comparison",
+  "published": false,
+  "audit_csv_sha256": "d67a6e2edb9d4a49d18e77e5243d6933572b15d7db168ca7f3a8e66da8cbec53"
+}

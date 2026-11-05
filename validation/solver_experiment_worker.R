@@ -44,6 +44,10 @@ write.csv(data.frame(method = method, status = if (is.null(failure)) "ok" else "
   pca_elapsed_sec = elapsed, preparation_sec = pick("preparation_sec"),
   retained_n = pick("retained_n"), system_dimension = pick("system_dimension"),
   factorization_count = pick("factorization_count"), factor_mib = pick("factor_bytes") / 1024^2,
+  factor_class = pick("factor_class", NA_character_),
+  factor_backend = if (!is.null(diagnostics$factor_class) &&
+    methods::extends(diagnostics$factor_class, "CHMfactor")) "CHOLMOD" else
+    if (method == "pcg") "matrix-free R PCG" else "other/none",
   max_pcg_iterations = maximum(history$iterations), max_true_relative_residual = maximum(history$relative_residual),
   all_rhs_converged = if (is.null(diagnostics)) FALSE else all(history$converged),
   input_md5 = unname(tools::md5sum(dataset)), dependency_source_md5 = dependency_md5,
