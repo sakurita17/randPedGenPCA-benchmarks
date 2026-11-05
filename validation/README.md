@@ -11,14 +11,17 @@
 - `followup_worker.R`: exact reference, exact comparisons and fixed-pedigree subset generation.
 - `followup_job.sh`: Eddie batch wrapper for those two experiments.
 
-## Requested profiling method: lineprof
+## Local profiling: profvis
 
-- `profile_lineprof.R`: profiles a saved dataset directly in R.
-- `lineprof_job.sh`: submits the two saved fixed-pedigree profiling cases to Eddie.
-- `view_lineprof.R`: opens the profile locally with `shine()` and remaps source paths.
+- `profile_profvis.R`: profiles one saved dataset in R; saves raw Rprof measurements, a native profvis widget, PCA fit and a self-contained native HTML report.
+- `profvis_utils.R`: checks dependency source references and locates Pandoc for HTML export.
+- `view_profvis.R`: opens or rebuilds a saved native report without rerunning PCA.
 
-The earlier `profile_pca.R`/`profile_job.sh` alternative and its documentation were
-moved to `archive/cleanup_20261102/`. Use lineprof for the currently requested method.
+Read [the local profvis guide](../docs/profiling_profvis.md) before running.
+The old lineprof driver, custom viewer, custom reports and Eddie wrapper are
+preserved in `archive/profiling_lineprof_20261104/`, with their original hashes.
+The earlier `profile_pca.R`/`profile_job.sh` alternative remains in
+`archive/cleanup_20261102/`. Neither historical workflow is an active entry point.
 
 ## Results and reports
 

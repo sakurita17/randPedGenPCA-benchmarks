@@ -3,7 +3,7 @@
 args <- commandArgs(TRUE)
 if (length(args) < 3L) stop("Specify DATASET PACKAGE_ROOT OUTPUT [CENTER Q L TRACE SEED]")
 if (!requireNamespace("lineprof", quietly = TRUE))
-  stop("Install hadley/lineprof in the project R library before submitting this job.")
+  stop("Install hadley/lineprof in a library available to this R session.")
 dataset <- normalizePath(args[1], mustWork = TRUE)
 package_root <- normalizePath(args[2], mustWork = TRUE)
 output <- args[3]

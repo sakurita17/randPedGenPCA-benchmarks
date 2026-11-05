@@ -1,0 +1,85 @@
+{
+  "recorded_date": "2026-11-03",
+  "purpose": "Code reference before lineprof profiling; not a performance-optimization result.",
+  "benchmarks_commit": "f26cb2378440393992bc3e264a4e5749a09fd2c2",
+  "randPedGenPCA_commit": "f1b8a45826dd62d209fd3851133b22768ebc0531",
+  "pedigreeTools_local_commit": "3d8914d37fbe56fa82d58fab4dad72fe67799f6e",
+  "pedigreeTools_eddie_correspondence": "Not yet verified; record installed environment and function definitions on Eddie.",
+  "randPedGenPCA_source_sha256": {
+    "utils.R": "b5d1beb507c1954d82a27ca0c16248dbdeefe83a0db7fc6683c0b33f19aac848",
+    "rhpca.R": "6f36849ca4fbb011f4da3f6d18528ce715a0891c8e9c181ccb4e1cf5f4647ff0",
+    "hutchH.R": "c72fe11dc7dda1b52cf4780b9dddf38f18bcb2e414d92763299641793be1ed7e"
+  },
+  "data_files_on_eddie": [
+    "output/followup_genotyped_20261031_182624_492600/data_g500.rds",
+    "output/followup_genotyped_20261031_182624_492600/data_g4000.rds"
+  ],
+  "dataset_checksums_on_eddie": null,
+  "settings": {
+    "n": 20000,
+    "n_genotyped": [
+      500,
+      4000
+    ],
+    "markers": 1000,
+    "rho": 5,
+    "q": 4,
+    "l": 20,
+    "centredH": false,
+    "centred": "0.5",
+    "epsilon": 0.01,
+    "trace_vectors": 50,
+    "seed": 123,
+    "threads": 1,
+    "score_scaling": "U*d",
+    "profiler": "lineprof",
+    "sampling_interval_sec": 0.02,
+    "torture": false
+  },
+  "profiler_on_eddie": "Confirmed by user-provided R output on 2026-11-03",
+  "profiling_job_submitted": false,
+  "randPedGenPCA_source_md5": {
+    "utils.R": "4c591732d747e72a03d63cc352e8600f",
+    "rhpca.R": "f179da392b4b95de22d9a8efce1eabb6",
+    "hutchH.R": "3afd3c36bf2ed2a2d55c93e7381c698b"
+  },
+  "lineprof_version_on_eddie": "0.1.9001",
+  "lineprof_git_sha": "972e71dca0087ed8452e21f914fd612376075d5b",
+  "pedigreeTools_version_on_eddie": "0.2",
+  "planned_profiling_location": "local_mac",
+  "profile_dataset_files_local": [
+    "eddie_results/followup_genotyped_20261031_182624_492600/data_g500.rds",
+    "eddie_results/followup_genotyped_20261031_182624_492600/data_g4000.rds"
+  ],
+  "local_dataset_availability": "Downloaded and verified: pedigree=20000, markers=1000, genotyped=500/4000; identical pedigree and nested unchanged genotypes.",
+  "local_dataset_checksums": [
+    {
+      "file": "eddie_results/followup_genotyped_20261031_182624_492600/data_g500.rds",
+      "bytes": 2416026,
+      "sha256": "60b83599fdc919b8d2573a0f89a8e8cd5c98288e69ef5e1d7894d20c321e4d56",
+      "md5": "295dc5f8ff461efd6493480c04650505"
+    },
+    {
+      "file": "eddie_results/followup_genotyped_20261031_182624_492600/data_g4000.rds",
+      "bytes": 16461526,
+      "sha256": "9cd4374d4daf5fdfdddf95c0df92fcbd1edd9bf17da7f317da72a19b2f180e6d",
+      "md5": "447bcb2f85144c13cc76ae7859feeabe"
+    }
+  ],
+  "local_data_verification_date": "2026-11-03",
+  "profvis_migration": {
+    "date": "2026-11-04",
+    "profiler": "profvis",
+    "installed_version_on_mac": "0.4.0",
+    "entry_point": "validation/profile_profvis.R",
+    "guide": "docs/profiling_profvis.md",
+    "sampling_interval_sec": 0.02,
+    "timing": "elapsed",
+    "simplify": false,
+    "rerun": false,
+    "scientific_code_changed": false,
+    "target_size_profiles_run": false,
+    "previous_settings_scope": "The top-level lineprof settings describe the preserved historical baseline, not the current profiler.",
+    "dependency_source_refs": "Reinstall the frozen local pedigreeTools source with --with-keep.source before target-size runs."
+  }
+}

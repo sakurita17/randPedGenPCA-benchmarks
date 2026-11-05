@@ -12,11 +12,12 @@ Freeze all three code components, not just the benchmark driver:
 - The randPedGenPCA package inside the neighbouring RandPedGenPCA repository.
 - pedigreeTools, including the version actually installed on Eddie.
 
-As inspected on 3 November 2026, the benchmark repository has only its initial
-commit and most current files are untracked. The RandPedGenPCA repository also
-has uncommitted package changes. The pedigreeTools working tree was clean at
-`3d8914d37fbe56fa82d58fab4dad72fe67799f6e`. These observations are not a baseline
-freeze and do not prove which pedigreeTools binary was installed on Eddie.
+The frozen scientific baseline is recorded in
+`reports/optimization/baseline_versions.json`: benchmark commit `f26cb23`,
+randPedGenPCA commit `f1b8a45` and pedigreeTools commit `3d8914d`.
+The profvis migration is a subsequent workflow change; record its reviewed
+commit separately when committed. These local records do not prove which
+pedigreeTools binary was installed on Eddie.
 
 Before committing, review the relevant changes in each repository. A baseline
 commit must reflect the actual package, including intended removals; a commit
@@ -37,7 +38,7 @@ or a complete archived environment.
 
 ## 2. Fix the inputs and numerical settings
 
-Use the already saved Eddie datasets:
+Use unchanged copies of the already saved datasets:
 
 ```text
 output/followup_genotyped_20261031_182624_492600/data_g500.rds
@@ -51,21 +52,30 @@ Record hashes of the datasets before running and reuse those exact files.
 Store the original fits alongside the immutable reference. Do not regenerate
 new inputs between versions when testing an optimization.
 
-The local download currently contains CSVs and settings, not these datasets or
-the original fit RDS files. Check and preserve them on Eddie before making code
+Profiling is now planned on the Mac. Download these datasets unchanged into
+`eddie_results/followup_genotyped_20261031_182624_492600/`; follow the local
+instructions in [the profvis guide](profiling_profvis.md). Compare future
+reference/candidate performance on the same Mac, not against historical Eddie
+timings. The previous profiling batch wrapper is archived and is not used here.
+
+The two RDS inputs have been downloaded and their hashes recorded in
+`reports/optimization/local_input_checksums.csv`. Verify them before making code
 changes. Do not call an old git revision a verified reference for Eddie until
 source/package correspondence has been checked.
 
 ## 3. Profile the unchanged reference
 
-Follow [the lineprof guide](profiling_lineprof.md). The prepared job executes R
-directly with `lineprof`, interval=0.02 seconds and torture=FALSE. Inspect the
+Follow [the profvis guide](profiling_profvis.md). The local driver executes R
+directly with `profvis`, interval=0.02 seconds, elapsed timing and torture=0.
+Reinstall the frozen pedigreeTools source with `--with-keep.source` so its
+functions have source references in the native report. Inspect the
 cost of getLInv, Hutch++, repeated getHx calls, implicitMasuda, sparse solves,
 orthogonalization and garbage collection.
 
-Repeated reconstruction/solution of the non-genotyped block is a hypothesis,
-not an established bottleneck from the small installation smoke test. The
-target-size profile needs to be collected and interpreted before optimization.
+The historical lineprof runs concentrated their sampled time in Cholesky within
+the non-genotyped block solve. Collect and inspect the new native profvis
+profiles before claiming the same proportions. Reusing a fixed factorization
+remains an optimization hypothesis; changing the profiler is not an optimization.
 
 ## 4. Make one change and verify equivalence
 
@@ -97,10 +107,10 @@ candidate runs. Initially aim for three repeated measurements with the same PCA
 seed and inputs. These repetitions measure runtime variation, not variation in
 the simulated population. Keep raw measurements and report the median runtime.
 Record peak process RSS using the same convention in both versions; sampled
-lineprof allocations are not a substitute for peak RSS.
+profvis allocations are not a substitute for peak RSS.
 
 Keep compute time separate from complete process time, loading, saving and
-diagnostics. Do not use lineprof's instrumented time to claim a speedup.
+diagnostics. Do not use profvis's instrumented time to claim a speedup.
 
 For each accepted change, record:
 

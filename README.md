@@ -13,12 +13,12 @@ in Excel. These are local files; no website or server is required.
 | Original R simulation/scalability benchmark | `R/run_scalability_benchmark.R` | [R benchmark guide](R/README_scalability_benchmark.md) |
 | Large-population experiment used on Eddie | `validation/run_large_population.py` | [Large-population guide](docs/large_population_exercise.md) |
 | Exact-reference and fixed-pedigree genotyping experiments | `validation/run_followups.py` | [Follow-up guide](docs/followup_experiments.md) |
-| Profiling with the requested Advanced R first-edition method | `validation/profile_lineprof.R` and `validation/lineprof_job.sh` | [lineprof guide](docs/profiling_lineprof.md) |
+| Local profiling and native interactive HTML reports | `validation/profile_profvis.R` and `validation/view_profvis.R` | [Local profvis guide](docs/profiling_profvis.md) |
 
 The scientific computations are in R. The Python launchers used for completed
-experiments are retained to reproduce those experiments. The current lineprof
-profiling job runs directly in R. Submit compute jobs through `qsub` on Eddie;
-do not run large PCA calculations on a login node.
+experiments are retained to reproduce those experiments. The current profvis
+profiling workflow runs directly in R on the Mac. For separate computations
+on Eddie, submit jobs through `qsub` rather than using a login node.
 
 ## Folder map
 
@@ -29,6 +29,7 @@ do not run large PCA calculations on a login node.
 - `eddie_results/`: unmodified CSVs/configurations downloaded from Eddie.
 - `reports/eddie_comparison/`: English HTML summary and Excel workbook; technical tables in `data/`, figures in `figures/`.
 - `archive/cleanup_20261102/`: previous local outputs, older validation workflows, alternative profiler and Spanish reports. Files were archived, not deleted.
+- `archive/profiling_lineprof_20261104/`: superseded lineprof scripts, custom viewers/reports and guide, preserved with a SHA-256 manifest.
 
 New experiment results are created in `output/` when an experiment is launched.
 Previous local results were moved to `archive/cleanup_20261102/output/`.
@@ -48,9 +49,10 @@ The report defaults to English. Spanish/bilingual text can be generated with
 `summarise_eddie.py --language es` or `--language both`; the R exporter accepts
 `reports/eddie_comparison es`, and the HTML renderer accepts `--language es`.
 
-For the next profiling step, read [the lineprof guide](docs/profiling_lineprof.md)
-before installing or submitting anything. It explains what is executed and what
-the time/memory measurements mean.
+For profiling, read [the profvis guide](docs/profiling_profvis.md). It explains
+source-reference preparation, the two local runs and how to open/share each
+native `profile.html`. Old lineprof results remain historical records in
+`output/profile_local_20261103/`; new results use `output/profvis_local_20261104/`.
 
 The [Hutch++ trace algorithm guide](docs/hutch_trace_algorithm.md) explains the
 estimator, its vector budget and its connection to PCA.
@@ -62,4 +64,5 @@ correction to eigenvalue-scaled score comparisons.
 For the reference-version, correctness and before/after measurement workflow,
 read [the optimization protocol](docs/optimization_protocol.md). The initial
 [change log](reports/optimization/change_log.csv) records historical reference
-measurements; baseline commits and any optimization results remain to be recorded.
+measurements. Frozen code commit IDs are recorded in
+`reports/optimization/baseline_versions.json`; no optimization has been measured.
