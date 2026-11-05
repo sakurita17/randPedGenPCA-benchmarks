@@ -80,3 +80,9 @@ remains separate from the three-strategy study below.
 dependency reduction alongside cached Cholesky. It records comparisons on the
 saved 500/4,000-genotyped cases, accuracy, peak RSS and native profvis component
 reviews. The English table report is `reports/optimization/OPT002/comparison.html`.
+
+[Direct operator verification](docs/reduction_equivalence.md) checks the reduced
+genotyped inverse product, full H products and centered H products against frozen
+references and independent small dense examples. It includes the block-factor
+proof, predeclared numerical tolerances and prior-literature limitations.
+The English report is `reports/validation/reduced_operators/summary.html`.

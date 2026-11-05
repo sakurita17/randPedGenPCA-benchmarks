@@ -49,6 +49,14 @@ the incremental ancestor-queue improvement and reproduction commands.
 
 ## Results and reports
 
+- `verify_reduced_operators.R`: direct inverse-genotyped, H and centered H product
+  checks against frozen full-system sources and independent small dense matrices.
+  Uses a new output folder; does not change production code or timing results.
+- `render_operator_verification.R`: creates an offline English verification report.
+
+See [operator equivalence](../docs/reduction_equivalence.md) for the proof,
+predeclared tolerances, tested inputs and limits on paper novelty claims.
+
 - `summarise_eddie.py`: merges and audits downloaded CSVs into comparison tables.
 - `export_eddie_tables.R`: exports Excel and figures; defaults to English.
 - `render_eddie_report.py`: renders the offline HTML summary; defaults to English.
