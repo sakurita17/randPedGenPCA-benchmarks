@@ -86,3 +86,7 @@ genotyped inverse product, full H products and centered H products against froze
 references and independent small dense examples. It includes the block-factor
 proof, predeclared numerical tolerances and prior-literature limitations.
 The English report is `reports/validation/reduced_operators/summary.html`.
+
+The [Masuda code walkthrough](docs/masuda_code_walkthrough.md) compares the
+original function, factorization reuse and exact auxiliary reduction, with an
+annotated shared function body and explicit input/output dimensions.
