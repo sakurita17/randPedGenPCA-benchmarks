@@ -1,0 +1,21 @@
+          used  (Mb) gc trigger  (Mb) limit (Mb) max used  (Mb)
+Ncells 1884206 100.7    2967224 158.5         NA  2967224 158.5
+Vcells 5336922  40.8   10146329  77.5      24576  7228890  55.2
+       60.99 real        60.41 user         0.47 sys
+          1069973504  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               68184  page reclaims
+                  46  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  10  voluntary context switches
+                6440  involuntary context switches
+       1554445075731  instructions retired
+        229078915556  cycles elapsed
+           460538888  peak memory footprint

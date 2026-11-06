@@ -4,6 +4,12 @@ This records the OPT-001 reference state. Current solver extensions and installe
 versions are documented in [OPT-002](optimization_OPT002.md). The version examples
 below describe OPT-001, not the newest installed dependency.
 
+The separate [target-size comparison protocol](factorization_target_comparison.md)
+uses frozen OPT-001 versions to measure the original-versus-cached change without
+dependency reduction on the saved 20,000-animal cases. Its results are stored in
+`reports/optimization/OPT001_target_20261106/`; the small validation below remains
+an unchanged historical record.
+
 Implemented on 5 November 2026. This changes repeated factorization work, not
 the Schur-complement formula, PCA parameters or score scaling.
 

@@ -51,6 +51,11 @@ the incremental ancestor-queue improvement and reproduction commands.
 
 ## Results and reports
 
+- `run_factorization_comparison.R`: original versus cached PCA in isolated
+  libraries; `frozen_opt001` selects the first cache-only version, without reduction.
+- `render_factorization_report.R`: total-runtime comparison with output accuracy
+  and full-pedigree ID checks; keeps factor reuse separate from dependency reduction.
+
 - `verify_reduced_operators.R`: direct inverse-genotyped, H and centered H product
   checks against frozen full-system sources and independent small dense matrices.
   Uses a new output folder; does not change production code or timing results.
