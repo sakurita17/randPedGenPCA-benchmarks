@@ -1,0 +1,17 @@
+"n","genotyped","pedigree_percent","method","runs","median_pca_sec","median_peak_rss_mib","retained_n","internal_dimension","factor_class","speedup_vs_cached_full"
+400,2,0.5,"cholesky",3,0.463,263.1875,400,398,"dCHMsimpl",1
+400,2,0.5,"reduced",3,0.463,261.609375,176,174,"dCHMsimpl",1
+400,4,1,"cholesky",3,0.463,267.703125,400,396,"dCHMsimpl",1
+400,4,1,"reduced",3,0.464,265.234375,193,189,"dCHMsimpl",0.997844827586207
+400,8,2,"cholesky",3,0.461,267.96875,400,392,"dCHMsimpl",1
+400,8,2,"reduced",3,0.459,271.3125,221,213,"dCHMsimpl",1.00435729847495
+400,16,4,"cholesky",3,0.478,265.984375,400,384,"dCHMsimpl",1
+400,16,4,"reduced",3,0.476,262.25,267,251,"dCHMsimpl",1.00420168067227
+400,40,10,"cholesky",3,0.465,266.296875,400,360,"dCHMsimpl",1
+400,40,10,"reduced",3,0.468,265.0625,302,262,"dCHMsimpl",0.993589743589744
+400,80,20,"cholesky",3,0.462,269.578125,400,320,"dCHMsimpl",1
+400,80,20,"reduced",3,0.465,269.953125,327,247,"dCHMsimpl",0.993548387096774
+400,160,40,"cholesky",3,0.466,271.171875,400,240,"dCHMsimpl",1
+400,160,40,"reduced",3,0.471,265.40625,348,188,"dCHMsimpl",0.989384288747346
+400,240,60,"cholesky",3,0.473,271.609375,400,160,"dCHMsimpl",1
+400,240,60,"reduced",3,0.464,277.125,377,137,"dCHMsimpl",1.01939655172414

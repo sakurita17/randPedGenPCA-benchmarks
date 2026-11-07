@@ -1,0 +1,1 @@
+PASS: actual R full-study gate rejects missing pilot approval; changed source rejected; original test files restored.

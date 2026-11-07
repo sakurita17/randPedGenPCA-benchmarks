@@ -1,0 +1,1 @@
+PASS: full-before-pilot gate; preparation dependency; two pilot tasks; duplicate submission guard; 24 full tasks; resource override. qsub was mocked; no remote jobs submitted.

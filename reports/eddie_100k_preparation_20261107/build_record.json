@@ -1,0 +1,378 @@
+{
+  "date": "2026-11-07",
+  "purpose": "Preparation only: frozen transferable Eddie study, fixed 100000-animal pedigree and nested genotyping through 60 percent",
+  "remote_jobs_submitted": false,
+  "large_population_generated_on_Mac": false,
+  "bundle": "output/eddie_n100k_g60_20261107.tar.gz",
+  "bundle_bytes": 184694,
+  "bundle_sha256": "e822a5049d12809eb078a43a0beb0aa8921c7dbaf0da2cfd3444d561bc84c9a2",
+  "benchmark_parent_commit": "0cdf44d4bd7ec7f004536b67c1235ef743c1830b",
+  "scientific_sources": {
+    "pedigreeTools_commit": "4820a1eaffb825c7a5b64f42a1adf0c4d9d4aec6",
+    "randPedGenPCA_commit": "a85ab852f67ea2d9f2165a689fc298a4833d958b"
+  },
+  "source_manifest": [
+    {
+      "file": "packages/pedigreeTools/COPYING",
+      "md5": "d32239bcb673463ab874e80d47fae504"
+    },
+    {
+      "file": "packages/pedigreeTools/DESCRIPTION",
+      "md5": "f731e58da9f08bd4e45fd8f31b0a4ee3"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/example1.md",
+      "md5": "510bb6461519f3250f11fd5526bd1fb1"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/example2.md",
+      "md5": "926e213d0a5a824e00dad2ae33e36991"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/example3.md",
+      "md5": "204df56169224c87f476d4469403964b"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/example4.md",
+      "md5": "b6ee8e918e3cb84d6f41d870d7cc6217"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/example5.md",
+      "md5": "e1bfbcec503445f2fa321b12adf0e862"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/gamma_example.R",
+      "md5": "c0bcab90381dee14ae8d849233436849"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/gamma_pedigrees/gamma_multiple1.txt",
+      "md5": "b7fb4a77ee4910742a18607e119d5445"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/gamma_pedigrees/gamma_multiple2.txt",
+      "md5": "85d90062002fdc579303585ca0933947"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/gamma_pedigrees/gamma_multiple4.txt",
+      "md5": "9ccc5ca849208a3b0e182dbce767344b"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/gamma_pedigrees/gamma_single.txt",
+      "md5": "c8a0bbcc640b05b8927676eaf9ead762"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/gamma_pedigrees/ped_multiple1.ped",
+      "md5": "cc693882d640f25a082826e4281c307c"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/gamma_pedigrees/ped_multiple2.ped",
+      "md5": "00bd48655aef7964204e21a2992130b2"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/gamma_pedigrees/ped_multiple3.ped",
+      "md5": "e6084091e9e72bb2295a0444bc716219"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/gamma_pedigrees/ped_multiple4.ped",
+      "md5": "cc693882d640f25a082826e4281c307c"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/gamma_pedigrees/ped_single.ped",
+      "md5": "ae0a0da043d8437d946341b468356835"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/gamma_pedigrees/ped_without.ped",
+      "md5": "917f169520864208efc0e8cee3648fb3"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/methods_getGx_getHx.md",
+      "md5": "c8c74331ff9a65098413b58f916b80dc"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/pedA.jpg",
+      "md5": "34be543a461e7aba5ece5e9cf442fa5d"
+    },
+    {
+      "file": "packages/pedigreeTools/inst/examples/pedA.pdf",
+      "md5": "65084c406794d1fd1801b8de2d1ff39b"
+    },
+    {
+      "file": "packages/pedigreeTools/man/Dmat.Rd",
+      "md5": "f262527f33f72df47035a12a566f56ec"
+    },
+    {
+      "file": "packages/pedigreeTools/man/editPed.Rd",
+      "md5": "af2972984bb547825344c6232ef03672"
+    },
+    {
+      "file": "packages/pedigreeTools/man/getA.Rd",
+      "md5": "27a63572a3b0d40a0fcfb9da79322a36"
+    },
+    {
+      "file": "packages/pedigreeTools/man/getAInv.Rd",
+      "md5": "309f77764fccf8b9ecfa78974d8f76b7"
+    },
+    {
+      "file": "packages/pedigreeTools/man/getASelfing.Rd",
+      "md5": "0b2201bb078f301fd183378fc3024d25"
+    },
+    {
+      "file": "packages/pedigreeTools/man/getASubset.Rd",
+      "md5": "249800e58155c43a0621a775e046a31a"
+    },
+    {
+      "file": "packages/pedigreeTools/man/getG.Rd",
+      "md5": "ab440e17cc2489ff67eb8d1a96ebf623"
+    },
+    {
+      "file": "packages/pedigreeTools/man/getGammaGB.Rd",
+      "md5": "8159419ab0c8d3a080e2b7b2e20012ad"
+    },
+    {
+      "file": "packages/pedigreeTools/man/getGammaL.Rd",
+      "md5": "f1a86618e3fc592dcb70badd1733d539"
+    },
+    {
+      "file": "packages/pedigreeTools/man/getGenAncestors.Rd",
+      "md5": "bfc288de996878c0088d1623e92c7bc4"
+    },
+    {
+      "file": "packages/pedigreeTools/man/getGx.Rd",
+      "md5": "82ffb2a15712a40739818e50037e38de"
+    },
+    {
+      "file": "packages/pedigreeTools/man/getH.Rd",
+      "md5": "36811e37441f4742f736cd279fda415f"
+    },
+    {
+      "file": "packages/pedigreeTools/man/getHx.Rd",
+      "md5": "c1fb232c91a573d4867abd7fa538c34c"
+    },
+    {
+      "file": "packages/pedigreeTools/man/getT.Rd",
+      "md5": "2e52a190a6356bfc3b20edc53cd946de"
+    },
+    {
+      "file": "packages/pedigreeTools/man/getTInv.Rd",
+      "md5": "fe7b2f0f56980ec78dce3d8329504948"
+    },
+    {
+      "file": "packages/pedigreeTools/man/inbreeding.Rd",
+      "md5": "51bc897cfa86f649a5807baa2968c92e"
+    },
+    {
+      "file": "packages/pedigreeTools/man/masudaDiagnostics.Rd",
+      "md5": "a893040c4d6c35b77b92d7626498f19e"
+    },
+    {
+      "file": "packages/pedigreeTools/man/ped2DF.Rd",
+      "md5": "40e21b408c2d8e6ecafbe0e37433b35a"
+    },
+    {
+      "file": "packages/pedigreeTools/man/pedigree-class.Rd",
+      "md5": "31e07ece60cb249be5eb23346f1442fd"
+    },
+    {
+      "file": "packages/pedigreeTools/man/pedigree.Rd",
+      "md5": "9376c9aaddf98fd9d30c599bc1a7ef2a"
+    },
+    {
+      "file": "packages/pedigreeTools/man/prepareMasuda.Rd",
+      "md5": "542dbd86f8282b0acb72bc6bfdadaf38"
+    },
+    {
+      "file": "packages/pedigreeTools/man/prunePed.Rd",
+      "md5": "a56dc0510fbbc2a6af0782f20a5fdf2f"
+    },
+    {
+      "file": "packages/pedigreeTools/man/relfactor.Rd",
+      "md5": "548d2624607db628928a2e56b60b8e47"
+    },
+    {
+      "file": "packages/pedigreeTools/man/relfactorInv.Rd",
+      "md5": "488e0274d5746bcd16db717ea06bc267"
+    },
+    {
+      "file": "packages/pedigreeTools/NAMESPACE",
+      "md5": "e8db677d5088deebfbf658d3d810f527"
+    },
+    {
+      "file": "packages/pedigreeTools/R/AllClass.R",
+      "md5": "4e4939d6910f4c7a0fa8d43e6f502660"
+    },
+    {
+      "file": "packages/pedigreeTools/R/genomic.R",
+      "md5": "57c7772508371cb5fc9f0e1ad43702de"
+    },
+    {
+      "file": "packages/pedigreeTools/R/getASelfing.R",
+      "md5": "1241e0ee776c8cedf0504dabc23d9d32"
+    },
+    {
+      "file": "packages/pedigreeTools/R/masuda-solvers.R",
+      "md5": "14d61e11108fc703c09a6373f030c99c"
+    },
+    {
+      "file": "packages/pedigreeTools/R/metafounders.R",
+      "md5": "fd52eaeb6db8fa4ea29237c50d193e08"
+    },
+    {
+      "file": "packages/pedigreeTools/R/pedigree.R",
+      "md5": "cf1d16dd46433edd5ae7f618972b2b4b"
+    },
+    {
+      "file": "packages/pedigreeTools/R/pedigreeTools-package.R",
+      "md5": "9bd455bfc8cd6bb57ef170b538b5e06c"
+    },
+    {
+      "file": "packages/pedigreeTools/R/RcppExports.R",
+      "md5": "12070bb1cf0f33b898aa98cfd6e4ee5d"
+    },
+    {
+      "file": "packages/pedigreeTools/R/utils.R",
+      "md5": "eb246d4ad9c268c7a44c7564b04c9ddb"
+    },
+    {
+      "file": "packages/pedigreeTools/src/init.c",
+      "md5": "c30a114b27646074fd47cf650b1cb835"
+    },
+    {
+      "file": "packages/pedigreeTools/src/pedigree.c",
+      "md5": "65458bc1ec854a6695db2e453f19deaf"
+    },
+    {
+      "file": "packages/pedigreeTools/src/pedigree.h",
+      "md5": "5ee267ff615de2ebb01edd9e80910bca"
+    },
+    {
+      "file": "packages/pedigreeTools/src/rcpp_functions.cpp",
+      "md5": "ff1af82ba045dac735e7e53eb0d970c6"
+    },
+    {
+      "file": "packages/pedigreeTools/src/RcppExports.cpp",
+      "md5": "5b9ee62ca7b2eefa5d8f69d8b60f22ac"
+    },
+    {
+      "file": "packages/randPedGenPCA/DESCRIPTION",
+      "md5": "57d59b027358962b0f10e0ed40b975b1"
+    },
+    {
+      "file": "packages/randPedGenPCA/man/hutchH.Rd",
+      "md5": "e5e48f03fb58c926deb6565092a67a1f"
+    },
+    {
+      "file": "packages/randPedGenPCA/man/randPedGenPCA-package.Rd",
+      "md5": "38ab6a07c47ebecc9e8954b74af3e3c4"
+    },
+    {
+      "file": "packages/randPedGenPCA/man/rhpca.Rd",
+      "md5": "f8bb53eb090657170a4cf844289828a0"
+    },
+    {
+      "file": "packages/randPedGenPCA/NAMESPACE",
+      "md5": "b296ada51aca8abfe6ed26e4672c52d1"
+    },
+    {
+      "file": "packages/randPedGenPCA/R/hutchH.R",
+      "md5": "04fa232a996c2f85e350ce8ef0ee70b7"
+    },
+    {
+      "file": "packages/randPedGenPCA/R/plot.R",
+      "md5": "444d27c20c3b43fbcb3719fa84bcece6"
+    },
+    {
+      "file": "packages/randPedGenPCA/R/randPedGenPCA-package.R",
+      "md5": "e519b04d3f2dacddba72edec0afcad8f"
+    },
+    {
+      "file": "packages/randPedGenPCA/R/rhpca.R",
+      "md5": "cf234386264fd4849a2128b793548a90"
+    },
+    {
+      "file": "packages/randPedGenPCA/R/utils.R",
+      "md5": "82edee8657c9ce2bf9c5cc83f94e1528"
+    },
+    {
+      "file": "RUN_ON_EDDIE.md",
+      "md5": "6b94d8786ae7778f9064dddf687b418d"
+    },
+    {
+      "file": "source_versions.txt",
+      "md5": "c0972a093387b76097fc71fe45cb64dc"
+    },
+    {
+      "file": "validation/eddie_100k/common.R",
+      "md5": "f13adf166cdac2884aac26d1224044eb"
+    },
+    {
+      "file": "validation/eddie_100k/fit.R",
+      "md5": "31c58d623a657e358c7550a06b7df60a"
+    },
+    {
+      "file": "validation/eddie_100k/pair_job.sh",
+      "md5": "6fb699c63b0d4a2450a2483007145355"
+    },
+    {
+      "file": "validation/eddie_100k/pair.R",
+      "md5": "6eed9307e0e58b784dd0bdbf44e29e20"
+    },
+    {
+      "file": "validation/eddie_100k/prepare_job.sh",
+      "md5": "7b04afa91e26fe98eeac4f3a7d0bbe13"
+    },
+    {
+      "file": "validation/eddie_100k/prepare.R",
+      "md5": "09bd7968d8e291d0eead82a584a8e1c8"
+    },
+    {
+      "file": "validation/eddie_100k/submit.sh",
+      "md5": "bb2bb6d6304eda5e49c575b2cb620a15"
+    },
+    {
+      "file": "validation/eddie_100k/summarise.R",
+      "md5": "d003282ff458f54fe03e64633a524e0b"
+    },
+    {
+      "file": "validation/large_population.R",
+      "md5": "5366f90004af3233ea3f9f6636f6d947"
+    }
+  ],
+  "planned_n": 100000,
+  "planned_counts": [
+    500,
+    1000,
+    2000,
+    4000,
+    10000,
+    20000,
+    40000,
+    60000
+  ],
+  "eligible_generations": "last six of ten, fixed pool across all scenarios",
+  "planned_pilot_pcas": 4,
+  "planned_full_pcas": 48,
+  "requested_job_resources": {
+    "slots": 1,
+    "h_vmem": "32G",
+    "h_rt": "48:00:00",
+    "pilot_concurrency": 1,
+    "full_concurrency": 2
+  },
+  "validation": {
+    "n": 400,
+    "markers": 40,
+    "full_task_mappings_passed": 24,
+    "successful_full_small_pcas": 48,
+    "final_source_private_package_installation": "passed on Mac; Eddie/Linux installation still to be performed by preparation job",
+    "final_source_small_pilot_pcas": 4,
+    "final_operator_checks": 4,
+    "all_accuracy_pass": true,
+    "source_tampering_rejected": true,
+    "missing_pilot_gate_rejected": true,
+    "submission_mock_only_no_qsub_on_remote": true,
+    "archived_bundle_manifest_verified": true,
+    "compiled_Mac_binaries_excluded": true
+  },
+  "normal_user_package_library_changed": false,
+  "published": false
+}

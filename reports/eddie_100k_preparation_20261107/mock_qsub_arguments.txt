@@ -1,0 +1,3 @@
+-terse -w e -l h_vmem=32G,h_rt=48:00:00 -m ea -M s2745345@ed.ac.uk validation/eddie_100k/prepare_job.sh
+-terse -w e -l h_vmem=32G,h_rt=48:00:00 -N pca100_pilot -t 1-2 -tc 1 -m ea -M s2745345@ed.ac.uk -hold_jid 991100 validation/eddie_100k/pair_job.sh pilot attempt1
+-terse -w e -l h_vmem=64G,h_rt=48:00:00 -N pca100_full -t 1-24 -tc 2 -m ea -M s2745345@ed.ac.uk validation/eddie_100k/pair_job.sh full attempt1

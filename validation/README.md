@@ -51,6 +51,12 @@ the incremental ancestor-queue improvement and reproduction commands.
 
 ## Results and reports
 
+- `eddie_100k/`: population preparation, paired array tasks, direct operator/PCA
+  verification, summaries and guarded pilot/full job submission. Fixed n=100,000,
+  nested genotyping up to 60%; one source bundle with isolated package installation.
+- `make_eddie_100k_bundle.R`: freezes scientific R/C sources and study scripts
+  for transfer to Eddie; compiled Mac libraries and old outputs are excluded.
+
 - `run_factorization_comparison.R`: original versus cached PCA in isolated
   libraries; `frozen_opt001` selects the first cache-only version, without reduction.
 - `render_factorization_report.R`: total-runtime comparison with output accuracy
