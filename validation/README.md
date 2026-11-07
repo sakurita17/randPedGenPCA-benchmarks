@@ -54,6 +54,8 @@ the incremental ancestor-queue improvement and reproduction commands.
 - `eddie_100k/`: population preparation, paired array tasks, direct operator/PCA
   verification, summaries and guarded pilot/full job submission. Fixed n=100,000,
   nested genotyping up to 60%; one source bundle with isolated package installation.
+  `recover_legacy.R` replays the original RNG sequence and rejects any difference
+  from the saved pedigree or original genotypes before accepting additional rows.
 - `make_eddie_100k_bundle.R`: freezes scientific R/C sources and study scripts
   for transfer to Eddie; compiled Mac libraries and old outputs are excluded.
 

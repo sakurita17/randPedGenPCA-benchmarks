@@ -1,0 +1,2 @@
+-terse -w e -l h_vmem=32G,h_rt=48:00:00 -m ea -M s2745345@ed.ac.uk -v PCA_EXISTING_DATASET=/Users/s2745345/Documents/GitHub/randPedGenPCA-benchmarks/output/eddie_g60_reuse_submit_mock/legacy.rds validation/eddie_100k/prepare_job.sh
+-terse -w e -l h_vmem=32G,h_rt=48:00:00 -N pca100_pilot -t 1-2 -tc 1 -m ea -M s2745345@ed.ac.uk -hold_jid 991200 validation/eddie_100k/pair_job.sh pilot attempt1

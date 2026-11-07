@@ -93,6 +93,8 @@ annotated shared function body and explicit input/output dimensions.
 
 The [Eddie 100,000-animal study](docs/eddie_100k_60percent.md) prepares nested
 genotyping from 0.5% to 60%, paired cached-full/reduced runs, pilot gates and
-English reports. The frozen transfer bundle is built with
+English reports. It reuses the existing saved pedigree and its 10% genotype
+cohort, recovering unretained marker states through verified original RNG replay.
+The frozen transfer bundle is built with
 `validation/make_eddie_100k_bundle.R`; computation and job orchestration use R
 and Bash, with no Python runtime dependency.

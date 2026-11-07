@@ -1,7 +1,7 @@
 # Rscript validation/make_eddie_100k_bundle.R NEW_BUNDLE_NAME
 # Freeze source, not compiled Mac libraries; no remote job is submitted here.
 args <- commandArgs(TRUE)
-name <- if (length(args)) args[1] else "eddie_n100k_g60_20261107"
+name <- if (length(args)) args[1] else "eddie_n100k_g60_reuse_20261107"
 if (!grepl("^[A-Za-z0-9_-]+$",name)) stop("Use a plain bundle name.")
 root <- normalizePath(".")
 dest <- file.path(root,"output",name)

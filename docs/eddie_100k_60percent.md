@@ -2,20 +2,47 @@
 
 ## Study design
 
-One simulated pedigree has 100,000 animals in ten generations of 10,000.
-The final six generations supply the 60,000 eligible genotyped animals.
-There are 1,000 markers. A fixed permutation produces nested subsets with
+Reuse the existing simulated pedigree with 100,000 animals in ten generations
+of 10,000 and its 10,000 saved genotyped animals. The final six generations
+supply the 60,000 eligible animals. There are 1,000 markers.
+A fixed, original-cohort-first permutation produces nested subsets with
 500, 1,000, 2,000, 4,000, 10,000, 20,000, 40,000 and 60,000 animals: respectively
 0.5%, 1%, 2%, 4%, 10%, 20%, 40% and 60% of the whole pedigree.
-Shared animals keep identical marker values; every scenario keeps the same pedigree.
+Shared animals keep identical marker values; every scenario keeps the original
+saved pedigree. Subsets through 10% come from the original cohort; the 10%
+dataset exactly matches its genotype matrix and IDs. Larger subsets contain
+the entire original cohort plus additional animals from the recovered pool.
+Sampling is not uniform across all six generations at every fraction.
+
+## Recovering information that was not saved
+
+The two original Eddie files were reported to have identical pedigrees and
+genotypes: 10,000 genotyped animals, 1,000 markers, ten generations, the last
+two eligible generations and seed 100123. The default source is
+benchmarks/output/large_20261031_173026_760549/data_100000.rds.
+
+Changing a percentage does not supply the missing 50,000 marker rows. Recovery
+re-executes the original simulation's RNG sequence, preserving the original
+sampling calls. It stores additional already-generated marker states for the
+last six generations without drawing extra random numbers. It checks the
+regenerated pedigree and saved genotype matrix/IDs with identical(), then keeps
+the ACTUAL saved pedigree object. Any mismatch stops preparation. The original
+file is never overwritten; its checksum is checked before and after recovery.
+
+This repeats the original simulation computation; it does not avoid all
+simulation work. It recovers unretained states, with preservation accepted only
+after exact checks pass. If generator/RNG versions differ, preparation must stop
+for investigation. Without recovery or another genotype source, the saved
+10,000-genotype cohort supports percentages only through 10% of this pedigree.
 
 Compare exactly two routes: `cholesky` (cached full auxiliary system) and
 `reduced` (exact dependency reduction plus cached CHOLMOD factor).
 Both return PCA for all 100,000 original individuals. No repeated-original
 solve, PCG, APY or dense exact H eigendecomposition is included.
 
-The genotype pool differs from the older experiment that sampled only the last
-two generations. Do not treat those earlier inputs as identical datasets.
+The eligible pool is broader than in the older experiment, but its saved 10%
+cohort is explicitly preserved as the direct input baseline. Other percentages
+change H. Old code timings are not matched timing baselines for the new solvers.
 The current simulator generates Mendelian segregation of independent markers
 through the pedigree; this controlled benchmark is not a calibrated real genome.
 
@@ -32,7 +59,7 @@ study scripts. It does not include compiled Mac libraries or old results.
 
 ```sh
 cd ~/Documents/GitHub/randPedGenPCA-benchmarks
-scp output/eddie_n100k_g60_20261107.tar.gz \
+scp output/eddie_n100k_g60_reuse_20261107.tar.gz \
   s2745345@eddie.ecdf.ed.ac.uk:~/HighlanderLab/jortiz/pca-benchmark/
 ssh s2745345@eddie.ecdf.ed.ac.uk
 ```
@@ -41,8 +68,8 @@ ssh s2745345@eddie.ecdf.ed.ac.uk
 
 ```sh
 cd ~/HighlanderLab/jortiz/pca-benchmark
-tar -xzf eddie_n100k_g60_20261107.tar.gz
-cd eddie_n100k_g60_20261107
+tar -xzf eddie_n100k_g60_reuse_20261107.tar.gz
+cd eddie_n100k_g60_reuse_20261107
 bash validation/eddie_100k/submit.sh pilot
 qstat -u "$USER"
 ```
@@ -56,8 +83,10 @@ Preparation installs the frozen scientific packages in this experiment's own
 `R-library/4.4`, using existing dependencies from the R module and the existing
 shared user library. It does not replace the older package installations.
 If MASS, Matrix, Rcpp, spam or ggplot2 is missing, preparation stops and names it.
-It then generates the population once, saves genotype subsets and IDs, checks
-shared genotypes/pedigree, and records dataset checksums and configuration.
+It loads the saved population, recovers unretained states with exact replay
+checks, saves nested subsets and IDs, and records original-file checksums and
+recovery provenance. Set PCA_EXISTING_DATASET when calling submit.sh to use
+the other confirmed-identical source; it is exported to the preparation job.
 
 Default requests are one slot, h_vmem=32G and h_rt=48:00:00 per job. These are
 initial requests, not a guarantee of fit or the current maximum of every queue.
@@ -185,3 +214,5 @@ identifies actual frozen files. The study refuses changed source hashes.
 PCA_SMOKE_TEST=1 selects a separate 400-animal, 40-marker workflow under smoke/;
 it cannot be mistaken for the production n=100,000 data directory. Only this
 local smoke mode allows prepare.R --skip-install with already installed packages.
+Only this test mode creates a small legacy-format fixture to test recovery.
+No small-test data are shipped in the transfer archive.

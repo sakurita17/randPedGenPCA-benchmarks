@@ -9,7 +9,8 @@ cfg <- list(n = if (smoke) 400L else 100000L,
   repeats = 3L, simulation_seed = 100123L, subset_seed = 123L, pca_seed = 123L,
   rho = 5L, q = 4L, l = 20L, trace_vectors = if (smoke) 10L else 50L,
   centredH = FALSE, operator_tolerance = 1e-10, zero_tolerance = 1e-12,
-  pca_tolerance = 1e-6, methods = c("cholesky", "reduced"), smoke_test = smoke)
+  pca_tolerance = 1e-6, methods = c("cholesky", "reduced"), smoke_test = smoke,
+  population_policy="reuse_saved_pedigree_and_original_genotypes_via_verified_replay")
 study_home <- file.path(study_root, if (smoke) "smoke" else "study")
 data_dir <- file.path(study_home, "data")
 private_library <- file.path(study_root, "R-library", paste(R.version$major, strsplit(R.version$minor, "[.]")[[1]][1], sep = "."))

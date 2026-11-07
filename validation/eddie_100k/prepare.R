@@ -23,14 +23,36 @@ if (as.character(packageVersion("pedigreeTools")) != "0.2.0.9003" ||
     as.character(packageVersion("randPedGenPCA")) != "0.0.0.9003") stop("Unexpected scientific package versions.")
 Sys.setenv(R_LIBS_USER = paste(.libPaths(), collapse=.Platform$path.sep))
 master_file <- file.path(data_dir, "master.rds")
-status <- system2(file.path(R.home("bin"), "Rscript"), c("--vanilla",
-  shQuote(file.path(study_root, "validation", "large_population.R")), "prepare", shQuote(master_file),
-  cfg$n, cfg$markers, cfg$generations, cfg$genotype_generations, 1, cfg$simulation_seed))
-if (status != 0) stop("Population simulation failed.")
-master <- readRDS(master_file)
+legacy_file <- Sys.getenv("PCA_EXISTING_DATASET")
+if (!nzchar(legacy_file) && smoke) {
+  legacy_file <- file.path(data_dir,"legacy_test_fixture.rds")
+  status <- system2(file.path(R.home("bin"), "Rscript"), c("--vanilla",
+    shQuote(file.path(study_root,"validation/large_population.R")),"prepare",shQuote(legacy_file),
+    cfg$n,cfg$markers,cfg$generations,2,0.5,cfg$simulation_seed))
+  if (status!=0) stop("Small legacy fixture creation failed.")
+}
+if (!nzchar(legacy_file) || !file.exists(legacy_file)) stop("Specify the existing population through PCA_EXISTING_DATASET.")
+legacy_file <- normalizePath(legacy_file)
+legacy_hash <- unname(tools::md5sum(legacy_file))
+legacy <- readRDS(legacy_file)
+stopifnot(legacy$n==cfg$n,ncol(legacy$M)==cfg$markers,
+  legacy$generation_count==cfg$generations,legacy$seed==cfg$simulation_seed)
+source(file.path(study_root,"validation/eddie_100k/recover_legacy.R"))
+recovery_elapsed <- system.time(master <- recover_legacy_population(legacy,cfg$genotype_generations))[["elapsed"]]
+stopifnot(identical(master$ped,legacy$ped),unname(tools::md5sum(legacy_file))==legacy_hash)
+saveRDS(master,master_file,compress=FALSE)
+saveRDS(list(source_file=legacy_file,source_md5=legacy_hash,original_n=legacy$n,
+  original_genotyped=nrow(legacy$M),recovered_genotyped=nrow(master$M),
+  recovery_elapsed_sec=recovery_elapsed,checks=master$recovery),file.path(data_dir,"population_reuse.rds"))
+write.csv(data.frame(check=c("saved_pedigree_identical","saved_genotypes_and_IDs_identical","source_file_unchanged"),
+  pass=TRUE),file.path(data_dir,"recovery_checks.csv"),row.names=FALSE)
 stopifnot(master$n == cfg$n, nrow(master$M) == max(cfg$counts))
 set.seed(cfg$subset_seed)
-permutation <- sample.int(nrow(master$M))
+original_index <- match(rownames(legacy$M),rownames(master$M))
+stopifnot(!anyNA(original_index),!anyDuplicated(original_index))
+additional_index <- setdiff(seq_len(nrow(master$M)),original_index)
+permutation <- c(original_index[sample.int(length(original_index))],
+  additional_index[sample.int(length(additional_index))])
 saveRDS(permutation, file.path(data_dir, "nested_permutation.rds"))
 hashes <- list()
 for (count in cfg$counts) {
@@ -38,6 +60,8 @@ for (count in cfg$counts) {
   subset <- master
   subset$M <- master$M[index, , drop=FALSE]
   stopifnot(identical(subset$ped, master$ped), identical(subset$M, master$M[index, , drop=FALSE]))
+  if (count==nrow(legacy$M)) stopifnot(identical(subset$M,legacy$M))
+  if (count>=nrow(legacy$M)) stopifnot(identical(subset$M[rownames(legacy$M),,drop=FALSE],legacy$M))
   path <- file.path(data_dir, sprintf("data_g%d.rds", count))
   saveRDS(subset, path, compress=FALSE)
   write.csv(data.frame(id=rownames(subset$M)), sub("[.]rds$", "_ids.csv", path), row.names=FALSE)
