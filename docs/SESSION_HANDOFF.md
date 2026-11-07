@@ -1,0 +1,555 @@
+# Session handoff: randomized PCA benchmark and Eddie study
+
+Last updated: **7 November 2026, Europe/London**.
+This is a recovery document for a future assistant/session. Remote job states
+below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
+
+## 1. Immediate objective and next action
+
+Jaime wants to quantify improvements relative to the historical original PCA
+on **100,000 pedigree animals and 10,000 genotyped animals**. That historical
+PCA took **61,238.773 seconds = 17.01077 hours**, not 29 hours for PCA alone.
+He wants to use that existing historical result; **do not start a new original
+implementation study or prepare another three-method/72-PCA experiment** unless
+he specifically requests it. The current two-method experiment is already sent.
+
+The active full-study job is **61789650**, array tasks **1–24**, at most two
+tasks running simultaneously. Last reported scheduler output on 7 November:
+tasks 1 and 2 running at 16:08:11 on node1r15.ecdf.ed.ac.uk; tasks 3–24 queued.
+Do not resubmit the full study. First check its current state.
+
+The directly relevant tasks are **5, 13 and 21**: three repetitions with
+10,000 genotyped animals (10%). Compare their cached-full and reduced runtimes
+against the historical 61,238.773-second reference. One completed repetition
+supports a preliminary result; use three-repetition medians for the final table.
+The historical comparison must be labelled as such: software versions, nodes
+and dates are not a newly controlled original-versus-optimized timing pair.
+
+## 2. User preferences and operating constraints
+
+- Converse in **Spanish**, simply and step by step. Documents, code comments,
+  reports and draft replies to Gregor should be in **English**.
+- Jaime wants to understand what runs, especially Bash, R, profiling and Masuda.
+  Explain the purpose before adding another workflow. Do not overwhelm him with
+  unnecessary variants, directories or duplicate experiments.
+- He prefers **R**, not Python, for the current study. R does the computation;
+  Bash submits scheduler jobs. Python scripts elsewhere are historical tooling.
+- Reproducibility matters: fixed seeds, frozen source versions, saved outputs,
+  time/memory logs and numerical equivalence checks. Preserve the original data.
+- Local `smoke` files are development tests on small inputs, not scientific
+  results. Transfer archives were checked to exclude their data and Mac binaries.
+- Local file links sometimes fail for him. Supply a concrete `open`/`cat` command
+  or absolute path alongside important links when useful.
+- No optimization commits were pushed by the assistant. Do not push, merge,
+  publish, send Slack messages or email on his behalf without instructions.
+  Scheduler notification email was explicitly requested previously.
+- Do not delete original inputs or active experiment directories while jobs run.
+  The user wants a minimal, useful provenance record, not indiscriminate copies.
+- No live SSH session belongs to the assistant. So far, remote checks/actions
+  have been run by Jaime with commands supplied in chat. Never imply remote
+  outputs were independently observed when they were pasted by him.
+
+## 3. Repositories, GitHub and frozen code
+
+| Repository | Local Git root on Mac | GitHub origin |
+|---|---|---|
+| Benchmark | `~/Documents/GitHub/randPedGenPCA-benchmarks` | https://github.com/sakurita17/randPedGenPCA-benchmarks |
+| pedigreeTools | `~/Documents/GitHub/pedigreeTools` | https://github.com/sakurita17/pedigreeTools |
+| RandPedGenPCA | `~/Documents/GitHub/RandPedGenPCA` | https://github.com/sakurita17/RandPedGenPCA |
+
+**RandPedGenPCA is the Git root.** Its R package is the nested folder
+`RandPedGenPCA/randPedGenPCA`, not a separate Git repository.
+
+Scientific work is on branch `optimization/opt002-masuda-solvers` in these repos.
+Verify status before edits. Current relevant scientific commits:
+
+| Stage | pedigreeTools | RandPedGenPCA |
+|---|---|---|
+| Frozen pre-cache reference | `3d8914d37fbe56fa82d58fab4dad72fe67799f6e` | `f1b8a45826dd62d209fd3851133b22768ebc0531` |
+| OPT-001, cached full factorization | `2977ee94e68004d0b046c7c6a50fdf500dc6deb6` | `b12eb49e5ecab86ebebd2c0c41f9f698415b5c1b` |
+| Current production | `4820a1eaffb825c7a5b64f42a1adf0c4d9d4aec6` (0.2.0.9003) | `a85ab852f67ea2d9f2165a689fc298a4833d958b` (0.0.0.9003) |
+
+The initial solver prototype was pedigreeTools `26b260d` and RandPedGenPCA
+`a69bf3c`. The production route uses reduction for every size, without a
+size-based method selector. Explicit cached-full and PCG options remain for tests.
+
+Important benchmark commits, locally recorded:
+
+| Commit | Meaning |
+|---|---|
+| `1ba536f` | Initial reproducible benchmark baseline |
+| `f26cb23` | Benchmark score-comparison alignment correction |
+| `173b9b2` | Migration from lineprof to profvis |
+| `4bfb092` | OPT-001 validation/provenance |
+| `ae20d24` | OPT-002 solver comparisons |
+| `625f194` | Adopt reduced as one production route |
+| `ff46084` | Direct reduced/original operator verification |
+| `e0b38fd` | Audit actual CHOLMOD factors and add Strandén reference |
+| `704e510` | Matched 20,000-animal original versus cached measurements |
+| `0cdf44d` | Didactic Masuda code walkthrough |
+| `72c3f25` | Initial Eddie 100,000-animal bundle, later superseded |
+| `9cb1043` | Reuse saved pedigree and original genotypes via verified replay |
+
+GitHub commit/branch URLs can return 404 if commits are not pushed or the viewer
+lacks repository access. Do not interpret that as missing local code. Check
+local `git status`, `git log` and remote refs before suggesting publication.
+The historical October runtime is not proven to use the exact November frozen
+reference commits; its original config has source hashes, not a full frozen
+pedigreeTools commit record. Keep those provenance levels distinct.
+
+## 4. What changed mathematically and in code
+
+Let `Li = inverse(L)`, `A = L L'` and `B = inverse(A) = Li' Li`.
+With g genotyped and u non-genotyped, Masuda computes:
+
+```text
+Y = inverse(A[g,g]) X
+  = B[g,g] X - B[g,u] solve(B[u,u], B[u,g] X).
+```
+
+The old local `A11` meant a block of **A inverse**, not of A. Documentation
+uses AInv11/Ainv11 for that precision block. The actual code spelling is Ainv11.
+Do not replace the solve by multiplying with the same block: that is incorrect.
+
+1. **Original:** reconstruct and factor the non-genotyped precision block on
+   repeated Masuda calls. The tested Matrix 1.7.1 dsCMatrix/matrix solve dispatch
+   requests sparse Cholesky with LU fallback, then solves using that factor.
+2. **Cached full (`cholesky`):** construct/factor once and share the cache across
+   Hutch++ and PCA. The auxiliary system retains all non-genotyped individuals.
+3. **Cached reduced (`reduced`):** retain genotyped individuals and their complete
+   nonzero row-dependency closure in Li, construct the smaller factor and cache
+   its direct solve. `Li[K,D]=0` must hold for retained K and dropped D.
+   With P=Li[K,K], P'P=inverse(A[K,K]); this preserves the genotype covariance
+   block. It is not arbitrary subsetting of the original precision matrix.
+
+**Reduction does not reduce the population analysed by PCA.** Full A products
+in getHx still use original Li; full H input/output includes every original
+pedigree animal. Masuda itself returns genotype-row products, not full-pedigree
+scores. The current study requires all 100,000 PCA rows in original ID order.
+
+The direct backend used in audited tests is CHOLMOD `dCHMsimpl`, requested by:
+
+```r
+Matrix::Cholesky(Ainv11, perm = TRUE, LDL = TRUE, super = FALSE)
+```
+
+This is permuted simplicial LDL-transpose, not necessarily the supernodal
+configuration discussed in papers. LU fallback exists; future runs must audit
+the actual factor class instead of assuming CHOLMOD. Ainv11 was `dsCMatrix`
+in tested cases; do not guarantee its exact class for every conceivable input.
+
+Measured Ainv11 sizes for the n=20,000 test inputs (coefficient object only,
+including its metadata; NOT factor size or whole-process peak RSS):
+
+| Genotyped | Auxiliary system | dim(Ainv11) | object.size bytes | MiB |
+|---:|---|---|---:|---:|
+| 500 | full | 19500 x 19500 | 3434800 | 3.275681 |
+| 500 | reduced | 11671 x 11671 | 2051024 | 1.956009 |
+| 4000 | full | 16000 x 16000 | 2833704 | 2.702431 |
+| 4000 | reduced | 12954 x 12954 | 2300760 | 2.194176 |
+
+All four were dsCMatrix. A 16,000-square dense double matrix needs roughly
+1.907 GiB for the numeric entries alone. Sparse storage does not imply cheap
+factorization: fill-in and repeated factorization were the relevant concerns.
+
+Scientific source files:
+
+- `pedigreeTools/R/utils.R`: prepareMasuda (~line 166), implicitMasuda (~233).
+- `pedigreeTools/R/masuda-solvers.R`: dependency closure (~5), solve_masuda (~80),
+  PCG and masudaDiagnostics. Inspect current line numbers if code changes.
+- `pedigreeTools/R/genomic.R`: getHx, getGx.
+- `RandPedGenPCA/randPedGenPCA/R/utils.R`: makeHxOperator; shared cache.
+- `RandPedGenPCA/randPedGenPCA/R/rhpca.R` and `R/hutchH.R`: PCA and trace workflow.
+
+PCA score convention is **X = U diag(d)**. Do not silently change it to sqrt(d).
+Historical score diagnostics were inconsistent; inspect historical fits before
+comparing raw scores, and document any reconstruction of score conventions.
+
+## 5. Current Eddie population: reuse, not a new independent pedigree
+
+SSH hostname: `eddie.ecdf.ed.ac.uk` (**ecdf**, not ecfg).
+User: `s2745345`; notification address: `s2745345@ed.ac.uk`.
+
+Both existing source files were inspected by Jaime on Eddie and reported to
+contain identical ped and M (including row/column metadata):
+
+```text
+~/HighlanderLab/jortiz/pca-benchmark/benchmarks/output/
+  large_20261031_173026_760549/data_100000.rds
+  large_20261029_122040_658611/data_100000.rds
+```
+
+They contain n=100,000; 10,000 genotyped; 1,000 markers; 10 generations of
+10,000; last 2 eligible generations; simulation seed 100123. Default source
+for the current study is the **20261031** file.
+
+Only those 10,000 marker rows were saved. To reach 60,000 genotyped animals,
+`recover_legacy.R` replays the ORIGINAL simulation RNG sequence, including its
+old sampling calls, and additionally stores unretained states for the last six
+generations. It introduces no extra random draws before original results are
+reproduced. It requires exact saved-pedigree and saved-M/ID identity, retains
+the actual original ped object, and checks the source-file checksum unchanged.
+This **does repeat simulation computation**; it is not free genotype extension.
+The original file is not overwritten. A replay mismatch stops preparation.
+
+The reference cohort is first in a fixed nested permutation:
+
+- 0.5%, 1%, 2%, 4%: subsets of original genotyped animals.
+- 10%: exactly the saved original 10,000 genotypes and IDs.
+- 20%, 40%, 60%: all original genotyped animals plus recovered animals.
+
+This is NOT uniform sampling across six generations at every fraction. Changing
+the genotype percentage changes H; differences between those percentages are
+not errors of the randomized approximation. Compare methods on the same input.
+
+Settings: n=100,000; 1,000 independent simulated markers; ten generations;
+rho=5, q=4, l=20, 50 trace vectors; uncentered H; genotype centering 0.5;
+epsilon=0.01; subset seed=123; PCA seed=123. Full repetitions use the SAME seed
+to measure runtime variation, not independent population/PCA replicates.
+
+## 6. Current transfer bundle, paths and scripts
+
+Use **the reuse bundle**, not the earlier fresh-generation bundle:
+
+```text
+Mac archive:
+/Users/s2745345/Documents/GitHub/randPedGenPCA-benchmarks/output/
+  eddie_n100k_g60_reuse_20261107.tar.gz
+
+Archive SHA256:
+0a26d6879b759f71082b9cd568c3edcb75cab56c3b78c96bf387dd534ec580f3
+
+Eddie working directory:
+~/HighlanderLab/jortiz/pca-benchmark/eddie_n100k_g60_reuse_20261107
+
+Same location resolved on compute nodes:
+/exports/cmvm/eddie/eb/groups/HighlanderLab/jortiz/pca-benchmark/
+  eddie_n100k_g60_reuse_20261107
+```
+
+Do not use `~/Documents/GitHub/...` inside Eddie; that is a Mac path.
+The transfer archive excludes compiled Mac libraries, local smoke datasets and
+old outputs. The extracted Mac working copy later acquired test data/libraries;
+transfer the tar.gz, not that entire working copy. Current calculation uses R
+and Bash; no Python runtime is needed. Historical Python orchestration remains
+in the repository for provenance, not as a dependency of this study.
+
+| Relative script | Function |
+|---|---|
+| `validation/eddie_100k/submit.sh` | qsub wrapper; pilot/full selection, duplicate-submission guard, resource/email settings, exports original dataset path |
+| `validation/eddie_100k/prepare_job.sh` | SGE preparation job; source /etc/profile, module load R/4.4, run prepare.R |
+| `validation/eddie_100k/pair_job.sh` | SGE array task; prepare R environment, pass phase, SGE_TASK_ID and attempt to pair.R |
+| `validation/eddie_100k/common.R` | Frozen config, source manifest checks, task mapping and numerical tolerances |
+| `validation/eddie_100k/prepare.R` | Install frozen source privately, read original input, recover genotypes, save nested subsets and READY |
+| `validation/eddie_100k/recover_legacy.R` | Exact original RNG replay, rejects changed saved pedigree or genotypes |
+| `validation/eddie_100k/fit.R` | One timed PCA in a fresh R process; save fit, diagnostics, versions, hostname and job ID |
+| `validation/eddie_100k/pair.R` | Run both methods sequentially on the same allocation, measure process RSS, check PCA/operator accuracy, write COMPLETE |
+| `validation/eddie_100k/summarise.R` | Require completed valid tasks, export CSV/English HTML; pilot success writes PILOT_READY |
+| `validation/make_eddie_100k_bundle.R` | Mac-side source bundler; requires a new name, includes source_versions.txt and source_manifest.csv |
+| `RUN_ON_EDDIE.md` | Frozen guide inside transfer bundle; source guide is docs/eddie_100k_60percent.md |
+
+Resource defaults: one slot, h_vmem=32G, h_rt=48:00:00 per task; one computational
+thread. No internal timeout, but scheduler memory/time limits remain active.
+Pilot concurrency 1; full concurrency 2. Each pair uses fresh processes but the
+same node/allocation; methods alternate order by repetition. Different tasks
+can run on different nodes; retain hostname/resource evidence.
+
+Relevant `.sh` contents and arguments:
+
+```bash
+# Already executed by Jaime; DO NOT repeat for the current attempt:
+bash validation/eddie_100k/submit.sh pilot
+bash validation/eddie_100k/submit.sh full
+
+# Effective full-array submission, for understanding only:
+qsub -terse -w e -l h_vmem=32G,h_rt=48:00:00 \
+  -N pca100_full -t 1-24 -tc 2 -m ea -M s2745345@ed.ac.uk \
+  validation/eddie_100k/pair_job.sh full attempt1
+
+# pair_job.sh passes its arguments to R:
+Rscript --vanilla validation/eddie_100k/pair.R \
+  "$phase" "${SGE_TASK_ID:?Submit as an array job}" "$attempt"
+```
+
+The actual job files contain `#$ -S /bin/bash`, `-shell yes`, `-cwd`, `-j y`,
+the resource requests, `source /etc/profile`, `set -eo pipefail`, `module load
+R/4.4`, R_LIBS_USER and single-thread environment variables. R_LIBS_USER is:
+
+```bash
+export R_LIBS_USER="$PWD/R-library/4.4:$HOME/HighlanderLab/jortiz/pca-benchmark/R-library/4.4"
+```
+
+The experiment's own library contains its frozen packages. The older shared
+user library supplies dependencies; the preparation does not replace it.
+
+## 7. Remote jobs and confirmed results
+
+| Job ID | Meaning | Last confirmed state |
+|---|---|---|
+| `61787756` | pca100_prepare | READY produced; preparation/replay checks passed |
+| `61787757`, tasks 1–2 | pca100_pilot | Both COMPLETE; summarise.R pilot printed PASSED |
+| `61789650`, tasks 1–24 | pca100_full | Sent at 16:07:59; tasks 1–2 reported running at 16:08:11; remaining queued |
+
+Confirmed pilot table, copied from Jaime's Eddie output (ONE run per method):
+
+| Genotyped | Method | PCA seconds | Peak RSS MiB | Retained n | Internal dimension | Factor |
+|---:|---|---:|---:|---:|---:|---|
+| 500 | cholesky | 3851.055 | 6403.184 | 100000 | 99500 | dCHMsimpl |
+| 500 | reduced | 493.684 | 1487.320 | 43326 | 42826 | dCHMsimpl |
+| 60000 | cholesky | 570.056 | 4085.984 | 100000 | 40000 | dCHMsimpl |
+| 60000 | reduced | 454.602 | 3974.859 | 92995 | 32995 | dCHMsimpl |
+
+Reduction speedups in those pilots: 7.800648x (500) and 1.253967x (60,000).
+Do not call these the original-versus-optimized speedups; both already cache.
+Do not label a one-run pilot as a three-repetition median.
+
+Task mapping for full job 61789650:
+
+| Genotyped | Whole-pedigree percent | Rep 1 task | Rep 2 task | Rep 3 task |
+|---:|---:|---:|---:|---:|
+| 500 | 0.5 | 1 | 9 | 17 |
+| 1000 | 1 | 2 | 10 | 18 |
+| 2000 | 2 | 3 | 11 | 19 |
+| 4000 | 4 | 4 | 12 | 20 |
+| 10000 | 10 | 5 | 13 | 21 |
+| 20000 | 20 | 6 | 14 | 22 |
+| 40000 | 40 | 7 | 15 | 23 |
+| 60000 | 60 | 8 | 16 | 24 |
+
+Each task runs two PCAs: 24 tasks = 48 full-study PCAs, plus four earlier pilot
+PCAs. The current experiment DOES include many genotyped animals. The earlier
+20,000-animal study's 500/4,000 counts are unrelated to its complete scenario grid.
+
+## 8. Exact commands to inspect/resume safely on Eddie
+
+```bash
+ssh s2745345@eddie.ecdf.ed.ac.uk
+cd ~/HighlanderLab/jortiz/pca-benchmark/eddie_n100k_g60_reuse_20261107
+qstat -u "$USER"
+
+# Count successfully completed full-study tasks; final target is 24:
+find study/runs/full/attempt1 -type f -name COMPLETE | wc -l
+
+# Inspect one active/full task (Ctrl+C exits tail, not the job):
+tail -n 30 pca100_full.o61789650.5
+
+# First inspect the 10% case; paths appear only as tasks progress:
+ls study/runs/full/attempt1/g10000_rep*/COMPLETE
+cat study/runs/full/attempt1/g10000_rep*/measurements.csv
+
+# Scheduler accounting if tasks disappear or fail:
+qacct -j 61789650
+```
+
+`r` means running, `qw` queued, `hqw` held, `Eqw` error. Empty qstat is NOT proof
+of success; inspect logs and COMPLETE markers. An unmatched glob may be printed
+literally if files are not ready; type `*` without a backslash/whole-path quotes.
+
+After every full-study task has completed:
+
+```bash
+module load R/4.4
+export R_LIBS_USER="$PWD/R-library/4.4:$HOME/HighlanderLab/jortiz/pca-benchmark/R-library/4.4"
+Rscript --vanilla validation/eddie_100k/summarise.R full
+```
+
+Reports are:
+
+```text
+study/runs/pilot/attempt1/summary.csv
+study/runs/pilot/attempt1/comparison.html
+study/runs/full/attempt1/summary.csv
+study/runs/full/attempt1/measurements.csv
+study/runs/full/attempt1/comparison.html
+```
+
+Per-task paths: `study/runs/full/attempt1/gCOUNT_repREP/`, containing
+measurements.csv, pca_accuracy.csv, protocol.rds, cholesky.log, reduced.log,
+and method subfolders with fit.rds, measurement.csv, solver_diagnostics.rds,
+session_info.txt. Direct operator probes/checks occur for pilots and rep 1.
+Data provenance: study/data/config.rds, datasets.csv, population_reuse.rds,
+recovery_checks.csv, nested_permutation.rds, master.rds, data_gCOUNT.rds,
+data_gCOUNT_ids.csv, READY. Pilot validation creates study/PILOT_READY.
+
+If a task fails, preserve logs/outputs, inspect qacct, then choose a clearly
+labelled new attempt if required. Do not delete submission markers or overwrite
+frozen scripts to bypass protections. Resource requests can be changed through
+PCA_JOB_MEMORY/PCA_JOB_TIME; numerical changes require a new frozen bundle.
+
+## 9. Historical baseline and how to calculate the improvement
+
+Local downloaded historical files:
+
+```text
+eddie_results/large_20261029_122040_658611/
+  n100000_cFALSE_q4_l20_rep1.csv
+  n100000_cFALSE_q4_l20_rep1_diagnostics.csv
+  results.csv
+  config.json
+```
+
+The same run directory is under benchmarks/output on Eddie; original data and
+fit RDS may remain there. Config: n=100,000, g=10,000, markers=1,000, rho=5,
+q=4, l=20, uncentered H, seed=123, trace vectors=50. PCA elapsed=61,238.773 s;
+whole PCA process wall=61,242.360 s. Separate diagnostic elapsed=7,471.473 s;
+its process wall=7,476.587 s. Simulation elapsed in the PCA CSV=17.352 s.
+
+The sum of completed recorded stages in that job is **29.918609 hours**, also
+including the four 50,000-animal cases and diagnostics. It is not PCA time for
+100,000 animals and not necessarily the job's total lifetime. Historical job
+61345890 was eventually killed at its 48-hour scheduler limit (failed 44,
+exit 137); unfinished work is not included in that completed-stage sum.
+
+A separate q=6,l=40 historical PCA took 79,548.521 s = 22.0968 hours. Its files
+are in large_20261031_173026_760549. **Do not use that time as the q=4,l=20 base.**
+
+Once the three current 10%-case results are available, report:
+
+```text
+Historical original: 61238.773 seconds (one historical run)
+Cached full: median of current three n=100000,g=10000 runs
+Cached reduced: median of current three n=100000,g=10000 runs
+
+historical speedup = 61238.773 / new_median_seconds
+time reduction (%) = 100 * (1 - new_median_seconds / 61238.773)
+additional reduction speedup = cached_full_median / reduced_median
+```
+
+Preserved 10% input equality is valuable, but does not make dates, hardware or
+unrecorded historical code identical. Do not compare 10,000-original timing to
+60,000-optimized timing as a controlled speedup. Do not mix Mac and Eddie.
+For historical output accuracy, locate raw old fit RDS and inspect eigenvalue,
+subspace and score conventions; elapsed-time similarity is not correctness.
+
+## 10. Earlier verified results and reports (Mac)
+
+These are separate experiments, not current 100,000-animal results:
+
+| n=20,000; three repetitions | g=500 | g=4,000 |
+|---|---:|---:|
+| Frozen original median PCA | 113.420 s | 60.251 s |
+| Frozen OPT-001 cached full | 7.827 s | 6.488 s |
+| Speedup from reuse | 14.49x | 9.29x |
+
+All 30 paired output-field checks had zero maximum absolute difference at the
+declared all.equal tolerance 1e-8. Files:
+`reports/optimization/OPT001_target_20261106/{comparison.html,summary.csv,results.md,reply_to_gregor.md,change_record.json}`.
+
+Separate OPT-002 n=20,000 medians (three runs per strategy/case):
+
+| Strategy | g=500 seconds / RSS MiB | g=4,000 seconds / RSS MiB |
+|---|---|---|
+| cached full | 7.752 / 783.3 | 6.221 / 1038.2 |
+| matrix-free PCG | 17.606 / 715.1 | 14.616 / 1080.5 |
+| cached reduced | 2.982 / 616.4 | 5.343 / 873.5 |
+
+All 18 passed PCA accuracy/convergence checks; PCG was slower here. Its inner
+Jacobi-PCG tolerance=1e-10, maxiter=1000, no silent fallback. Do not present it
+as an exact direct solver. Reports: `reports/optimization/OPT002/`; HTML is
+comparison.html; saved factor audit is backend_audit.csv.
+
+Direct operator verification: **1,146 checks passed**, relative Frobenius
+tolerance 1e-10, absolute 1e-12 only for an exactly zero reference norm.
+Maximum reduced/full errors for n=20,000:
+
+| g | inverse(Agg)X | HX | CHCX |
+|---:|---:|---:|---:|
+| 500 | 1.719384e-14 | 2.488102e-14 | 2.727766e-14 |
+| 4000 | 2.579321e-14 | 6.899392e-15 | 1.678263e-14 |
+
+Independent dense references were used only on small 80-animal fixtures.
+Proof and conditions are in docs/reduction_equivalence.md; artifacts in
+reports/validation/reduced_operators/. Finite tests support implementation
+correctness; algebraic equivalence relies on the stated closure/nonsingularity.
+
+Other helpful guides:
+
+- docs/masuda_code_walkthrough.md — didactic code comparison including Masuda.
+- docs/production_solver.md — one production route, full PCA rows.
+- docs/reduced_cholmod.md — factor audit and Strandén correspondence.
+- docs/factorization_target_comparison.md — original versus cache protocol.
+- docs/profiling_profvis.md and validation/profile_profvis.R — native profvis.
+- reports/optimization/change_log.csv — measurement history.
+- reports/optimization/baseline_versions.json — source/protocol history.
+- reports/eddie_100k_reuse_preparation_20261107/ — reuse bundle checksum/tests.
+
+Earlier build records correctly say actual Eddie verification was pending at
+build time. Later user-reported READY/COMPLETE/PASSED outputs above confirm it
+subsequently passed. Preserve historical records rather than silently rewriting
+their original timestamps/status context.
+
+## 11. Literature and conclusions to preserve
+
+- Masuda et al. (2017), https://doi.org/10.2527/jas.2016.0699 — indirect
+  genotyped inverse products, ancestral restriction and factor reuse.
+- Strandén et al. (2017), https://doi.org/10.1111/jbg.12257 — IOP, IM and CM;
+  CM uses CHOLMOD factorization followed by repeated direct solves. Our route
+  follows these principles, not a complete reproduction of their ssGBLUP/APY
+  software, supernodal configuration or application.
+- Colleau et al. (2017), https://doi.org/10.1186/s12711-017-0363-9 — indirect
+  genomic/hybrid relationship products.
+- Pocrnic et al. (2022), https://doi.org/10.1186/s12711-022-00767-x — APY core
+  selection. APY approximates G inverse; our H operator uses implicit G products
+  and does not invert G. APY is not currently implemented or proven to improve
+  this PCA. It would be a separate approximation changing the operator.
+
+Do not claim ancestor restriction/factor reuse as novel mathematical inventions.
+The project evaluates an implementation integrated with randomized PCA/Hutch++,
+verified products and measured time/memory. General scaling/paper novelty needs
+further evidence. Gregor accepted the explanation that reduction is auxiliary,
+not a smaller population analysed. He requested separation of reuse and
+reduction gains and consistent matrix names.
+
+## 12. Old files, cleanup status and archived workflows
+
+Jaime listed old files in Eddie's benchmarks directory: large_continue_job.sh,
+large_job.sh, large_job.sh.save, large_job.sh.save.1, pending_100k_job.sh,
+smoke_job.sh and pca*.oJOB logs, alongside output/ and validation/.
+He asked to retain only what supports traceability. Suggested archiving old
+scripts/logs into archive/legacy_jobs_20261107 and deleting .save backups only
+when cmp proves identical to the retained script. **He did not confirm those
+cleanup commands were executed.** Do not assume the files moved or were deleted.
+
+Keep output/ because it contains the original population actively reused by
+the current study. Do not delete current study/data/, fits or logs before
+collecting and validating results. Old logs can explain failed runs and remain
+useful provenance. Do not delete arbitrary untracked Mac folders: archive/,
+eddie_results/, output/, reports/eddie_comparison/ contain user history.
+
+Relevant older jobs: 61337515 (initial smoke failed: module not found),
+61339247 (successful smoke), 61340204 (large run stopped at internal timeout),
+61345890 (continue job, eventually 48-hour kill), 61418222 (later 100k H6),
+61419665 (small exact validation), 61419669 (fixed 20k genotyping study).
+Confirmed older scripts include smoke_job.sh, large_job.sh,
+large_continue_job.sh and validation/followup_job.sh. Other mappings should be
+checked in qacct/logs rather than guessed.
+
+lineprof was replaced by profvis. Historical lineprof workflows remain archived
+under archive/profiling_lineprof_20261104; do not restore them as the main profiler.
+Actual old/native outputs remain in output/. Current files use profile_profvis.R
+and view_profvis.R; inclusive profiling times overlap and cannot be summed.
+
+## 13. Copyable restart prompt
+
+```text
+Read docs/SESSION_HANDOFF.md in
+/Users/s2745345/Documents/GitHub/randPedGenPCA-benchmarks before acting.
+Continue in Spanish; keep code documentation and reports in English.
+
+We already submitted Eddie full-study array 61789650 (24 tasks, two concurrent).
+Do not resubmit it or launch a fresh original implementation experiment.
+Use the existing 100000-animal pedigree and recovered nested genotype subsets.
+The immediate comparison is the historical original PCA with 10000 genotyped
+animals (61238.773 seconds, 17.01 hours) versus current cached-full and reduced
+results for the SAME 10% cohort, tasks 5/13/21. The remembered ~29.92 hours
+includes other completed stages and is not the PCA-only reference.
+
+First determine the current job state and which tasks have COMPLETE markers,
+using read-only checks or commands for Jaime to run on Eddie. Collect the
+10% measurements and accuracy evidence, use three-repetition medians when
+available, retain version/node limitations, and prepare an English table and
+reply to Gregor. Do not invent live remote state, mix different genotype counts,
+overwrite original data, or assume optimization commits are already on GitHub.
+All repository paths, commits, .sh filenames, job IDs, settings and confirmed
+results are in the handoff document.
+```

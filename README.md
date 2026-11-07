@@ -2,6 +2,9 @@
 
 ## Start here
 
+For session recovery, active Eddie job IDs, Git/source versions, script names
+and the next comparison to perform, read **[the session handoff](docs/SESSION_HANDOFF.md)**.
+
 Open **[the English results summary](reports/eddie_comparison/summary_en.html)**
 in a browser, or **[the comparison workbook](reports/eddie_comparison/comparison_tables_en.xlsx)**
 in Excel. These are local files; no website or server is required.
