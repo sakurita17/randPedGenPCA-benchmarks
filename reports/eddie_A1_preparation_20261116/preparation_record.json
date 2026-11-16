@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-16",
+  "timezone": "Europe/London",
+  "archive": "output/eddie_A1_n20k_g10k_m50k_20261116.tar.gz",
+  "archive_sha256": "f2d4475548183ec32b3a588450db1474a6011afcd91117d87a40f8174823a420",
+  "A1_dimensions": {
+    "n": 20000,
+    "g": 10000,
+    "markers": 50000
+  },
+  "large_A1_executed": false,
+  "Eddie_jobs_submitted_by_assistant": false,
+  "local_test_dimensions": {
+    "n": 200,
+    "g": 100,
+    "markers": 80
+  },
+  "small_explicit_operator_checks_passed": 12,
+  "local_pilot_pairs_passed": 1,
+  "local_full_pairs_passed": 5,
+  "tested_bundle": "output/eddie_A1_local_check_v2_20261116",
+  "final_bundle_private_install_and_small_explicit_validation_passed": true,
+  "measurement_accuracy_summary_source_identical_to_full_test": true,
+  "mock_submission_checks_passed": true,
+  "source_archive_manifest_entries_verified": 83,
+  "scientific_package_source_modified": false,
+  "linux_memory_gate_and_SGE_runtime_tested_on_real_Eddie": false,
+  "initial_local_issue": "Private library path was added before the directory existed. Fixed by refreshing .libPaths after creating it; final installation passed.",
+  "scope": "One A1 pilot and five gated paired repetitions; no other scalability scenarios or profiler instrumentation implemented."
+}

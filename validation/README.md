@@ -1,5 +1,16 @@
 # Current scripts
 
+## Active A1 pilot (16 November 2026)
+
+Start with [the experiment index](../docs/EXPERIMENT_INDEX.md) to distinguish
+current and historical studies. Current entry point:
+`bash validation/eddie_scalability/submit.sh pilot` (already submitted on Eddie;
+do not resubmit). Jobs: preparation 62219942, pilot array 62219943. This is the
+new 20k pedigree / 10k genotyped / 50k marker study, with cached full and reduced
+Cholesky only. See [the A1 guide](../docs/eddie_A1_pilot.md) for the script-role
+table, checks, outputs, pilot gate and five-repetition phase. The older
+`eddie_100k/` folder belongs to the completed 100k / 1k-marker study.
+
 ## Large benchmark
 
 - `run_large_population.py`: existing experiment coordinator; the PCA is calculated in R.

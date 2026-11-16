@@ -1,8 +1,57 @@
 # Session handoff: randomized PCA benchmark and Eddie study
 
-Last updated: **7 November 2026, Europe/London**.
+Last updated: **16 November 2026, Europe/London**.
 This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
+
+## Current update: A1 scalability pilot, 16 November
+
+The November 7 study below is historical: on November 8 Jaime reported empty
+qstat and all **24 COMPLETE** markers. He then reported the 10,000-genotyped
+comparison: historical original 61,238.773 s; cached-full median about 3,660.8 s
+(three runs); reduced median about 2,458.9 s (three runs). Corresponding historical
+speedups are 16.728 and 24.905. These are user-pasted results, not a new local
+reanalysis of downloaded full results. Do not resubmit job 61789650.
+
+Jaime now explicitly wants ONLY cached full `cholesky` and `reduced` + Cholesky
+for a new scalability study. Start with A1: **n=20,000, g=10,000, m=50,000**,
+rho=5, q=4, l=20, 50 trace vectors, PCA seed 123, one thread and five repeated
+paired measurements after reviewing a separate one-pair pilot. No original,
+PCG, new Li-based solver or C++ implementation is requested.
+
+New infrastructure: `validation/eddie_scalability/` (common.R, simulate.R,
+prepare.R, validate.R, fit.R, pair.R, summarise.R, prepare_job.sh, pair_job.sh,
+submit.sh), builder `validation/make_eddie_a1_bundle.R`, guide
+`docs/eddie_A1_pilot.md`. Default source archive:
+`output/eddie_A1_n20k_g10k_m50k_20261116.tar.gz`.
+No new Eddie submission has been made by the assistant. Read the guide before
+giving commands. Copy/extract under the archive's own name, never an older bundle.
+
+**Later user-reported submission:** Jaime submitted preparation **62219942**
+and pilot array **62219943**, task 1, on 16 November. Last qstat showed the
+preparation running on node1i04 from 16:39:46 and the pilot held. Latest pasted
+preparation log reached **marker block 80 of 100** after both package installs.
+No READY/VALIDATED/COMPLETE or measured A1 timing has been pasted yet. Do not
+resubmit. The experiment navigation and full script/job/data map now live in
+**docs/EXPERIMENT_INDEX.md**; use it first when the user asks which file is which.
+
+This is a NEW synthetic population, not a recovery of old 1,000-marker data.
+Ten generations of 2,000; all 10,000 animals in the last five generations are
+genotyped (the last two cannot supply 10,000). Simulation seed100123, deterministic
+500-marker blocks, block b seed100123+b. Ordinary integer genotype matrix is
+saved once; current getGx processes ordinary matrices as a whole block. Request
+64G/48h initially, -tc1, and review measured RSS. Input alone is 1.86GiB integer
+or 3.73GiB double, but temporaries and sparse factor fill-in add memory. The
+preparation allowance is a heuristic, not proof of fit or queue availability.
+
+Small explicit reference validation uses 200 animals only. Local infrastructure
+tests use `PCA_SMOKE_TEST=1`, separate smoke/ folders and 200/100/80 dimensions;
+these are not A1 or Eddie results. Scientific sources in the neighboring two
+packages are unchanged. Source manifests identify working source even if new
+benchmark scripts have not been committed. Do not claim the A1 pilot ran on
+Eddie without Jaime's outputs.
+
+The remaining numbered sections preserve the earlier November 7 snapshot.
 
 ## 1. Immediate objective and next action
 

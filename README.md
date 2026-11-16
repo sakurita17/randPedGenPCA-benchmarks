@@ -2,6 +2,9 @@
 
 ## Start here
 
+For **which experiment is which**, the active A1 jobs, script roles, data and
+result locations, start with **[the experiment index](docs/EXPERIMENT_INDEX.md)**.
+
 For session recovery, active Eddie job IDs, Git/source versions, script names
 and the next comparison to perform, read **[the session handoff](docs/SESSION_HANDOFF.md)**.
 
@@ -101,3 +104,9 @@ cohort, recovering unretained marker states through verified original RNG replay
 The frozen transfer bundle is built with
 `validation/make_eddie_100k_bundle.R`; computation and job orchestration use R
 and Bash, with no Python runtime dependency.
+
+The [new A1 scalability pilot](docs/eddie_A1_pilot.md) compares only cached full
+and reduced Cholesky on a new 20,000-animal pedigree with 10,000 genotyped animals
+and 50,000 markers. A one-pair resource pilot precedes five sequential paired
+repetitions. Build its separate source-only bundle with
+`validation/make_eddie_a1_bundle.R`; no older Eddie results are overwritten.

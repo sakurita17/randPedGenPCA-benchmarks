@@ -1,0 +1,177 @@
+# Experiment index and traceability
+
+Updated: **16 November 2026 (Europe/London)**. This is the main navigation file.
+Remote status means the last output pasted by Jaime, not live monitoring.
+
+## 1. Active experiment: A1 scalability pilot
+
+| Item | Exact identification |
+|---|---|
+| Experiment | A1: cached full Cholesky versus reduced + cached Cholesky |
+| Input | NEW pedigree: 20,000 animals, 10 generations; 10,000 genotyped animals from the final five generations; 50,000 synthetic markers |
+| Parameters | rho=5, q=4, l=20, 50 trace vectors, PCA seed 123, one thread |
+| Current stage | One pilot pair; five additional paired repetitions require pilot review and explicit submission |
+| Preparation job | **62219942**; last reported running on node1i04; latest pasted log reached marker block **80/100** |
+| Pilot job | **62219943**, array task 1; last reported held waiting for preparation |
+| Full five-pair job | No submission reported; do not invent a job ID |
+| Source guide | [eddie_A1_pilot.md](eddie_A1_pilot.md) |
+| Mac transfer archive | `output/eddie_A1_n20k_g10k_m50k_20261116.tar.gz` |
+| Archive SHA-256 | `f2d4475548183ec32b3a588450db1474a6011afcd91117d87a40f8174823a420` |
+| Eddie root | `~/HighlanderLab/jortiz/pca-benchmark/eddie_A1_n20k_g10k_m50k_20261116` |
+
+The A1 jobs have already been submitted. **Do not send pilot again.** Do not
+edit, replace, re-extract over or reorganize the running Eddie bundle. The
+source manifest deliberately rejects changed frozen scripts. Documentation
+updates in the Mac repository do not change that bundle.
+
+### Read these files, in this order
+
+All paths below are under `validation/eddie_scalability/` in the source tree
+and in the frozen Eddie bundle. Multiple files represent different stages,
+not multiple competing implementations of PCA.
+
+| File | Role | Invoked by |
+|---|---|---|
+| `submit.sh` | Main entry point: send preparation/pilot, or five full pairs after review; guard duplicate submissions | User via Bash |
+| `prepare_job.sh` | Ask Eddie to run preparation on a compute node | submit.sh via qsub |
+| `prepare.R` | Install frozen package sources in this experiment's private library; prepare/save one dataset | prepare_job.sh |
+| `simulate.R` | Generate the new pedigree and markers in 500-marker simulation blocks | prepare.R |
+| `validate.R` | Small explicit Masuda and H references with 200 animals, not a dense large H | prepare_job.sh |
+| `pair_job.sh` | Compute-node wrapper for one paired comparison | submit.sh via qsub |
+| `pair.R` | Run the two methods sequentially in separate R processes; measure RSS and check accuracy | pair_job.sh |
+| `fit.R` | One PCA for one method; save fit, timing, solver diagnostics and RNG state | pair.R |
+| `summarise.R` | Check completeness and create CSV/HTML summaries | User via Rscript after completion |
+| `common.R` | Fixed configuration, source/data integrity and shared helpers | R entry points |
+
+`validation/make_eddie_a1_bundle.R` creates the transfer archive on the Mac.
+It does not submit work and should not be run to replace a running experiment.
+The scientific algorithms remain in the separate package repositories; these
+files organize and measure their execution.
+
+### How one execution connects to its evidence
+
+```text
+source_versions.txt + source_manifest.csv
+                |
+submit.sh pilot + submitted_pilot_attempt1/{preparation_job.txt,array_job.txt}
+                |
+prepare_job.sh -> prepare.R -> simulate.R
+                |                 |
+                |           study/data/data_g10000.rds
+                |           datasets.csv (checksum), config.rds, READY
+                |
+             validate.R -> study/validation/dense_operator_checks.csv
+                |          study/VALIDATED
+                |
+pair_job.sh -> pair.R
+                +-> cholesky/fit.rds, measurement.csv, solver_diagnostics.rds
+                +-> reduced/fit.rds, measurement.csv, solver_diagnostics.rds
+                +-> measurements.csv, pca_accuracy.csv, operator_accuracy.csv
+                +-> COMPLETE (only after required checks pass)
+                |
+summarise.R pilot -> summary.csv, comparison.html, study/PILOT_READY
+```
+
+Per-pilot outputs live under `study/runs/pilot/attempt1/g10000_rep1/`.
+Five-pair full outputs, once submitted, live under
+`study/runs/full/attempt1/g10000_rep1/` through `g10000_rep5/`.
+Study summaries are saved in the enclosing `attempt1/` directory.
+Different attempts must have distinct labels; failed logs must be kept.
+
+Useful **read-only** commands on Eddie, from the A1 root:
+
+```bash
+qstat -u "$USER"
+cat submitted_pilot_attempt1/preparation_job.txt
+cat submitted_pilot_attempt1/array_job.txt
+tail -n 30 pcaA1_prepare.o62219942
+tail -n 30 pcaA1_pilot.o62219943.1
+find study -type f -name COMPLETE
+```
+
+### What is and is not yet measured
+
+Local development checks used 200 pedigree animals, 100 genotyped and 80
+markers, in separate `smoke/` folders. They verified 12 dense-reference checks,
+one pilot pair and five full pairs. The preparation record is
+`reports/eddie_A1_preparation_20261116/preparation_record.json`.
+Those local results are not A1 performance results and do not establish that
+the large Eddie pilot has completed. The original preparation record is
+preserved as a dated record; it is not overwritten with later remote status.
+
+The current simulator uses small marker blocks, but the resulting ordinary
+R genotype matrix is loaded entirely into RAM. Existing getGx processes that
+ordinary matrix in one block. This is not an out-of-core study. Actual A1 peak
+memory and timing must come from the completed remote measurements.
+
+## 2. Previous experiments: preserve, do not confuse with A1
+
+| Experiment | Purpose and inputs | Source entry point | Evidence / results |
+|---|---|---|---|
+| Historical October large benchmark | Original implementation; 1,000 markers; 10k/50k/100k pedigree sizes | validation/run_large_population.py and large_population.R | Eddie benchmarks/output/large_20261029_122040_658611/ and related dated folders; local eddie_results/large_* |
+| October follow-ups | Exact small reference and fixed 20k pedigree with 500–4,000 genotyped, 1,000 markers | validation/run_followups.py and followup_worker.R | followup_exact_* and followup_genotyped_* output folders |
+| OPT001 | Original versus factorization reuse | validation/run_factorization_comparison.R | reports/optimization/OPT001_target_20261106/comparison.html |
+| OPT002 | Cached Cholesky, experimental PCG and reduced Cholesky | validation/compare_masuda_solvers.R | reports/optimization/OPT002/comparison.html |
+| Direct operator equivalence | Verify reduced Masuda/H/CHC products | validation/verify_reduced_operators.R | reports/validation/reduced_operators/summary.html |
+| November 7 fixed-100k study | Same recovered legacy pedigree; 500–60,000 nested genotyped; 1,000 markers; three repeats | validation/eddie_100k/submit.sh | Eddie eddie_n100k_g60_reuse_20261107/study/runs/full/attempt1/; job **61789650**, all 24 COMPLETE reported Nov 8 |
+| November 16 A1 | NEW 20k pedigree; 10k genotyped; 50k markers; five repeats after one pilot | validation/eddie_scalability/submit.sh | Active jobs and paths in section 1 |
+
+The historical 100k/10k-genotyped PCA took **61,238.773 s = 17.01 h**.
+The November 7 study's 10k-genotyped three-run medians were reported by Jaime
+as approximately 3,660.8 s (cached full) and 2,458.9 s (reduced). This is a
+historical comparison with possible node/software differences, not A1.
+The nearly 30 h older log sum includes other scenarios and diagnostics.
+
+## 3. Profiling: where to find it
+
+Profiling identifies costs; it is separate from unprofiled benchmark timings.
+
+| Profile | Local Mac HTML |
+|---|---|
+| Original, 20k pedigree / 4k genotyped | output/profvis_local_20261104/g4000/profile.html |
+| Final reduced, 20k pedigree / 4k genotyped | output/profvis_OPT002_final_20261105/reduced_g4000/profile.html |
+| Original, 20k / 500 | output/profvis_local_20261104/g500/profile.html |
+| Final reduced, 20k / 500 | output/profvis_OPT002_final_20261105/reduced_g500/profile.html |
+
+Current profiler: `validation/profile_profvis.R`; viewer:
+`validation/view_profvis.R`; guide: [profiling_profvis.md](profiling_profvis.md).
+No 100k Eddie or new A1 profiling results have been reported. Old lineprof
+workflows in archive/ are historical, not the current profiler.
+
+## 4. Package code, Git and source freezing
+
+| Repository | Source version frozen in A1 | Important code |
+|---|---|---|
+| github.com/sakurita17/pedigreeTools | 4820a1eaffb825c7a5b64f42a1adf0c4d9d4aec6 | R/utils.R: prepareMasuda, implicitMasuda; R/masuda-solvers.R: closure, solver, diagnostics; R/genomic.R: getGx/getHx |
+| github.com/sakurita17/RandPedGenPCA | a85ab852f67ea2d9f2165a689fc298a4833d958b | package randPedGenPCA/R/utils.R: makeHxOperator; rhpca.R and hutchH.R |
+| github.com/sakurita17/randPedGenPCA-benchmarks | Working sources frozen in the archive manifest | validation/eddie_scalability/ and the A1 guide |
+
+A1 was packaged before its new benchmark scripts were committed. Therefore
+the benchmark HEAD in source_versions.txt is **18183fb**, while the exact new
+files are identified by **source_manifest.csv** and the archive SHA-256 above.
+The Git checkpoint for this work can be located with:
+
+```bash
+git log -1 --oneline -- validation/eddie_scalability
+```
+
+A later Git documentation/checkpoint commit does not retroactively change the
+archive or its recorded HEAD. Matching the archived file hashes to tracked
+files supplies the link. Do not rebuild an active bundle just to update HEAD.
+Local commits are not assumed pushed; check the remote before sharing web links.
+
+## 5. What to keep
+
+- **Code and guides:** keep in Git, including the experiment index and settings.
+- **Frozen bundles:** preserve the exact archive, source versions and manifest
+  for any run used in results. A local Git commit does not preserve large
+  untracked datasets or archive bytes automatically.
+- **Scientific evidence:** preserve input data/IDs/checksums, per-method fits,
+  timing and RSS, numerical checks, package/session versions, scheduler IDs/logs
+  and failures. Reports alone do not reproduce a run.
+- **Development trials:** folders named local_check, failed, draft, or smoke are
+  development evidence, not additional scientific experiments. Preserve their
+  provenance separately; do not copy them to Eddie for the A1 run.
+
+No files have been deleted or moved on Eddie by this documentation update.
+Do not remove old data currently referenced by scripts or frozen studies.
