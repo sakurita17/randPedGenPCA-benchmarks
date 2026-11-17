@@ -3,6 +3,38 @@
 Updated: **17 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
 
+## Next prepared series: pedigree expansion A2–A7
+
+Jaime requested the remaining pedigree-size scenarios first. Guide:
+[eddie_pedigree_series.md](eddie_pedigree_series.md). Source entry point:
+`validation/eddie_pedigree/submit.sh all`. Builder:
+`validation/make_eddie_pedigree_bundle.R`. Bundle:
+`output/02_A_pedigree_g10k_m50k_20261117.tar.gz`.
+**No job ID for this new series has been reported yet. Do not invent one.**
+
+The six sizes are 50k, 100k, 250k, 500k, 750k and 1m, always the exact A1
+10k-genotyped/50k-marker file. Existing A1 full job **62242996** is not
+resubmitted. The new chain waits for its completion and checks all five markers.
+One preparation and six arrays plus six summary jobs (13 scheduler jobs) cover
+30 paired tasks / 60 PCAs, one paired task at a time. Jobs are logged in the
+new root's `submitted_all_attempt1/jobs.tsv`. Each scenario's five-pair summary
+must pass before the next scenario can do numerical work.
+
+Folders follow the agreed convention under the new root's study/experiments:
+`02_A2_n50k_g10k_m50k_20261117` through `07_A7_n1m_g10k_m50k_20261117`.
+Sources are shared in validation/eddie_pedigree; each case keeps its own
+pedigree and results. All use the A1 library and genotype file read-only;
+neither is copied/reinstalled per case. Do not delete or relocate A1.
+
+The nested pedigree is made by appending non-genotyped descendants in 20k
+cohorts, preserving every original parent and genotyped relationship. Depth
+increases with n. The reduced dependency closure should stay the A1 closure;
+fit checks enforce that. Full H/PCA still includes all n rows. This tests
+descendant expansion, not arbitrary population structure or fixed depth.
+Do not extrapolate the A1 19.15/15.39 GiB peaks to claim million-animal fit.
+64G/48h requests and planning gates are provisional; actual large factor
+fill-in and runtime remain unmeasured until execution.
+
 ## 1. Active experiment: A1 scalability pilot
 
 | Item | Exact identification |

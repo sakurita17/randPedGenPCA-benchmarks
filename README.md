@@ -5,6 +5,10 @@
 For **which experiment is which**, the active A1 jobs, script roles, data and
 result locations, start with **[the experiment index](docs/EXPERIMENT_INDEX.md)**.
 
+Next: [Experiment A pedigree expansion, A2–A7](docs/eddie_pedigree_series.md),
+50k–1m animals with the same A1 genotypes and shared package library. Its
+separate bundle queues six five-pair scenarios in sequence; A1 is not resubmitted.
+
 For session recovery, active Eddie job IDs, Git/source versions, script names
 and the next comparison to perform, read **[the session handoff](docs/SESSION_HANDOFF.md)**.
 

@@ -1,5 +1,15 @@
 # Current scripts
 
+## Pedigree expansion A2–A7 (prepared 17 November 2026)
+
+`eddie_pedigree/submit.sh all` is the only new user submission entry point.
+It waits for the existing A1 full job, reuses its genotype file and installed
+library, then queues six serial five-pair scenarios with success-gated summaries.
+`make_eddie_pedigree_bundle.R` freezes this infrastructure. Read
+[the pedigree-series guide](../docs/eddie_pedigree_series.md) for the descendant
+extension design, folder names, resources and transfer commands. No new
+scientific solver or package installation is introduced.
+
 ## Active A1 pilot (16 November 2026)
 
 Start with [the experiment index](../docs/EXPERIMENT_INDEX.md) to distinguish

@@ -4,6 +4,32 @@ Last updated: **17 November 2026, Europe/London**.
 This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
 
+## Latest objective: prepare the remaining pedigree scenarios (17 November)
+
+Jaime explicitly requests the rest of Experiment A first. Prepared separate
+workflow `validation/eddie_pedigree/`, guide `docs/eddie_pedigree_series.md`,
+builder `validation/make_eddie_pedigree_bundle.R`, default bundle
+`02_A_pedigree_g10k_m50k_20261117.tar.gz`. Read the guide and the experiment
+index before giving commands. No new series job IDs have been reported yet.
+
+A2–A7: n50k,100k,250k,500k,750k,1m; fixed original A1 g10k/m50k; only cached
+full and reduced Cholesky, five repetitions. Reuse A1's exact genotype RDS and
+its existing R-library/4.4 read-only, with source and installed-library checksums.
+No repeated marker simulation, no new package installs, no original/PCG tests.
+Append non-genotyped descendants in 20k cohorts, take nested prefixes, preserve
+base parents and Agg. Explicitly describe this descendant-expansion design;
+genotyped cohort becomes older and depth grows, not a fixed-ten-generation study.
+Reduced closure remains the A1 closure; full H and PCA still span n rows.
+
+`submit.sh all` submits 13 jobs: preparation, then six arrays (five paired tasks
+each, tc1), each followed by an independent whole-array summary. Next scenario
+requires previous CASE_PASSED. The new preparation waits for existing A1 full
+job **62242996** if active, otherwise requires its five COMPLETE markers.
+Do not resubmit A1. New jobs are recorded in submitted_all_attempt1/jobs.tsv.
+Requests are 64G/48h per pair, 4G/1h per summary; memory gates are planning
+heuristics, not proof that million-animal sparse factors fit. Preserve failures.
+Local tests use 400/600/1000 pedigree animals, g100/m80, and are not large results.
+
 ## Current update: A1 scalability pilot, 16 November
 
 The November 7 study below is historical: on November 8 Jaime reported empty
