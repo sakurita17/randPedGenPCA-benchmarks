@@ -14,8 +14,15 @@ Eddie. Do not claim 64G RSS was insufficient, or rerun accepted A2/A3 work.
 
 Prepared `validation/eddie_recovery/{preflight.R,submit.sh}`, builder
 `validation/make_eddie_recovery_bundle.R`, guide `docs/eddie_rss_recovery.md`,
-default overlay `03_A_recovery_h_rss_20261117.tar.gz`. No recovery job IDs
-reported yet. Wrapper checks original jobs are no longer active; verifies
+default overlay `03_A_recovery_h_rss_20261117.tar.gz`. **Jaime has submitted it;
+do not repeat recovery.** Preflight explicitly reused A2 five pairs and A3
+four pairs, planning21 retries. New jobs: A3 task5 **62295534** / summary62295537;
+A4 array62295538 /summary62295540; A5 array62295542 /summary62295544;
+A6 array62295546 /summary62295548; A7 array62295549 /summary62295552.
+Pair requests h_rss64G/48h, summaries4G/1h. No post-submission qstat, actual
+RSS grant, or recovered result has been pasted yet. Next: qstat -u "$USER" and
+qstat -j62295534 to verify declared h_rss, then monitor original-root logs.
+Wrapper checks original jobs are no longer active; verifies
 frozen sources, input and installed library; accepts only valid COMPLETE pairs;
 hashes all accepted files; moves incomplete output directories to recovery's
 failed/ tree with hashes; runs original pair_job.sh with explicit h_rss=64G.

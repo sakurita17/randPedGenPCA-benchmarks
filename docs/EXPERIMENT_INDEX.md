@@ -14,7 +14,23 @@ that a correctly requested 64G resident allocation was exhausted.
 Recovery guide: [eddie_rss_recovery.md](eddie_rss_recovery.md). Builder:
 `validation/make_eddie_recovery_bundle.R`; overlay entry point:
 `validation/eddie_recovery/submit.sh`. Bundle:
-`output/03_A_recovery_h_rss_20261117.tar.gz`. No recovery job IDs reported yet.
+`output/03_A_recovery_h_rss_20261117.tar.gz`. **Jaime has submitted recovery;
+do not send it again.** The pasted preflight accepted A2 reps1–5 and A3 reps1–4,
+and planned exactly21 missing pairs. No post-submission qstat or completed
+recovery measurement has been pasted yet; submission is not proof of running.
+
+| n | Retry tasks | Retry job | Summary job | Requested RSS |
+|---:|---|---|---|---|
+| 100000 | 5 only | **62295534**, task5 | **62295537** | 64G pair /4G summary |
+| 250000 | 1–5 | **62295538** | **62295540** | 64G /4G |
+| 500000 | 1–5 | **62295542** | **62295544** | 64G /4G |
+| 750000 | 1–5 | **62295546** | **62295548** | 64G /4G |
+| 1000000 | 1–5 | **62295549** | **62295552** | 64G /4G |
+
+All recovery jobs were submitted in sequence with pair h_rt48h and summary
+h_rt1h. These are requested resources; verify h_rss in qstat/qacct rather than
+equating the submission table with a measured grant. Recovery job lineage and
+preserved-file inventories live in the overlay's record/ directory.
 Recovery source commit: **330a6db**; archive SHA-256:
 `bd1a6a48a0f40d8a1a0976e483b0732fffecd1047e51fca9f7599cda20ff5046`.
 Local recovery-check evidence: `reports/rss_recovery_preparation_20261117/`.
