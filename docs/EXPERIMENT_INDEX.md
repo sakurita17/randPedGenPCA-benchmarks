@@ -3,7 +3,7 @@
 Updated: **17 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
 
-## Next prepared series: pedigree expansion A2–A7
+## Submitted series: pedigree expansion A2–A7
 
 Jaime requested the remaining pedigree-size scenarios first. Guide:
 [eddie_pedigree_series.md](eddie_pedigree_series.md). Source entry point:
@@ -14,7 +14,23 @@ Frozen benchmark source commit: **479e26e**. Archive SHA-256:
 `d6db9063587baab1a96f986dc50bfac72c0adcaed02243cd2a7b88f5ecccd965`.
 Preparation evidence: `reports/pedigree_A_preparation_20261117/` (15 local
 small paired tasks / 30 PCAs passed; not large Eddie results).
-**No job ID for this new series has been reported yet. Do not invent one.**
+**Submitted by Jaime on 17 November at 09:08:06–09:08:07. Do not resubmit.**
+
+| Stage | n | Paired array / preparation job | Summary job |
+|---|---:|---|---|
+| Preparation | all | **62244388** | — |
+| A2 | 50000 | **62244389**, tasks1–5 | **62244390** |
+| A3 | 100000 | **62244391**, tasks1–5 | **62244392** |
+| A4 | 250000 | **62244393**, tasks1–5 | **62244394** |
+| A5 | 500000 | **62244395**, tasks1–5 | **62244396** |
+| A6 | 750000 | **62244397**, tasks1–5 | **62244398** |
+| A7 | 1000000 | **62244399**, tasks1–5 | **62244400** |
+
+Last pasted qstat: all thirteen series jobs **hqw**, waiting on their chain;
+A1 job62242996 had tasks2–5 **qw**, and task1 was absent from that snapshot.
+Absence of task1 is not itself proof of successful completion. No A2–A7
+preparation or measurements have been reported yet. Use qstat/accounting and
+COMPLETE/CASE_PASSED markers to establish progress.
 
 The six sizes are 50k, 100k, 250k, 500k, 750k and 1m, always the exact A1
 10k-genotyped/50k-marker file. Existing A1 full job **62242996** is not
@@ -49,7 +65,7 @@ fill-in and runtime remain unmeasured until execution.
 | Current stage | Pilot passed; five additional paired repetitions submitted |
 | Preparation job | **62219942**; preparation gates passed, as required by the successful pilot |
 | Pilot job | **62219943**, array task 1; COMPLETE and summary PASSED reported on November 17 |
-| Full five-pair job | **62242996**, tasks 1–5; last reported **qw**, submitted November 17 at 08:40:53; concurrency limit one |
+| Full five-pair job | **62242996**, submitted November 17 at 08:40:53; latest snapshot tasks2–5 **qw**, task1 absent; concurrency limit one |
 | Source guide | [eddie_A1_pilot.md](eddie_A1_pilot.md) |
 | Mac transfer archive | `output/eddie_A1_n20k_g10k_m50k_20261116.tar.gz` |
 | Archive SHA-256 | `f2d4475548183ec32b3a588450db1474a6011afcd91117d87a40f8174823a420` |

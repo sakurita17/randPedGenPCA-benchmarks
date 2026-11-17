@@ -10,7 +10,12 @@ Jaime explicitly requests the rest of Experiment A first. Prepared separate
 workflow `validation/eddie_pedigree/`, guide `docs/eddie_pedigree_series.md`,
 builder `validation/make_eddie_pedigree_bundle.R`, default bundle
 `02_A_pedigree_g10k_m50k_20261117.tar.gz`. Read the guide and the experiment
-index before giving commands. No new series job IDs have been reported yet.
+index before giving commands. **Jaime submitted the new series on 17 November
+at09:08:06–09:08:07; do not resubmit.** Preparation62244388; paired arrays for
+n50k/100k/250k/500k/750k/1m are62244389/62244391/62244393/62244395/62244397/62244399
+(tasks1–5 each); summaries62244390/62244392/62244394/62244396/62244398/62244400.
+All new jobs were hqw in the pasted snapshot; A1 job62242996 had tasks2–5 qw,
+task1 absent (not proof of success). No new-series measured output yet.
 
 A2–A7: n50k,100k,250k,500k,750k,1m; fixed original A1 g10k/m50k; only cached
 full and reduced Cholesky, five repetitions. Reuse A1's exact genotype RDS and
