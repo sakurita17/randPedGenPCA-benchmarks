@@ -1,6 +1,6 @@
 # Session handoff: randomized PCA benchmark and Eddie study
 
-Last updated: **16 November 2026, Europe/London**.
+Last updated: **17 November 2026, Europe/London**.
 This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
 
@@ -27,12 +27,17 @@ submit.sh), builder `validation/make_eddie_a1_bundle.R`, guide
 No new Eddie submission has been made by the assistant. Read the guide before
 giving commands. Copy/extract under the archive's own name, never an older bundle.
 
-**Later user-reported submission:** Jaime submitted preparation **62219942**
-and pilot array **62219943**, task 1, on 16 November. Last qstat showed the
-preparation running on node1i04 from 16:39:46 and the pilot held. Latest pasted
-preparation log reached **marker block 80 of 100** after both package installs.
-No READY/VALIDATED/COMPLETE or measured A1 timing has been pasted yet. Do not
-resubmit. The experiment navigation and full script/job/data map now live in
+**Latest user-reported state, 17 November:** preparation **62219942** and pilot
+**62219943**, task 1, completed successfully; the pilot COMPLETE and summary
+PASSED were pasted. One-run timings: cholesky 670.116 s, 19606.62 MiB RSS,
+preparation 7.477 s, retained 20000, internal dimension 10000; reduced 667.405 s,
+15762.05 MiB, preparation 5.503 s, retained 18208, internal dimension 8208.
+Both factors dCHMsimpl. These are pilot results, not five-run medians.
+Jaime then submitted **62242996**, array **1–5**, on **17 November at 08:40:53**.
+Last pasted state was **qw** for all tasks. They run at most one paired task
+at a time. Do not resubmit pilot or full. Check qstat and full COMPLETE markers;
+after all five pass, run summarise.R full. No full measurements pasted yet.
+The experiment navigation and full script/job/data map now live in
 **docs/EXPERIMENT_INDEX.md**; use it first when the user asks which file is which.
 
 This is a NEW synthetic population, not a recovery of old 1,000-marker data.

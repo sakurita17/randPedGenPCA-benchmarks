@@ -1,6 +1,6 @@
 # Experiment index and traceability
 
-Updated: **16 November 2026 (Europe/London)**. This is the main navigation file.
+Updated: **17 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
 
 ## 1. Active experiment: A1 scalability pilot
@@ -10,16 +10,16 @@ Remote status means the last output pasted by Jaime, not live monitoring.
 | Experiment | A1: cached full Cholesky versus reduced + cached Cholesky |
 | Input | NEW pedigree: 20,000 animals, 10 generations; 10,000 genotyped animals from the final five generations; 50,000 synthetic markers |
 | Parameters | rho=5, q=4, l=20, 50 trace vectors, PCA seed 123, one thread |
-| Current stage | One pilot pair; five additional paired repetitions require pilot review and explicit submission |
-| Preparation job | **62219942**; last reported running on node1i04; latest pasted log reached marker block **80/100** |
-| Pilot job | **62219943**, array task 1; last reported held waiting for preparation |
-| Full five-pair job | No submission reported; do not invent a job ID |
+| Current stage | Pilot passed; five additional paired repetitions submitted |
+| Preparation job | **62219942**; preparation gates passed, as required by the successful pilot |
+| Pilot job | **62219943**, array task 1; COMPLETE and summary PASSED reported on November 17 |
+| Full five-pair job | **62242996**, tasks 1–5; last reported **qw**, submitted November 17 at 08:40:53; concurrency limit one |
 | Source guide | [eddie_A1_pilot.md](eddie_A1_pilot.md) |
 | Mac transfer archive | `output/eddie_A1_n20k_g10k_m50k_20261116.tar.gz` |
 | Archive SHA-256 | `f2d4475548183ec32b3a588450db1474a6011afcd91117d87a40f8174823a420` |
 | Eddie root | `~/HighlanderLab/jortiz/pca-benchmark/eddie_A1_n20k_g10k_m50k_20261116` |
 
-The A1 jobs have already been submitted. **Do not send pilot again.** Do not
+The A1 jobs have already been submitted. **Do not send pilot or full again.** Do not
 edit, replace, re-extract over or reorganize the running Eddie bundle. The
 source manifest deliberately rejects changed frozen scripts. Documentation
 updates in the Mac repository do not change that bundle.
@@ -86,6 +86,7 @@ cat submitted_pilot_attempt1/preparation_job.txt
 cat submitted_pilot_attempt1/array_job.txt
 tail -n 30 pcaA1_prepare.o62219942
 tail -n 30 pcaA1_pilot.o62219943.1
+tail -n 30 pcaA1_full.o62242996.1
 find study -type f -name COMPLETE
 ```
 
@@ -95,9 +96,24 @@ Local development checks used 200 pedigree animals, 100 genotyped and 80
 markers, in separate `smoke/` folders. They verified 12 dense-reference checks,
 one pilot pair and five full pairs. The preparation record is
 `reports/eddie_A1_preparation_20261116/preparation_record.json`.
-Those local results are not A1 performance results and do not establish that
-the large Eddie pilot has completed. The original preparation record is
-preserved as a dated record; it is not overwritten with later remote status.
+Those local results are not A1 performance results. The original preparation
+record is preserved as a dated record; it is not overwritten with later remote
+status. Actual Eddie pilot results below are from Jaime's pasted output.
+
+| Method | Pilot PCA seconds | Peak RSS MiB | Solver preparation seconds | Retained n | Internal dimension |
+|---|---:|---:|---:|---:|---:|
+| cholesky | 670.116 | 19606.62 | 7.477 | 20000 | 10000 |
+| reduced | 667.405 | 15762.05 | 5.503 | 18208 | 8208 |
+
+Both factors were dCHMsimpl; the pilot summary printed PASSED. One run per
+method does not estimate variability (its IQR is zero by construction).
+The observed runtime difference is only about 0.4%; do not infer consistent
+speedup before the five-run results. No completed full-run results have been
+reported yet. When all five full COMPLETE markers exist, use:
+
+```bash
+Rscript --vanilla validation/eddie_scalability/summarise.R full
+```
 
 The current simulator uses small marker blocks, but the resulting ordinary
 R genotype matrix is loaded entirely into RAM. Existing getGx processes that
