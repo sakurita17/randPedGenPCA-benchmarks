@@ -1,0 +1,4 @@
+"scenario","n","genotyped","markers","g_percent","file","md5","extension_generation_count"
+"A2",400,100,80,25,"experiments/02_A2_n400_g100_m80_20261117/data/pedigree.rds","9f7ef44467ac569960eb6805271357bb",1
+"A3",600,100,80,16.6666666666667,"experiments/03_A3_n600_g100_m80_20261117/data/pedigree.rds","c899b6edf99edf68af0430eae080fc2e",2
+"A4",1000,100,80,10,"experiments/04_A4_n1000_g100_m80_20261117/data/pedigree.rds","da1168f43e3f96ff824c791c7db3a5eb",4

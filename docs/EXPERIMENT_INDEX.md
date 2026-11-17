@@ -10,6 +10,10 @@ Jaime requested the remaining pedigree-size scenarios first. Guide:
 `validation/eddie_pedigree/submit.sh all`. Builder:
 `validation/make_eddie_pedigree_bundle.R`. Bundle:
 `output/02_A_pedigree_g10k_m50k_20261117.tar.gz`.
+Frozen benchmark source commit: **479e26e**. Archive SHA-256:
+`d6db9063587baab1a96f986dc50bfac72c0adcaed02243cd2a7b88f5ecccd965`.
+Preparation evidence: `reports/pedigree_A_preparation_20261117/` (15 local
+small paired tasks / 30 PCAs passed; not large Eddie results).
 **No job ID for this new series has been reported yet. Do not invent one.**
 
 The six sizes are 50k, 100k, 250k, 500k, 750k and 1m, always the exact A1
