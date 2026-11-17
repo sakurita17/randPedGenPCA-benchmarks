@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-17",
+  "source_commit": "330a6db",
+  "archive": "output/03_A_recovery_h_rss_20261117.tar.gz",
+  "sha256": "bd1a6a48a0f40d8a1a0976e483b0732fffecd1047e51fca9f7599cda20ff5046",
+  "frozen_overlay_files_verified": 6,
+  "original_source_manifest_entries": 13,
+  "remote_recovery_submitted": false,
+  "real_RSS_allocation_verified": false,
+  "diagnosed_job": "62244391.5",
+  "failed": 47,
+  "exit_status": 137,
+  "maxrss_reported_G": 16.293,
+  "old_request": "h_vmem=64G",
+  "new_retry_request": "h_rss=64G",
+  "A2_accepted": true,
+  "A3_accepted_repetitions": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "A3_missing_repetition": 5,
+  "mock_test_passed": [
+    "active_job_guard",
+    "invalid_memory_guard",
+    "source_manifest_validation",
+    "input_and_library_checksums",
+    "nine_small_passed_pairs_reused",
+    "six_small_incomplete_pairs_planned",
+    "failed_files_archived_byte_identically",
+    "accepted_files_unchanged",
+    "only_missing_task_ranges_submitted",
+    "h_rss_64G_retry_and_4G_summary",
+    "sequential_summary_dependencies",
+    "duplicate_recovery_guard"
+  ],
+  "large_numerical_PCA_rerun_locally": false,
+  "scientific_workers_changed": false,
+  "original_frozen_archives_changed": false
+}

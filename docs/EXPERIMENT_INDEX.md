@@ -15,6 +15,9 @@ Recovery guide: [eddie_rss_recovery.md](eddie_rss_recovery.md). Builder:
 `validation/make_eddie_recovery_bundle.R`; overlay entry point:
 `validation/eddie_recovery/submit.sh`. Bundle:
 `output/03_A_recovery_h_rss_20261117.tar.gz`. No recovery job IDs reported yet.
+Recovery source commit: **330a6db**; archive SHA-256:
+`bd1a6a48a0f40d8a1a0976e483b0732fffecd1047e51fca9f7599cda20ff5046`.
+Local recovery-check evidence: `reports/rss_recovery_preparation_20261117/`.
 
 The overlay verifies accepted pairs, keeps their bytes unchanged, archives
 incomplete pair folders under its failed/ tree, and calls the ORIGINAL frozen
