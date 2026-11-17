@@ -25,18 +25,18 @@ fi
 marker="submitted_all_$attempt"
 mkdir "$marker" || { echo "Already submitted. Inspect jobs.tsv; do not duplicate jobs." >&2; exit 1; }
 printf 'stage\tn\tjob_id\tmemory\twalltime\n' > "$marker/jobs.tsv"
-prep=$(qsub -terse -w e -l "h_vmem=$memory,h_rt=$wall" -m ea -M "$mail" "${hold[@]}" \
+prep=$(qsub -terse -w e -l "h_rss=$memory,h_rt=$wall" -m ea -M "$mail" "${hold[@]}" \
   -v "PCA_BASE_ROOT=$base,PCA_MEMORY_BUDGET_GIB=$budget" validation/eddie_pedigree/prepare_job.sh)
 printf 'prepare\tall\t%s\t%s\t%s\n' "$prep" "$memory" "$wall" >> "$marker/jobs.tsv"
 previous="${prep%%.*}"
 for n in 50000 100000 250000 500000 750000 1000000; do
-  job=$(qsub -terse -w e -l "h_vmem=$memory,h_rt=$wall" -N "pedA_n$n" \
+  job=$(qsub -terse -w e -l "h_rss=$memory,h_rt=$wall" -N "pedA_n$n" \
     -t 1-5 -tc 1 -hold_jid "$previous" -m ea -M "$mail" \
     -v "PCA_BASE_ROOT=$base,PCA_CASE_N=$n,PCA_MEMORY_BUDGET_GIB=$budget" \
     validation/eddie_pedigree/pair_job.sh pair "$attempt")
   printf 'paired\t%s\t%s\t%s\t%s\n' "$n" "$job" "$memory" "$wall" >> "$marker/jobs.tsv"
   # A separate check job waits for the WHOLE array; task completion order is not assumed.
-  check=$(qsub -terse -w e -l h_vmem=4G,h_rt=01:00:00 -N "pedA_check$n" \
+  check=$(qsub -terse -w e -l h_rss=4G,h_rt=01:00:00 -N "pedA_check$n" \
     -hold_jid "${job%%.*}" -m ea -M "$mail" \
     -v "PCA_BASE_ROOT=$base,PCA_CASE_N=$n" \
     validation/eddie_pedigree/pair_job.sh summary "$attempt")

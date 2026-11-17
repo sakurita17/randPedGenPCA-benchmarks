@@ -3,6 +3,29 @@
 Updated: **17 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
 
+## Current issue: RSS-limit recovery, 17 November
+
+**Confirmed:** A2 has CASE_PASSED; A3 repetitions1–4 have COMPLETE; repetition5
+was killed. Job62244391.5 accounting: hard_resources h_rt=172800,h_vmem=64G,
+failed47 execd enforced h_rss, exit137, wallclock1357.027s, maxrss16.293G,
+maxvmem16.889G. No explicit h_rss appeared in the request. This is not evidence
+that a correctly requested 64G resident allocation was exhausted.
+
+Recovery guide: [eddie_rss_recovery.md](eddie_rss_recovery.md). Builder:
+`validation/make_eddie_recovery_bundle.R`; overlay entry point:
+`validation/eddie_recovery/submit.sh`. Bundle:
+`output/03_A_recovery_h_rss_20261117.tar.gz`. No recovery job IDs reported yet.
+
+The overlay verifies accepted pairs, keeps their bytes unchanged, archives
+incomplete pair folders under its failed/ tree, and calls the ORIGINAL frozen
+workers with h_rss=64G. It restores only missing canonical output paths and
+records new job IDs. In the reported state this is A3 rep5 and A4–A7 rep1–5;
+the script scans actual valid outputs rather than assuming the count. No A2
+rerun, new genotypes, package install or source-manifest edits. The original
+attempt1 combined summaries must disclose original and recovered job requests.
+Local future shell templates are fixed to h_rss; frozen old archives remain
+unchanged. Refuse recovery while any original series job is active.
+
 ## Submitted series: pedigree expansion A2–A7
 
 Jaime requested the remaining pedigree-size scenarios first. Guide:

@@ -16,7 +16,7 @@ wall="${PCA_JOB_TIME:-48:00:00}"
 budget="${PCA_MEMORY_BUDGET_GIB:-56}"
 hold=()
 if [[ "$phase" == pilot && ! -f study/VALIDATED ]]; then
-  prep=$(qsub -terse -w e -l "h_vmem=$memory,h_rt=$wall" -m ea -M "$mail" \
+  prep=$(qsub -terse -w e -l "h_rss=$memory,h_rt=$wall" -m ea -M "$mail" \
     -v "PCA_MEMORY_BUDGET_GIB=$budget" validation/eddie_scalability/prepare_job.sh)
   printf '%s\n' "$prep" > "submitted_${phase}_${attempt}/preparation_job.txt"
   hold=(-hold_jid "$prep")
@@ -24,7 +24,7 @@ if [[ "$phase" == pilot && ! -f study/VALIDATED ]]; then
 fi
 tasks=1
 if [[ "$phase" == full ]]; then tasks=1-5; fi
-qsub -terse -w e -l "h_vmem=$memory,h_rt=$wall" -N "pcaA1_${phase}" \
+qsub -terse -w e -l "h_rss=$memory,h_rt=$wall" -N "pcaA1_${phase}" \
   -t "$tasks" -tc 1 -m ea -M "$mail" "${hold[@]}" \
   validation/eddie_scalability/pair_job.sh "$phase" "$attempt" \
   | tee "submitted_${phase}_${attempt}/array_job.txt"

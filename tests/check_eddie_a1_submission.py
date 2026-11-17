@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory(prefix="pca_a1_submission_") as temporary:
     assert run("pilot").returncode == 0
     calls = log.read_text().splitlines()
     assert len(calls) == 2
-    assert "prepare_job.sh" in calls[0] and "h_vmem=64G,h_rt=48:00:00" in calls[0]
+    assert "prepare_job.sh" in calls[0] and "h_rss=64G,h_rt=48:00:00" in calls[0]
     assert "-hold_jid 999999" in calls[1] and "-t 1 -tc 1" in calls[1]
     assert "-m ea -M s2745345@ed.ac.uk" in calls[1]
     assert run("pilot").returncode != 0

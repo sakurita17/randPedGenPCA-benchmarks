@@ -5,6 +5,10 @@
 For **which experiment is which**, the active A1 jobs, script roles, data and
 result locations, start with **[the experiment index](docs/EXPERIMENT_INDEX.md)**.
 
+**Current recovery:** [correct the resident-memory request](docs/eddie_rss_recovery.md)
+after A3 repetition5 was killed by h_rss. Preserve A2 and A3 repetitions1–4;
+retry only missing pairs with explicit h_rss. Do not resubmit the original series.
+
 Next: [Experiment A pedigree expansion, A2–A7](docs/eddie_pedigree_series.md),
 50k–1m animals with the same A1 genotypes and shared package library. Its
 separate bundle queues six five-pair scenarios in sequence; A1 is not resubmitted.

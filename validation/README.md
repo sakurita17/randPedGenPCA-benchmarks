@@ -1,5 +1,15 @@
 # Current scripts
 
+## RSS-limit recovery (17 November 2026)
+
+`eddie_recovery/submit.sh` preflights the frozen original series, preserves
+incomplete output and submits only missing pairs with explicit h_rss=64G.
+It reuses the ORIGINAL numerical workers/library and adds no new population.
+Builder: `make_eddie_recovery_bundle.R`; guide:
+[eddie_rss_recovery.md](../docs/eddie_rss_recovery.md). Local A1/pedigree shell
+templates now use h_rss for future bundles; already frozen archives are not
+edited. Do not re-extract new templates over an existing Eddie study.
+
 ## Pedigree expansion A2–A7 (prepared 17 November 2026)
 
 `eddie_pedigree/submit.sh all` is the only new user submission entry point.

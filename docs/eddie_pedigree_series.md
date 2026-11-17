@@ -1,5 +1,12 @@
 # Experiment A: nested pedigree expansion, A2–A7
 
+**17 November recovery notice:** original A3 task62244391.5 was killed by an
+enforced h_rss limit despite its h_vmem=64G request. A2 passed; A3 repetitions1–4
+passed. Use [the RSS recovery](eddie_rss_recovery.md), preserving accepted work.
+Current shell templates request h_rss for future NEW bundles, but the original
+frozen archive and its resource descriptions below are historical and unchanged.
+Do not repeat the all-series submission or edit the old frozen workers.
+
 Prepared on **17 November 2026**. This guide covers only increasing pedigree
 size. Experiments B, C and D are not implemented or submitted by this workflow.
 

@@ -40,11 +40,11 @@ with tempfile.TemporaryDirectory(prefix="pedigree_chain_") as tmp:
         index = 1 + 2 * i
         array, summary = calls[index:index + 2]
         assert f"PCA_CASE_N={n}" in array and "-t 1-5 -tc 1" in array
-        assert "h_vmem=64G,h_rt=48:00:00" in array and "pair_job.sh pair attempt1" in array
+        assert "h_rss=64G,h_rt=48:00:00" in array and "pair_job.sh pair attempt1" in array
         assert f"-hold_jid {900000 + index}" in array
         assert f"-hold_jid {900001 + index}" in summary
         assert "pair_job.sh summary attempt1" in summary
-        assert "h_vmem=4G,h_rt=01:00:00" in summary
+        assert "h_rss=4G,h_rt=01:00:00" in summary
     assert run("all").returncode != 0
     assert len(log.read_text().splitlines()) == 13
     qstat.write_text('#!/bin/bash\nexit 1\n')

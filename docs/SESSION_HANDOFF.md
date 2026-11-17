@@ -4,6 +4,34 @@ Last updated: **17 November 2026, Europe/London**.
 This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
 
+## Immediate action: recover RSS-killed A3 repetition5 (17 November)
+
+Jaime confirmed A2 CASE_PASSED and A3 COMPLETE for reps1,2,3,4. A3 rep5
+job62244391.5 was killed: qacct hard_resources h_rt=172800,h_vmem=64G,
+failed47 execd enforced h_rss, exit137, wallclock1357.027, maxrss16.293G,
+maxvmem16.889G. Scripts had requested the wrong memory resource for current
+Eddie. Do not claim 64G RSS was insufficient, or rerun accepted A2/A3 work.
+
+Prepared `validation/eddie_recovery/{preflight.R,submit.sh}`, builder
+`validation/make_eddie_recovery_bundle.R`, guide `docs/eddie_rss_recovery.md`,
+default overlay `03_A_recovery_h_rss_20261117.tar.gz`. No recovery job IDs
+reported yet. Wrapper checks original jobs are no longer active; verifies
+frozen sources, input and installed library; accepts only valid COMPLETE pairs;
+hashes all accepted files; moves incomplete output directories to recovery's
+failed/ tree with hashes; runs original pair_job.sh with explicit h_rss=64G.
+Both methods are rerun for any missing pair; partial old-method fits are not
+mixed into new pairs. Summaries use original canonical attempt1 paths after
+failure archival; new measurement job IDs and record/jobs.tsv retain lineage.
+Expected missing pairs are A3 rep5 and A4–A7 reps1–5, but preflight computes
+the actual plan. No simulation, installations, scientific source edits, or
+changes to the already frozen original archive. Future local templates were
+corrected h_vmem->h_rss; old historical descriptions have explicit errata.
+
+If record/ already exists or qsub partly failed, inspect recovery plan/logs;
+never erase markers or rerun all blindly. Real Linux RSS allocation still
+needs confirmation in qstat/qacct after submission. Source and archival tests
+use fake qsub only; no assistant connection or actual remote recovery performed.
+
 ## Latest objective: prepare the remaining pedigree scenarios (17 November)
 
 Jaime explicitly requests the rest of Experiment A first. Prepared separate

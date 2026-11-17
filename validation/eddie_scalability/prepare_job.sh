@@ -5,7 +5,7 @@
 #$ -cwd
 #$ -j y
 #$ -l h_rt=48:00:00
-#$ -l h_vmem=64G
+#$ -l h_rss=64G
 source /etc/profile
 set -eo pipefail
 module load R/4.4

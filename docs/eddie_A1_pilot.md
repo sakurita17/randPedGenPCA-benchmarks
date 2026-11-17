@@ -1,5 +1,12 @@
 # Eddie A1 pilot: cached full and reduced Cholesky
 
+**17 November correction:** the original November16 archive requested h_vmem.
+Later accounting exposed an enforced h_rss limit in the pedigree extension.
+Current source templates now request h_rss; frozen archives are unchanged.
+Use [the recovery guide](eddie_rss_recovery.md) for existing failed work, not a
+replacement of its frozen source. Resource descriptions below document the
+original pilot bundle and must not be read as a current h_vmem recommendation.
+
 ## Scope and population
 
 This is a new benchmark, separate from the November 7 fixed-100k study.
