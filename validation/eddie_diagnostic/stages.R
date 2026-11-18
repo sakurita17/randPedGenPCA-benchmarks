@@ -10,11 +10,15 @@ manifest <- read.csv(file.path(root,"source_manifest.csv"))
 stopifnot(identical(unname(tools::md5sum(file.path(root,manifest$file))),manifest$md5))
 ref <- readRDS(file.path(home,"data/reference.rds"))
 lib <- file.path(ref$base_root,"R-library",paste(R.version$major,strsplit(R.version$minor,"[.]")[[1]][1],sep="."))
-.libPaths(c(lib,.libPaths()))
+shared <- file.path(dirname(ref$base_root),"R-library",basename(lib))
+.libPaths(c(lib,shared,.libPaths()))
+writeLines(.libPaths(),file.path(out,"library_paths.txt"))
 installed <- read.csv(file.path(home,"data/installed_library_files.csv"))
 stopifnot(identical(unname(tools::md5sum(installed$file)),installed$md5))
 for (p in c("pedigreeTools","randPedGenPCA")) {
-  stopifnot(requireNamespace(p,quietly=TRUE),startsWith(normalizePath(find.package(p)),paste0(normalizePath(lib),"/")))
+  tryCatch(loadNamespace(p),error=function(e) stop("Cannot load ",p,": ",conditionMessage(e),
+    "; inspect library_paths.txt"))
+  stopifnot(startsWith(normalizePath(find.package(p)),paste0(normalizePath(lib),"/")))
 }
 for (key in c("OMP_NUM_THREADS","MKL_NUM_THREADS","OPENBLAS_NUM_THREADS","VECLIB_MAXIMUM_THREADS"))
   do.call(Sys.setenv,setNames(list("1"),key))

@@ -4,6 +4,32 @@ Last updated: **18 November 2026, Europe/London**.
 This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
 
+## Prepared diagnostic after user questioned continued waiting (18 November)
+
+**Latest:** diagnostic job62400511 ran on node1q06 from20:20:45 but BOTH
+methods exited1 before progress.log: requireNamespace failed. V1 omitted the
+shared dependency library used by the original wrappers. This is a diagnostic
+startup bug, not a numerical A4 result. Corrected v2 explicitly includes the
+A1 private library AND sibling pca-benchmark/R-library/4.4, records library
+paths, names the failing dependency, and gives scheduler exit1 on unexpected
+errors. New archive04_A4_stage_diagnostic_20261118_v2.tar.gz; do not overwrite
+v1 logs or rerun its old job.sh. Small n400 test passed all five stages after
+the fix; no real v2 Eddie job has been reported yet. Latest pasted qstat has
+only diagnostic62400511 r and the original A4 tasks2–5 held; task1 absent.
+
+User reports task62295538.1 still r and asks for action rather than waiting.
+Prepared diagnostic source commitf4fc9fd, validation/eddie_diagnostic/, transfer
+archive output/04_A4_stage_diagnostic_20261118.tar.gz. It reuses frozen library,
+pedigree and M, records START/END and Rprof for loading/getLInv/Masuda setup/
+Hutch++/PCA. One job, 64G RSS/1h, fresh processes for both methods, each externally
+limited to25min. Profiled times are not benchmark results. Small n400/g100/m80
+test completed all five stages. No diagnostic job submitted by assistant.
+Recommendation is to cancel ONLY active task1 via qdel62295538 -t1, preserve
+its files and retain existing user holds on tasks2–5, then submit diagnostic.
+**Cancellation has NOT been confirmed by user. Do not assume task1 stopped.**
+No diagnostic stage at n250k is known yet; do not identify a bottleneck from
+CPU/RSS alone or modify the shared A1 library. See diagnostic README for commands.
+
 ## Immediate state: A4 running, manual hold on repetitions2–5
 
 On November18 Jaime executed **qhold62295538.2-5**; tool output confirmed user

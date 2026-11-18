@@ -1,5 +1,11 @@
 # A4 stage diagnostic (18 November 2026)
 
+Revision v2 fixes the dependency-library path omitted from job62400511, which
+failed before any numerical stage. It includes both the frozen A1 library and
+the shared pca-benchmark/R-library/4.4, as the working benchmark wrappers do.
+Namespace errors now name the package/dependency, and unexpected failures
+produce nonzero scheduler exit. Use a new v2 bundle directory; preserve v1 logs.
+
 This is not another benchmark repetition. It calls the existing frozen numerical
 functions on the existing n250000/g10000/m50000 input, with the original shared
 library, seeds, centering and PCA parameters. No original source or input is
