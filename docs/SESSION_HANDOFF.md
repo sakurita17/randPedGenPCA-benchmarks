@@ -1,8 +1,31 @@
 # Session handoff: randomized PCA benchmark and Eddie study
 
-Last updated: **17 November 2026, Europe/London**.
+Last updated: **18 November 2026, Europe/London**.
 This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
+
+## Immediate state: A4 running, manual hold on repetitions2–5
+
+On November18 Jaime executed **qhold62295538.2-5**; tool output confirmed user
+hold. Latest qstat: task62295538.1 r, tasks2–5 hqw; all following summaries and
+A5–A7 dependency-held. **Do not release the user hold automatically and do not
+resubmit work.** Task1 continues. Holds2–5 persist after task1 completes; review
+the first result and decide with Jaime whether to continue or diagnose first.
+
+Task1 n250k/g10k/m50k started November17 18:52:21. Last usage13:48:05 wall,
+13:44:25 CPU; rss/maxrss18.373G, io5.63883GB, no new method result files.
+cholesky/ only contains session_info.txt and rng_before_pca.rds. CPU increased
+about50minutes versus the preceding query while recorded RSS/I/O stayed fixed.
+This indicates CPU consumption, NOT proof of useful progress or a known
+bottleneck. rhpca includes getLInv, Masuda preparation, Hutch++ and PCA; there
+are no intermediate timings. Do not attribute the13+hours solely to Cholesky.
+Deadline48h covers both methods/checks, approximately November19 18:52 London.
+No reliable completion estimate is possible. No changes to running code made.
+
+Recovered A3 task62295534.5 finished November17 18:51:46 with exit0, wall44:05,
+maxrss20.841G/maxvmem21.606G on node1q05. User also confirmed h_rss64G in
+request AND grant. This is whole paired-task time, not one method. A4 has
+advanced past its predecessor gate; the actual A3 summary text was not pasted.
 
 ## Immediate action: recover RSS-killed A3 repetition5 (17 November)
 

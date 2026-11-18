@@ -1,7 +1,33 @@
 # Experiment index and traceability
 
-Updated: **17 November 2026 (Europe/London)**. This is the main navigation file.
+Updated: **18 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
+
+## Latest state: A4 task1 running; tasks2–5 manually held
+
+**18 November:** Jaime applied `qhold 62295538.2-5` and pasted confirmation.
+Latest qstat: **62295538.1 remains r** (started November17 at18:52:21);
+**62295538.2–5 are hqw due to USER HOLD**. The A4 summary62295540 and subsequent
+A5–A7 jobs remain dependency-held. The user hold does not stop task1 and does
+not release itself when task1 finishes. **Do not resubmit or release tasks2–5
+automatically. Review the first A4 result before deciding how to proceed.**
+
+Last A4 task1 usage: wallclock13:48:05, CPU13:44:25, rss/maxrss18.373G,
+vmem/maxvmem18.828G, io5.63883GB; request h_rss64G,h_rt48h,h_vmem64G.
+The preceding snapshot was12:57:57 wall/12:54:25 CPU with the same recorded RSS
+and I/O. CPU usage increased; this does NOT identify the numerical stage or
+establish useful progress. The cholesky folder only had session_info.txt and
+rng_before_pca.rds. No finished A4 method, pair or performance figure reported.
+The frozen worker records no intermediate stages inside rhpca: getLInv,
+Masuda preparation, Hutch++ and randomized PCA are not separable from these
+logs. Do not assert that Cholesky or getGx alone has consumed the13+hours.
+The task's48h deadline is approximately **19 November18:52 London time**, for
+both methods and checks together. No reliable ETA exists.
+
+Recovered A3 task62295534.5 finished November17 at18:51:46 with exit0,
+wall44m05s, maxrss20.841G, maxvmem21.606G on node1q05. Earlier qstat explicitly
+confirmed h_rss64G in both request and granted_req. That wall time is a paired
+task, not one PCA. Preserve A3's four original successful runs and this retry.
 
 ## Current issue: RSS-limit recovery, 17 November
 
@@ -16,8 +42,8 @@ Recovery guide: [eddie_rss_recovery.md](eddie_rss_recovery.md). Builder:
 `validation/eddie_recovery/submit.sh`. Bundle:
 `output/03_A_recovery_h_rss_20261117.tar.gz`. **Jaime has submitted recovery;
 do not send it again.** The pasted preflight accepted A2 reps1–5 and A3 reps1–4,
-and planned exactly21 missing pairs. No post-submission qstat or completed
-recovery measurement has been pasted yet; submission is not proof of running.
+and planned exactly21 missing pairs. See the latest state above for actual
+recovered A3 success and the running A4 task with manually held repetitions.
 
 | n | Retry tasks | Retry job | Summary job | Requested RSS |
 |---:|---|---|---|---|
