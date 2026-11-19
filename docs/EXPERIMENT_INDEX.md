@@ -13,6 +13,9 @@ New source: validation/eddie_reduced/{submit.sh,job.sh,run.R,README.md}; builder
 validation/make_eddie_reduced_bundle.R; bundle05_A_reduced_only_20261119.tar.gz.
 No new submission ID reported yet. It reuses the ORIGINAL frozen reduced fit.R
 worker, original genotype/pedigree files and A1 library without modification.
+Frozen continuation source commit91aa2ad; archive SHA256:
+935bc0724d395eeb4aee39411e588782f2ea9e3fe3e3a9d5fa46397c0e1850f8.
+Preparation evidence is in reports/reduced_only_preparation_20261119/.
 It measures20 new PCAs (not40): four five-task arrays plus four summaries,
 tc1 and success-gated, h_rss64G/48h, summaries4G/1h. Fresh results are separate
 under new bundle/study/nN_g10000_m50000/; do not mix profiled diagnostic times.
