@@ -11,7 +11,22 @@ all original/cached-full/reduced completed comparisons and censored full A4
 evidence separately. See reports/pedigree_scalability_decision_20261119/README.md.
 New source: validation/eddie_reduced/{submit.sh,job.sh,run.R,README.md}; builder
 validation/make_eddie_reduced_bundle.R; bundle05_A_reduced_only_20261119.tar.gz.
-No new submission ID reported yet. It reuses the ORIGINAL frozen reduced fit.R
+**Submitted by Jaime November19 at08:59:32–08:59:33; do not resubmit.**
+
+| n | Reduced-only array (tasks1–5) | Summary |
+|---:|---|---|
+| 250000 | **62486337** | **62486340** |
+| 500000 | **62486342** | **62486345** |
+| 750000 | **62486347** | **62486350** |
+| 1000000 | **62486352** | **62486354** |
+
+Latest pasted qstat:62486337.1 running from08:59:37 on node1i25;
+repetitions2–5 queued; all following arrays/summaries dependency-held. No
+completed new measurements pasted yet. Old-chain jobs are absent from the
+shown listing, and the new submit guard accepted the state. Track this new
+series separately from old paired arrays, profiles and RSS recovery.
+
+It reuses the ORIGINAL frozen reduced fit.R
 worker, original genotype/pedigree files and A1 library without modification.
 Frozen continuation source commit91aa2ad; archive SHA256:
 935bc0724d395eeb4aee39411e588782f2ea9e3fe3e3a9d5fa46397c0e1850f8.

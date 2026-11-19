@@ -9,7 +9,12 @@ below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
 Jaime approved preserving completed three-version evidence but continuing large
 sizes with reduced only. Prepared validation/eddie_reduced/, builder
 validation/make_eddie_reduced_bundle.R, archive05_A_reduced_only_20261119.tar.gz.
-No new job IDs reported yet. Four sizes250k/500k/750k/1m x5 fresh unprofiled
+**Submitted:** reduced arrays62486337/62486342/62486347/62486352 for
+250k/500k/750k/1m, five tasks each; summaries62486340/62486345/62486350/62486354.
+November19 08:59:32–33 submission. Latest qstat shows62486337.1 r from08:59:37
+on node1i25, remaining reps queued and later stages held. No new results yet.
+Old jobs are absent from pasted listing; submission guard accepted no overlap.
+Do not resubmit or release obsolete old work. Four sizes250k/500k/750k/1m x5 fresh unprofiled
 runs =20 PCAs; original frozen fit.R called with method reduced, same input,
 seed/settings/library. Raw/summaries in separate new-root study folders.
 No reuse of partial old pairs in the five new repeats; preserve them as evidence.
