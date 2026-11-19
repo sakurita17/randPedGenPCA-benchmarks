@@ -3,6 +3,34 @@
 Updated: **18 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
 
+## Approved continuation: reduced-only large scenarios (19 November)
+
+After reviewing the profile, Jaime agreed to continue n250k,500k,750k,1m with
+only reduced + cached Cholesky, five NEW unprofiled repetitions each. Preserve
+all original/cached-full/reduced completed comparisons and censored full A4
+evidence separately. See reports/pedigree_scalability_decision_20261119/README.md.
+New source: validation/eddie_reduced/{submit.sh,job.sh,run.R,README.md}; builder
+validation/make_eddie_reduced_bundle.R; bundle05_A_reduced_only_20261119.tar.gz.
+No new submission ID reported yet. It reuses the ORIGINAL frozen reduced fit.R
+worker, original genotype/pedigree files and A1 library without modification.
+It measures20 new PCAs (not40): four five-task arrays plus four summaries,
+tc1 and success-gated, h_rss64G/48h, summaries4G/1h. Fresh results are separate
+under new bundle/study/nN_g10000_m50000/; do not mix profiled diagnostic times.
+
+Before submitting, stop ONLY the superseded old recovery chain:62295538,
+62295540,62295542,62295544,62295546,62295548,62295549,62295552. User cancellation
+has not been confirmed yet. Do not cancel successful A3 job62295534 or erase
+files. New submission refuses any queued/running old622955 jobs. Old partial
+reduced outputs remain evidence but are not silently counted as new repetitions.
+Last qstat from user on November19 showed A4 rep2 r from08:38:28, reps3–5 qw,
+later scenarios dependency-held after user removed holds. Diagnosticv2 job62401075
+completed: full reached cap in Masuda prep, reduced finished all stages.
+
+Full prep profile: Matrix::Cholesky1359.72 sampled seconds,99.96%; crossprod0.14s.
+This confirms the observed preparation bottleneck, not its final completion time.
+Reduced diagnostic: getLInv77.263s,prep8.748s,trace249.799s,PCA496.328s. These are
+profiled timings only. No C++/new solver/library edits or new marker simulation.
+
 ## Latest state: A4 task1 running; tasks2–5 manually held
 
 **18 November:** Jaime applied `qhold 62295538.2-5` and pasted confirmation.

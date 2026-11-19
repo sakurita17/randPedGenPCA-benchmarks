@@ -2,6 +2,10 @@
 
 ## Start here
 
+Approved large-size continuation: `validation/eddie_reduced/README.md`, only
+reduced + cached Cholesky at250k–1m, preserving earlier comparisons and the
+censored full-method factorization evidence. Do not restart the old full chain.
+
 For **which experiment is which**, the active A1 jobs, script roles, data and
 result locations, start with **[the experiment index](docs/EXPERIMENT_INDEX.md)**.
 

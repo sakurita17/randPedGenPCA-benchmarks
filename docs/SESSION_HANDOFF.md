@@ -1,8 +1,32 @@
 # Session handoff: randomized PCA benchmark and Eddie study
 
-Last updated: **18 November 2026, Europe/London**.
+Last updated: **19 November 2026, Europe/London**.
 This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
+
+## Immediate plan: approved reduced-only continuation (19 November)
+
+Jaime approved preserving completed three-version evidence but continuing large
+sizes with reduced only. Prepared validation/eddie_reduced/, builder
+validation/make_eddie_reduced_bundle.R, archive05_A_reduced_only_20261119.tar.gz.
+No new job IDs reported yet. Four sizes250k/500k/750k/1m x5 fresh unprofiled
+runs =20 PCAs; original frozen fit.R called with method reduced, same input,
+seed/settings/library. Raw/summaries in separate new-root study folders.
+No reuse of partial old pairs in the five new repeats; preserve them as evidence.
+
+Latest user qstat November19: released user hold via qrls62295538.2-5; task2
+r since08:38:28, tasks3–5 qw, subsequent old jobs dependency-held. To switch,
+cancel ONLY obsolete chain62295538/40/42/44/46/48/49/52. Cancellation not yet
+confirmed. Do not erase files or cancel successful A3 task62295534. New wrapper
+refuses any old622955 queued/running work, preventing accidental overlap.
+User was asked asynchronously for latest qstat; no new answer received yet.
+
+Actual diagnosticv2 job62401075 succeeded for reduced, timed out124 for full.
+Profile full preparation: Matrix::Cholesky1359.72 sampled seconds99.96%,
+crossprod0.14s; do NOT claim those are final full times. Reduced getLInv77.263s,
+prep8.748s,trace249.799s,PCA496.328s; profiled timings are not benchmarks.
+User explicitly values evidence of the practical boundary; record COMPLETED,
+cancelled and diagnostic-censored outcomes without claiming intrinsic maximum n.
 
 ## Prepared diagnostic after user questioned continued waiting (18 November)
 
