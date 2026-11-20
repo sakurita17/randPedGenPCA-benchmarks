@@ -1,0 +1,34 @@
+{
+  "meeting_date": "2026-11-23",
+  "prepared_date": "2026-11-20",
+  "language": "English; Spanish explanation in chat",
+  "status": "Meeting-ready with explicit pending raw Eddie evidence; not publication-final.",
+  "raw_export_received": false,
+  "new_compute_jobs_submitted": false,
+  "documents": {
+    "report.pdf": 5,
+    "slides.pdf": 10,
+    "presenter_notes.pdf": 3
+  },
+  "checks": [
+    "Ten HTML slides checked for content overflow: none.",
+    "Slide7 PDF rendered and visually inspected.",
+    "PDF page counts verified.",
+    "Large table values match user-transcribed CSV."
+  ],
+  "inputs": {
+    "reports/reduced_only_results_20261120/summary.csv": "d435c77bcf63c060cef15e33b60510bcd1c4a9b2f99cc88ee5af5c8279898944",
+    "reports/optimization/OPT001_target_20261106/summary.csv": "6f94bf35662330ffba472908e36e3a48bc7f9b163b6644d2cc01337b5ea90bd3",
+    "reports/optimization/OPT002/final/g500/summary.csv": "f8d56a04a532ff5bf1db2d9304929629a51b644f55ba2fe47a1124e9b11f49c8",
+    "reports/optimization/OPT002/final/g4000/summary.csv": "5182caf80f0c43a99ef6522de57539c0c1823de15fc91d716fcfb4ba1c15a008",
+    "reports/validation/reduced_operators/summary.csv": "8c6feafea054851feabb5eeff7b46e30310cc1938bcd5c20154de4aede75c2e4"
+  },
+  "builder": "validation/build_monday_meeting.R",
+  "limitations": [
+    "Not a single matched three-method large experiment.",
+    "Historical original uses1000markers; new series50000.",
+    "Depth grows with pedigree size.",
+    "Large same-seed checks are not exact-eigenvalue validation.",
+    "Final cancellation accounting and current small paired medians pending raw export."
+  ]
+}

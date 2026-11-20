@@ -3,6 +3,26 @@
 Updated: **20 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
 
+## Meeting preparation: Monday 23 November
+
+User requests a report, understanding and meeting preparation. English pack:
+reports/meeting_20261123/START_HERE.html; report.pdf(5pages), slides.pdf(10),
+presenter_notes.pdf(3), editable HTML versions, large_results.csv, scalability.svg,
+provenance.json. Portable archive reports/meeting_pack_20261123.zip. Builder:
+validation/build_monday_meeting.R. PDF page counts and ten-slide overflow checked;
+slide7 PDF visually inspected. No new compute jobs or package changes.
+
+User explicitly answered that the evidence exporter has NOT yet run. The pack
+labels current paired raw CSVs/accounting as pending and is meeting-ready with
+those limitations, not publication-final. START_HERE includes collection steps.
+The meeting report covers all three implementations, separate matched studies,
+large reduced results, censoring/resource failures, operator correctness versus
+PCA approximation, increasing-depth population confounding and next decisions.
+Presenter notes include a90-second opening, terminology and likely questions.
+Do not claim a single controlled three-method comparison or intrinsic full
+Cholesky size limit. Once export arrives, review/update the meeting PDFs; the
+raw-comparison renderer alone does not automatically update static meeting PDFs.
+
 ## Current deliverable: three-method evidence review (20 November)
 
 User requests original, cached-full and reduced comparison, including where

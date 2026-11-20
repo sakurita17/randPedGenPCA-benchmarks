@@ -4,6 +4,26 @@ Last updated: **20 November 2026, Europe/London**.
 This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
 
+## Latest deliverable: meeting pack for Monday23 November2026
+
+Prepared for user request to understand/report the work and prepare everything
+for Monday. Open reports/meeting_20261123/START_HERE.html. Main files report.pdf
+(5pages), slides.pdf(10slides), presenter_notes.pdf(3pages), matching HTML with
+speaker notes, exact large CSV and SVG chart; zipped reports/meeting_pack_20261123.zip.
+Builder validation/build_monday_meeting.R; PDFs rendered with temporary headless
+Chrome profiles. Page counts/no-slide-overflow checked; slide7 PDF inspected.
+All documents English per user's preference; explain them simply in Spanish.
+
+User answered asynchronously that they have NOT run the Eddie evidence exporter.
+Current raw m50000 A1/A2/A3 paired medians/accounting remain unavailable locally.
+Meeting report explicitly labels missing evidence, separates original m1000,
+two local paired studies and large reduced runs. No new simulations or algorithm
+changes. Sources/provenance hashes saved. Starter page has collection commands.
+Before publication finish raw export and inspect cancellation accounting. Updating
+the separate raw report does not automatically fix meeting PDF pending labels;
+review/regenerate meeting contents/PDFs when new evidence arrives. Ready now for
+rehearsal:90-second opening, ten slides, notes and likely Gregor questions.
+
 ## Current task: integrate all three methods and failure evidence (20 November)
 
 User wants the three-method comparison including where runs failed/stopped.
