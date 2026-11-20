@@ -3,6 +3,21 @@
 Updated: **20 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
 
+## Next approved diagnostic: one-million-animal reduced profile
+
+User approved one staged profile of the completed n1m/g10k/m50k reduced method.
+New source validation/eddie_profile_1m/; builder
+validation/make_eddie_profile_1m_bundle.R; archive
+output/06_n1m_g10k_m50k_profile_20261120.tar.gz. No job ID yet. One job only,
+reduced only, original saved population/shared A1 library, identical numerical
+settings. Requests h_rss64G/8h with external7h50m diagnostic budget; does not
+reuse the old25-minute cap or run full Cholesky. Rprof interval0.05s, durable
+stage logs and automatic per-function CSVs. Both library paths included.
+No new benchmark repetitions, simulation, package install or source algorithm
+changes. Profile times must remain separate from existing five-run medians.
+Local n400/g100/m80 passed all stages; synthetic summary and fake-submission
+checks passed (no remote scheduler contacted). Actual new bottleneck unknown.
+
 ## Meeting preparation: Monday 23 November
 
 User requests a report, understanding and meeting preparation. English pack:

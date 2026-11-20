@@ -4,6 +4,24 @@ Last updated: **20 November 2026, Europe/London**.
 This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
 
+## Latest task: approved n1m reduced-only stage profile (20 November)
+
+Jaime said hagamoslo to the proposed one-million-animal profiling diagnostic.
+Prepared validation/eddie_profile_1m/{stages.R,summarise.R,job.sh,submit.sh,README.md}
+and builder validation/make_eddie_profile_1m_bundle.R, default archive
+06_n1m_g10k_m50k_profile_20261120.tar.gz. No new job reported yet. One reduced
+run only, same saved n1m/g10k/m50k data and frozen A1 library, seed/settings
+unchanged. h_rss64G/8h, external28200s(7h50m) budget, Rprof0.05s. Do NOT send
+the earlier25-minute two-method diagnostic or new five-run arrays.
+
+Live progress diagnostic/reduced/progress.log; stage elapsed CSV, raw Rprof,
+automatic by_total/by_self CSVs and component_times.csv for getGx/pedigree
+operators. Parent/child inclusive times overlap and must not be summed.
+Startup dependencies include BOTH A1 private and sibling shared R-library.
+Small all-stage test and synthetic parsing/submit guards passed. Raw large
+profile results unavailable; no claim about the next bottleneck yet. Completed
+benchmark medians remain unchanged; profiler output is not another benchmark.
+
 ## Latest deliverable: meeting pack for Monday23 November2026
 
 Prepared for user request to understand/report the work and prepare everything
