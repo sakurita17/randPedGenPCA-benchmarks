@@ -1,7 +1,23 @@
 # Experiment index and traceability
 
-Updated: **18 November 2026 (Europe/London)**. This is the main navigation file.
+Updated: **20 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
+
+## Completed: four reduced-only large scenarios (20 November)
+
+Jaime pasted all four SUMMARY_PASSED markers and final five-run summary CSVs.
+Transcribed sorted results: reports/reduced_only_results_20261120/summary.csv;
+provenance.json explicitly records that raw fits/logs were not downloaded.
+Remote root05_A_reduced_only_20261119, all20 unprofiled runs accepted.
+Median PCA seconds for n250k/500k/750k/1m:674.398/1566.971/5388.628/10825.156.
+IQR seconds:4.552/61.054/217.158/217.143. Median process RSS MiB:
+20124.0546875/22522.828125/20671.1328125/21053.46484375.
+All retain18208 dependencies and solve an8208-dimensional auxiliary system.
+Preparation medians6.129/6.596/7.716/8.642 seconds; do not attribute remaining
+growth to Cholesky without further stage profiling. Pedigree depth increases
+with n in this descendant-extension design; cannot claim pure n-only scaling.
+Final summary62486354 exit0 reported November20 at12:50:29. No resubmission
+or outstanding completion work for this series. Earlier sections are history.
 
 ## Approved continuation: reduced-only large scenarios (19 November)
 

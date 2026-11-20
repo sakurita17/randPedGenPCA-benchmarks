@@ -1,8 +1,25 @@
 # Session handoff: randomized PCA benchmark and Eddie study
 
-Last updated: **19 November 2026, Europe/London**.
+Last updated: **20 November 2026, Europe/London**.
 This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
+
+## Latest: reduced-only series completed and summaries supplied (20 November)
+
+All four SUMMARY_PASSED paths and four five-run summaries pasted by Jaime.
+The20-run reduced-only series is complete; do not restart old held chains.
+Transcribed raw summary values are saved sorted in
+reports/reduced_only_results_20261120/summary.csv, with provenance.json stating
+user-pasted evidence, not downloaded fits/logs. n250k/500k/750k/1m median PCA
+seconds674.398/1566.971/5388.628/10825.156, IQR4.552/61.054/217.158/217.143;
+median RSS MiB20124.0546875/22522.828125/20671.1328125/21053.46484375;
+preparation6.129/6.596/7.716/8.642s. Retained_n18208, internal_dimension8208
+at every size. One million retains all million score rows under existing checks.
+Final summary62486354 exit0, November20 12:50:29. Evidence below is historical.
+No claim of exact million-animal PCA accuracy: checks establish consistency,
+prior operator validation and same-seed repeat agreement, not exact eigenvalues.
+Time grows strongly despite constant reduced setup. Cannot name the new cost
+without stage measurements, and depth grows with n by construction.
 
 ## Immediate plan: approved reduced-only continuation (19 November)
 
