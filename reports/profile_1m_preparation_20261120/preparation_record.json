@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-20",
+  "source_commit": "b792682",
+  "archive": "output/06_n1m_g10k_m50k_profile_20261120.tar.gz",
+  "archive_sha256": "437a36ead64b04fbb560944c4e7571d47b5139e029dfa232147c6d5e83ce490f",
+  "verified_source_sha256_entries": 9,
+  "large_profile_submitted": false,
+  "scientific_algorithm_modified": false,
+  "new_package_installations": 0,
+  "local_small_fixture": {
+    "n": 400,
+    "g": 100,
+    "markers": 80,
+    "all_five_stages_completed": true,
+    "summary_handles_no_samples": true
+  },
+  "synthetic_profile_parser_and_mock_submit_tests_passed": true,
+  "profile_budget_seconds": 28200,
+  "scheduler_wall_hours": 8,
+  "rss_request": "64G",
+  "sampling_interval_seconds": 0.05
+}

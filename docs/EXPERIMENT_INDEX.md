@@ -9,6 +9,9 @@ User approved one staged profile of the completed n1m/g10k/m50k reduced method.
 New source validation/eddie_profile_1m/; builder
 validation/make_eddie_profile_1m_bundle.R; archive
 output/06_n1m_g10k_m50k_profile_20261120.tar.gz. No job ID yet. One job only,
+frozen source b792682; archive SHA256
+437a36ead64b04fbb560944c4e7571d47b5139e029dfa232147c6d5e83ce490f.
+Checks recorded in reports/profile_1m_preparation_20261120/preparation_record.json.
 reduced only, original saved population/shared A1 library, identical numerical
 settings. Requests h_rss64G/8h with external7h50m diagnostic budget; does not
 reuse the old25-minute cap or run full Cholesky. Rprof interval0.05s, durable
