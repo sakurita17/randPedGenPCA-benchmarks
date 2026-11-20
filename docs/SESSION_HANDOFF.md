@@ -9,7 +9,11 @@ below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
 Jaime said hagamoslo to the proposed one-million-animal profiling diagnostic.
 Prepared validation/eddie_profile_1m/{stages.R,summarise.R,job.sh,submit.sh,README.md}
 and builder validation/make_eddie_profile_1m_bundle.R, default archive
-06_n1m_g10k_m50k_profile_20261120.tar.gz. No new job reported yet. One reduced
+06_n1m_g10k_m50k_profile_20261120.tar.gz. **User submitted job62584526**, latest
+qstat November20 submission15:45:53 stateqw, not started. Do not resubmit.
+User specifically asks about getGx: component_times.csv selects its inclusive
+sampled cost per stage; it is nested in Hutch++/PCA and must not be added twice.
+No new measured bottleneck conclusion yet. One reduced
 run only, same saved n1m/g10k/m50k data and frozen A1 library, seed/settings
 unchanged. h_rss64G/8h, external28200s(7h50m) budget, Rprof0.05s. Do NOT send
 the earlier25-minute two-method diagnostic or new five-run arrays.
