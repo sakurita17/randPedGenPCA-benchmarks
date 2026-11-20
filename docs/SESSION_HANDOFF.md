@@ -4,6 +4,28 @@ Last updated: **20 November 2026, Europe/London**.
 This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
 
+## Current task: integrate all three methods and failure evidence (20 November)
+
+User wants the three-method comparison including where runs failed/stopped.
+Prepared reports/three_method_comparison_20261120/comparison.html and scientific
+PDF reduced_scalability.pdf, events.csv/provenance.json plus current paired
+CSV with NA until source files arrive. Generator:
+validation/render_three_method_comparison.R. Includes local matched OPT001
+original/cache and separate OPT002 cached/reduced, historical100k/m1000original,
+current m50000 paired results marked raw-pending and final large reduced table.
+Do NOT infer speedups by pooling different marker counts, versions or studies.
+
+Collector validation/export_three_method_evidence.sh is read-only: run it on
+Eddie pca-benchmark parent, producing evidence_three_methods_20261120.tar.gz,
+then download/extract under eddie_results/ and rerender report. It gathers CSVs,
+metadata, flags, logs, Rprof and qacct for relevant IDs, excluding large input
+and fit RDS. No new jobs and no packages/data modifications. Current report
+is explicitly working/provisional, not a fully controlled three-method matrix.
+Raw A1/A2/A3 cached/reduced medians not local yet. Exact cancelled task1 time
+pending accounting:13h48m was an active snapshot, not final runtime. RSS failure,
+internal timeout, scheduler timeout, startup error, stopped incomplete and not
+run are recorded distinctly. Million-animal reduced completion is confirmed.
+
 ## Latest: reduced-only series completed and summaries supplied (20 November)
 
 All four SUMMARY_PASSED paths and four five-run summaries pasted by Jaime.

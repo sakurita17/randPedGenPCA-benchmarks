@@ -1,0 +1,11 @@
+experiment,n,method,job_id,status,observed_seconds,observed_time_kind,explanation,provenance
+historical_original,50000,original,61340204,TIMEOUT_INTERNAL,1800.065,process_wall_to_timeout,Original driver imposed a 1800-second PCA timeout; not a mathematical size limit,user-pasted log and local legacy results
+historical_original,,original,61345890,TIMEOUT_SCHEDULER,172800.219,parent_job_wall,48-hour mixed-scenario job limit; first n100000 q4 PCA had already completed in 61238.773 seconds,user-pasted accounting
+current_paired,100000,paired_full_and_reduced,62244391.5,MEMORY_LIMIT,1357.027,paired_job_wall_to_kill,failed47 enforced h_rss; only h_vmem64G requested; maxrss16.293G; actual resident limit unknown,user-pasted qacct
+current_paired_recovery,100000,paired_full_and_reduced,62295534.5,COMPLETED,2645,paired_job_wall,Retry granted h_rss64G; both methods plus checks; this is not one PCA time,user-pasted completion and qstat
+current_paired,250000,cached_full,62295538.1,STOPPED_INCOMPLETE_ACCOUNTING_PENDING,49685,last_reported_active_wall,13h48m05s observed while active; final cancellation accounting not downloaded; not a completed runtime,user-pasted usage and subsequent qstat
+stage_diagnostic_v1,250000,both,62400511,STARTUP_ERROR,,,Missing shared dependency library; no numerical stage was reached,user-pasted diagnostic logs
+stage_diagnostic_v2,250000,cached_full,62401075,TIMEOUT_DIAGNOSTIC,1500,whole_process_budget,Exit124 at a 25-minute diagnostic cap; Matrix::Cholesky accounted for 1359.72 sampled seconds and 99.96 percent of preparation samples,user-pasted stage logs and summaryRprof
+stage_diagnostic_v2,250000,reduced,62401075,COMPLETED_PROFILED,832.138,sum_profiled_algorithm_stages,Li77.263 plus preparation8.748 plus Hutch249.799 plus PCA496.328; excludes input35.771; not an unprofiled benchmark,user-pasted stage logs
+old_series_summary,1000000,summary,62244400,FAILED_MISSING_RESULTS,31,summary_job_wall,Exit1 in old full-chain summary; not an attempted million-animal PCA runtime,user-pasted email
+reduced_only,1000000,reduced_summary,62486354,COMPLETED,6,summary_job_wall,Exit0; all five million-animal runs and repeat checks accepted,user-pasted email and SUMMARY_PASSED

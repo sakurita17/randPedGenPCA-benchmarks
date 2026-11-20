@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-20",
+  "state": "Working comparison; current A1-A3 m50000 paired raw measurements still pending export.",
+  "no_new_benchmarks_run": true,
+  "historical_and_matched_local_sources": "See HTML sections and local CSV paths used in validation/render_three_method_comparison.R.",
+  "large_reduced_summary_source": "User-pasted values transcribed into reports/reduced_only_results_20261120/summary.csv.",
+  "events_source": "User-pasted logs/emails plus local historical results; final cancellation accounting pending.",
+  "scope": "Three implementations; no claim of a single fully matched three-method large experiment.",
+  "export_script": "validation/export_three_method_evidence.sh"
+}

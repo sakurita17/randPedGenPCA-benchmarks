@@ -3,6 +3,28 @@
 Updated: **20 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
 
+## Current deliverable: three-method evidence review (20 November)
+
+User requests original, cached-full and reduced comparison, including where
+work failed/stopped and why reduced alone was used at larger sizes. Working
+English offline report: reports/three_method_comparison_20261120/comparison.html;
+scientific PDF: reduced_scalability.pdf; events.csv records status/time type,
+job, cause and source. Rebuild with validation/render_three_method_comparison.R.
+Do not present this as one controlled three-method large experiment. Local
+OPT001 original/cache and OPT002 cache/reduced are separate paired studies;
+historical original has1000markers, current Eddie has50000. Historical score
+scaling diagnostics require inspection before raw score-equivalence claims.
+
+Current A1/A2/A3 five-run cached/reduced summary values remain NA until raw
+files arrive. Export helper validation/export_three_method_evidence.sh runs
+read-only on Eddie and builds evidence_three_methods_20261120.tar.gz from
+small CSVs, metadata, logs/profiles and qacct (when retained). No fit.rds or
+genotype RDS is included. Transfer/extract into eddie_results/ then rerun the
+report; current paired medians load only with all five COMPLETE markers.
+Exact qacct final elapsed/cancellation for62295538.1 is still pending, so do
+not call its13h48m active snapshot a completed/cancelled final runtime.
+No new job submissions or package changes for this reporting task.
+
 ## Completed: four reduced-only large scenarios (20 November)
 
 Jaime pasted all four SUMMARY_PASSED markers and final five-run summary CSVs.
