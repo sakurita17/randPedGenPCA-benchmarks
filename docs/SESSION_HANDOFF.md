@@ -5,6 +5,12 @@ This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
 
 
+## OPT003 implemented in scientific packages (21 November)
+
+User clarified attached genotype/blocking proposal: implemented blockOperation for ordinary/sparse/file-backed classes, plus exported prepareGx immutable prepared-genotype snapshots accepted directly by getGx/getHx/rhpca/hutchH. Both packages incremented to9004. Commits pedigreeTools3f1fbc4 and RPG44af2a2. All package tests and manualbig.matrix checks passed; BEDMatrix not installed. New library only output/production_genomic_20261121/R-library; global/Eddie libraries unchanged. Nine fresh-process actual package measurements(g1000/m4000,six RHS): frozen original1.355s/428.55MiB; newblocked1.211s/412.47MiB; newprepared0.746s/352.78MiB medians; error1.5262e-15. Details docs/OPT003_prepared_genotypes.md and reports/OPT003_genomic_20261121/.
+
+Important: prior archive07 is the standalone prototype, not the updated OPT003 package implementation. It remains frozen; next Eddie package comparison needs a new versioned source/library bundle. No OPT003 remote submission/deployment yet. Current scientific defaults do not automatically cache all genotypes; user explicitly calls prepareGx and passes its snapshot asM. Same snapshot shared through trace/PCA. No mathematical changes to scaling,NA handling,full H or inbreeding. Auto-review initially rejected cleanup of generated documentation; subsequent read-only verification and archived copies allowed removal of only this run's roxygen extras. User work preserved.
+
 ## Genomic optimization: completed local end-to-end tests and Eddie bundle (21 November)
 
 User authorizes completing necessary tests. Added private prepared-H operator, fresh-process worker/driver and guarded submission. 36 successful fresh R processes;18 paired full-H/Hutch++/PCA comparisons passed. Small n200/g100/m251:3distinctseeds,both H-centering settings,both Masuda solvers; setup overhead made tiny cases slower. Medium n2000/g1000/m4000:3same-seed repetitions,bothsolvers; cached-full total2.005->1.202s,RSS547.83->384.56MiB; reduced1.952->1.212s,RSS549.72->389.89MiB. Three fake-scheduler submission/tamper/duplicate checks passed. Evidence reports/genomic_prepared_full_20261121/. Shared fullLi computed once and checked per worker; its construction time recorded separately. No alternative inbreeding algorithm implemented; no package sources changed.
