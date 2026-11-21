@@ -3,6 +3,26 @@
 Updated: **20 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
 
+
+## Genomic optimization: completed local end-to-end tests and Eddie bundle (21 November)
+
+User authorizes completing necessary tests. Added private prepared-H operator, fresh-process worker/driver and guarded submission. 36 successful fresh R processes;18 paired full-H/Hutch++/PCA comparisons passed. Small n200/g100/m251:3distinctseeds,both H-centering settings,both Masuda solvers; setup overhead made tiny cases slower. Medium n2000/g1000/m4000:3same-seed repetitions,bothsolvers; cached-full total2.005->1.202s,RSS547.83->384.56MiB; reduced1.952->1.212s,RSS549.72->389.89MiB. Three fake-scheduler submission/tamper/duplicate checks passed. Evidence reports/genomic_prepared_full_20261121/. Shared fullLi computed once and checked per worker; its construction time recorded separately. No alternative inbreeding algorithm implemented; no package sources changed.
+
+Ready archive output/07_A1_genomic_prepared_20261121.tar.gz, SHA256 da446e26076ba5de4c0c5b1239988de9dab9bbb50e4d2d66d427d06b715522a8. NOT SUBMITTED. Reuses saved A1 n20k/g10k/m50k input and frozen A1 library; same M as the million-animal extension. One64G/8h job,12sequentialfreshworkers (2genomicvariants x2Masudasolvers x3reps),EAemail. Script validation/genomic_prepared/submit.sh. No remote simulation or package installation. Final study/PASSED,checks.csv,summary.csv,shared_setup.csv. Large Eddie improvement still unmeasured. The Monday PDFs predate these findings; not regenerated in this testing task.
+
+## Prepared genotype prototype (21 November)
+
+User asks how to evaluate/adjust centering. Added standalone validation/genomic_prepared/{operator.R,evaluate.R,README.md}; no package/library/Eddie modifications. Fixedp0.5 prepare-once centered blocks, all cache in RAM. Successful local output/genomic_prepared_20261121_v2, tracked CSV evidence reports/genomic_prepared_20261121/. 44 Gx/explicit-G/Hx checks pass1e-10, both Masuda solvers, H centering, NA, five seeds. Initial attempt preserved; corrected support for dense Matrix RHS. Three same-process exploratory paired timings,g1000/m4000,six changing20-column RHS: median existing1.165s/prepared0.638s including preparation. No peakRSS or complete PCA comparison, no large-speedup claim. Next gate: fresh-process saved A1 operator comparison, then complete PCA validation. Inbreeding still dominates overall n1m setup; prepare-once genotype optimization targets repeated H products. Existing genomic_storage experiment files remain untouched.
+
+## Confirmed internal bottleneck: inbreeding (21 November)
+
+User-pasted getLInv by-total/by-self excerpts saved in reports/profile_1m_results_20261121/. inbreeding=9934.15 sampled seconds,99.99% of getLInv samples. Observed getLInv->getDInv->getD->inbreeding. Matrix::Diagonal is an inclusive parent, not a separate cost. Local source shows gamma=NULL inbreeding calls compiled C pedigree_inbreeding; do not suggest a simple C++ translation as the fix. Reusing validated full Li for identical pedigree can avoid repeated setup, but does not accelerate first construction. Full H/PCA must still include all animals. No scientific code changed; Monday PDFs still need updating with this evidence.
+
+## Latest evidence: n1m profiling completed (21 November)
+
+Job62584526 exit0, wall2:57:48, maxRSS20.542GiB. User pasted timings and selected function CSVs, saved with transcription provenance in reports/profile_1m_results_20261121/.
+getLInv9963.004s dominates the five-stage elapsed sum (93.48%). Masuda setup8.573s, Hutch++223.947s, randomized PCA442.351s. getGx consumes204.75/408.60 sampled inclusive seconds in Hutch++/PCA; nested center_genotype_block179.75/359.55s. Do not sum nested times. Internal getLInv bottleneck remains unknown: inspect diagnostic/reduced/02_getLInv_by_total.csv and _by_self.csv. No new compute needed. Previous pending-profile statements below are historical; Monday PDFs have not yet been regenerated with this evidence.
+
 ## Next approved diagnostic: one-million-animal reduced profile
 
 User approved one staged profile of the completed n1m/g10k/m50k reduced method.

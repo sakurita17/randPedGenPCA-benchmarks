@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-21",
+  "status": "Local tests passed; Eddie job not submitted",
+  "local_fresh_process_workers": 36,
+  "paired_end_to_end_checks": 18,
+  "max_relative_or_subspace_error": 7.8900945027389e-14,
+  "baseline_population_small": {
+    "pedigree": 200,
+    "genotyped": 100,
+    "markers": 251
+  },
+  "baseline_population_medium": {
+    "pedigree": 2000,
+    "genotyped": 1000,
+    "markers": 4000
+  },
+  "remote_planned_population": {
+    "pedigree": 20000,
+    "genotyped": 10000,
+    "markers": 50000
+  },
+  "remote_workers": 12,
+  "remote_repetitions_per_solver_variant": 3,
+  "shared_Li_constructed_once_and_hash_checked": true,
+  "package_sources_modified": false,
+  "artifact": "output/07_A1_genomic_prepared_20261121.tar.gz",
+  "sha256": "da446e26076ba5de4c0c5b1239988de9dab9bbb50e4d2d66d427d06b715522a8",
+  "submission_guard_tests": 3,
+  "failed_attempt_preserved": "output/genomic_prepared_full_local_20261121 (macOS sysctl resource permission)",
+  "time_definition": "genomic/Masuda preparation + Hutch++ + randomized PCA; Li construction recorded separately",
+  "memory_definition": "whole worker process peak RSS, including post-fit validation",
+  "no_large_speedup_claim": true
+}
