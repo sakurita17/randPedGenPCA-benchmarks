@@ -98,6 +98,9 @@ Earlier standalone prototype full-PCA checks are separate supporting evidence.
 
 ## Eddie handoff status
 
+A frozen actual-package workflow is now prepared as bundle08_A1_OPT003_genomic_20261121;
+see docs/OPT003_analysis_plan.md. No remote job has been submitted.
+
 OPT003 has NOT been installed or measured on Eddie. The previous frozen archive
 07_A1_genomic_prepared_20261121 is a standalone prototype comparison and does not
 contain these new package commits. Do not describe it as an OPT003 package test.
