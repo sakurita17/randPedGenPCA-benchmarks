@@ -4,6 +4,17 @@ Updated: **23 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
 
 
+## B extension scope: maximum800,000 genotyped (23 November)
+
+User keeps existing pedigree n1m and requests B5-B10:g25k/50k/100k/200k/500k/800k.
+No1m-genotyped case. Updated docs/experiment_B_OPT003_plan.md and
+reports/B_extension_plan_20261123/scenarios.csv. These are planned scenarios;
+bundle09 only supports completed B1-B4, not the extension. Missing genotype
+values must be coherently transmitted/replayed and original10k overlap verified.
+Prepared cache payload at800k:298.02GiB centered,447.03GiB raw integer+centered,
+excluding other memory. Resource/storage feasibility unresolved; no extension
+bundle or remote jobs submitted. Full Li cache available for reuse.
+
 ## Full B1-B4 scientifically passed (23 November)
 
 Job62660508: all20 prepared/reduced workers and within-scenario checks passed.

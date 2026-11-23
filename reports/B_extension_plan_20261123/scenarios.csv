@@ -1,0 +1,7 @@
+scenario,pedigree_n,genotyped_g,markers,percent,centered_payload_GiB,integer_plus_centered_payload_GiB,status
+B5,1000000,25000,50000,2.5,9.313225746154785,13.969838619232178,planned;requires genotype extension and resource pilot
+B6,1000000,50000,50000,5.0,18.62645149230957,27.939677238464355,planned;requires genotype extension and resource pilot
+B7,1000000,100000,50000,10.0,37.25290298461914,55.87935447692871,planned;requires genotype extension and resource pilot
+B8,1000000,200000,50000,20.0,74.50580596923828,111.75870895385742,planned;requires genotype extension and resource pilot
+B9,1000000,500000,50000,50.0,186.2645149230957,279.39677238464355,planned;requires genotype extension and resource pilot
+B10,1000000,800000,50000,80.0,298.0232238769531,447.0348358154297,planned;requires genotype extension and resource pilot
