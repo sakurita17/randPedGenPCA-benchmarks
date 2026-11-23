@@ -4,6 +4,17 @@ Updated: **23 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
 
 
+## B pilot scheduler completion received (23 November 14:00)
+
+Job62638433 completed with exit0 on node1i25, wallclock02:16:15,
+maxRSS20.564G. This is the whole-job elapsed time, not one method's PCA time.
+Scientific validation and per-method results are awaiting user exports of
+study/pilot/PASSED, summary.csv, checks.csv, and study/preparation/timings.csv.
+Do not claim numerical acceptance or speedup from scheduler exit0 alone.
+Full B1-B4 has not been submitted. Record:
+`reports/B_preparation_20261123/completion.json`.
+This supersedes the queued status in historical entries below.
+
 ## Manuscript Methods revised from the supplied text (23 November)
 
 Single current paper document: `paper/methodology_working_draft.pdf`.
