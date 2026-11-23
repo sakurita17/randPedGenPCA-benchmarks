@@ -4,6 +4,10 @@ Updated: **23 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
 
 
+## B pilot submitted: job62638433 (23 November11:43:39)
+
+User extracted09_B_n1m_genotyped_20261123 and submitted pilot. Last pasted qstat:qw,not yet running. Do not resubmit. macOS LIBARCHIVE.xattr.com.apple.provenance tar warnings did not prevent extraction/checksum verification/submission. Job log B_genotyped.o62638433 under09 root. First preparation computes and saves fullLi if no valid shared cache exists; known inbreeding cost can take hours. Pilot B4:n1m/g10k/m50k,reference versus prepared genomic,both reduced solver. Check study/pilot/PASSED,summary.csv,checks.csv and study/preparation/timings.csv after completion. Full B1-B4 phase not submitted; gate on pilot success. Submission record reports/B_preparation_20261123/submission.json.
+
 ## Experiment B ready to start: bundle09 (23 November)
 
 User requests starting B tests in Eddie. Prepared output/09_B_n1m_genotyped_20261123.tar.gz, SHA256159a42d1d9d9ce0eb3d8fb7b7a4f5a2fdb819cf7e2ea2cd8c2bebdf965c90898;source012e04f. NOT SUBMITTED. Reuses original02 savedmillionpedigree and A1g10k/m50k genotypes; existing OPT003 versioned library checked, no installation. Pilot B4:g10k,n1m,m50k,one reference-genomic and one prepared-genomic run,BOTH reducedsolver;fullrow1moutputs and numerical/resource gates. Main cost first phase may be known~2h46m inbreeding to compute fullLiONCE; saves validated sparseLi +nestedrawgenotypeinputs under parent shared_inputs/B_n1m_A_20261117/. Durable stage START/END messages. Later phases readLi,neverrecompute.
