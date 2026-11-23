@@ -310,15 +310,19 @@ $\rho=5$, $l=20$, $q=4$, \texttt{numVectorsTrace=50}, genotype centering 0.5,
 $\epsilon=0.01$, uncentered $H$, and seed 123. One computational thread was
 requested through library-specific environment variables.
 
-Experiment B fixes the saved million-individual pedigree and 50,000 markers.
-Its intended genotyped counts are 500, 2,000, 5,000, 10,000, 25,000, 50,000,
-100,000 and 200,000. At the present draft date the initial 10,000-genotyped pilot had passed
-numerical and memory gates; the full series had not yet been submitted.
-The remaining scenarios described here are a protocol, not completed results. The first
-four nested subsets use the existing 10,000-individual cohort, with selection
-seed 500123. Five same-seed runtime repetitions per scenario are planned after
-pilot validation. Higher counts require additional consistent genotype preparation
-and resource assessment; they must not be described as already simulated or tested.
+Experiment B fixed the saved million-individual pedigree and 50,000 markers.
+The completed B1--B4 series used 500, 2,000, 5,000 and 10,000 genotyped animals,
+corresponding to 0.05, 0.2, 0.5 and 1\% of the pedigree. These nested subsets
+were drawn from the existing 10,000-individual cohort using selection seed
+500123, preserving original genotype values and identifier order. After a
+reference-versus-prepared pilot passed, each scenario was evaluated in five
+fresh processes using prepared genotype blocks and the reduced cached solver.
+The random seed was fixed at 123 for runtime repetitions. All scenarios reused
+one saved full inverse pedigree factor. This phase ran sequentially in one
+Eddie job, retaining all million individuals in the PCA output.
+Planned counts of 25,000, 50,000, 100,000 and 200,000 genotyped animals require
+additional consistent genotype preparation and resource assessment; they remain
+untested protocols at the present draft date.
 
 \subsection{Numerical validation and performance accounting}
 For small problems, explicit matrices were used as numerical references for

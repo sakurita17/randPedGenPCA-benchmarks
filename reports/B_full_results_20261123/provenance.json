@@ -1,0 +1,15 @@
+{
+  "source": "User-pasted Eddie PASSED,summary.csv,repeat_checks.csv;transcriptions not original remote exports",
+  "job_id": 62660508,
+  "workflow_commit": "012e04f",
+  "node": "node1i25.ecdf.ed.ac.uk",
+  "method": "prepared genotype blocks + reduced cached CHOLMOD",
+  "n": 1000000,
+  "markers": 50000,
+  "same_seed_runtime_repetitions": 5,
+  "seed": 123,
+  "completed_workers": 20,
+  "higher_genotyped_sizes_tested": false,
+  "timing_boundary": "total_sec includes genotype and solver preparation,Hutch++ and randomized PCA;excludes cached full Li construction,input loading and validation probes",
+  "pending_evidence": "Original measurements.csv,source hashes,sessions and raw exports should be downloaded before final publication"
+}

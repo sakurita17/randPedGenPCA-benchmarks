@@ -5,6 +5,18 @@ This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
 
 
+## Full B1-B4 scientifically passed (23 November)
+
+Job62660508: all20 prepared/reduced workers and within-scenario checks passed.
+User-transcribed evidence: reports/B_full_results_20261123/.
+Fixed n1m,m50k; g500/2000/5000/10000,5 same-seed fresh-process repetitions.
+Median totals70.074/82.836/98.032/133.087s, peakRSS4260.727/4931.336/7144.977/11352.156MiB.
+Totals include genotype/solver preparation,Hutch++,PCA; cached full Li cost excluded.
+Checks are within-scenario reproducibility, not exact-PCA accuracy or across-g equality.
+Higher g25k-200k not tested; need additional genotype inputs/resource pilots.
+Original raw measurements/session files still need download. Single paper PDF updated.
+This supersedes pending full-output statuses below.
+
 ## Full B1-B4 scheduler completion (23 November 15:16)
 
 Job62660508 finished exit0 on node1i25. Whole-job wallclock00:44:03,

@@ -68,7 +68,7 @@ traceable versions. Public availability of these branches has not been verified.
 | Randomized PCA | randPedGenPCA/R/rhpca.R:randRangeFinderHx,randHxSVD | Single K application per subspace iteration |
 | Trace estimator | randPedGenPCA/R/hutchH.R:hutchHxOracle | 17sketch+33residual random vectors at setting50 |
 | Matched OPT003 benchmarks | validation/eddie_opt003/ | Workflow65754e8;job62620969 |
-| Experiment B initial stages | validation/eddie_B/ | Workflow012e04f;pilot62638433 pending |
+| Experiment B initial stages | validation/eddie_B/ | Workflow012e04f;pilot62638433 and full62660508 passed |
 
 ## A paragraph to begin the implementation description
 
@@ -93,10 +93,12 @@ CSVs/session metadata before upgrading a user-transcribed result to archived raw
 evidence. Update results_verified.tex only when the required output/markers are
 available. Do not overwrite earlier algorithms or reinterpret old timing columns.
 
-Current B status:pilot62638433 passed numerical/memory gates on23November.
-Single-run reference/prepared totals620.266/134.197s;full B1-B4 not yet submitted.
-Transcribed evidence:reports/B_pilot_results_20261123/. The completed OPT003 result
-is the n20k/g10k/m50k matched comparison, not the new million-animal B pilot.
+Current B status:pilot62638433 and full62660508 passed. The full series contains
+20 prepared/reduced workers (four genotyped sizes times five repetitions),
+with median totals70.074/82.836/98.032/133.087s. Shared full Li construction
+is excluded from these totals. Transcribed evidence is under
+reports/B_pilot_results_20261123/ and reports/B_full_results_20261123/.
+Counts above10,000 genotyped (1% of the pedigree) remain untested.
 
 ## Rebuild the readable draft
 

@@ -105,5 +105,47 @@ $2.49\times10^{-16}$; the subspace residual was $2.78\times10^{-14}$.
 Identifier order and final random-number states matched. Shared full-$L_i$
 construction, including inbreeding, took 7159.086 s and was saved for reuse;
 this initial cost is excluded from the per-variant algorithm totals above.
-The full genotype-count series had not yet been submitted at the time of this
-update. No genotype-count scaling conclusion is drawn from this one pilot.
+This pilot preceded the completed B1--B4 runtime series described below.
+
+
+\subsection{Completed genotype-count series on the million-individual pedigree}
+All 20 B1--B4 workers and within-scenario reproducibility checks passed in
+job 62660508. Table~\ref{tab:Bfull} reports medians from five fresh-process
+runs per scenario, using prepared genotypes and reduction with cached CHOLMOD.
+The pedigree contained one million individuals and the marker count was fixed
+at 50,000 throughout. The full inverse pedigree factor was loaded from the
+shared preparation cache rather than recomputed in each worker.
+
+\begin{table}[ht]
+\centering
+\caption{Completed B1--B4 series. Total includes genotype preparation, auxiliary
+preparation, Hutch++ and randomized PCA, but excludes shared full-$L_i$
+construction. RSS is median peak process memory; IQR denotes the total-time
+interquartile range. All results use five runs per row.}
+\label{tab:Bfull}
+\begin{tabular}{lrrrrr}
+\hline
+Case & Genotyped & Pedigree (\%) & Total (s) & IQR (s) & RSS (GiB) \\
+\hline
+B1 & 500 & 0.05 & 70.074 & 6.273 & 4.16 \\
+B2 & 2,000 & 0.20 & 82.836 & 1.218 & 4.82 \\
+B3 & 5,000 & 0.50 & 98.032 & 0.365 & 6.98 \\
+B4 & 10,000 & 1.00 & 133.087 & 0.182 & 11.09 \\
+\hline
+\end{tabular}
+\end{table}
+
+Genotype preparation increased from 4.141 to 55.984 s across B1--B4, while
+the randomized-PCA stage increased from 31.515 to 45.035 s. Auxiliary
+preparation medians were 11.376, 14.723, 9.540 and 7.086 s; the internal
+system dimensions were 10,237, 11,965, 11,235 and 8,208, respectively.
+The auxiliary system size was therefore not monotonic in the genotyped count.
+Component medians need not sum to the independently aggregated total median.
+
+Repeated runs within each scenario had zero reported relative differences
+for $GX$, $HX$, trace, eigenvalues, coordinates and spectral proportions.
+The largest reported subspace residual was $3.49\times10^{-15}$, and
+identifiers, random-number states and solver structure matched. These checks
+establish same-seed reproducibility within each scenario, not equality between
+different genotyped subsets or accuracy against exact PCA. The completed
+series covers genotyping fractions up to 1\%; higher fractions remain untested.

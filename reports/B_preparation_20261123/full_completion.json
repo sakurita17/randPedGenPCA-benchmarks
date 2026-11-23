@@ -10,6 +10,7 @@
   "max_vmem_G": 12.507,
   "max_rss_G": 11.979,
   "exit_status": 0,
-  "scientific_validation": "Await study/full/PASSED,summary.csv,measurements.csv,repeat_checks.csv",
-  "timing_note": "Whole-job elapsed time for full phase;not an individual PCA runtime"
+  "scientific_validation": "PASSED:20 workers and same-scenario reproducibility checks",
+  "timing_note": "Whole-job elapsed time for full phase;not an individual PCA runtime",
+  "results_record": "reports/B_full_results_20261123"
 }
