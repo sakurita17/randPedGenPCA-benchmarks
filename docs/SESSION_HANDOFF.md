@@ -5,6 +5,12 @@ This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
 
 
+## Manuscript writing workspace created (23 November)
+
+User requests ongoing paper/methodology writing. English folder paper/:methodology_working_draft.pdf(6pages),methods.tex,results_verified.tex,references.bib,main_draft.tex,README.md implementation map,evidence_register.csv,research_log.csv,decisions_and_missing_evidence.md,source_audit.md,provenance.json. LaTeX/bibliography compile passed;citationsresolved,OPT003tablecheckedagainstCSV,resultsPDFpagevisuallyinspected. It is a WORKING methods/results excerpt,not a finished paper;no experiments or scientific codechanged.
+
+Important paper points:U*lambda coordinates differ from conventional U*sqrt(lambda);lambda/trace spectral proportions are not empirical variances ofU*lambda. Trace parameter50=17sketch+33residualrandomvectors,upto67logicalvectorproducts. OldA timing includes fullLi,OPT003 total excludes sharedLi;do not conflate. Exactauxiliaryreduction/CHOLMOD has prior literature;no noveltyclaim. A depth increases withn. Latest rawEddieCSVs/session details stillneedcollection;independentseedHutch++accuracy pending. B62638433 lastobservedqueued;no B resultclaimed. Primaryreferences verifiedforHalko2011,Meyer2021,VanRaden2008,Masuda2017,Stranden2017,Chen2008;publisherMasuda fulltextretrievalunavailable,metadataverified. Main sourcecommits3f1fbc4/44af2a2. Next writing updates should append research_log.csv and update only verified result sections with provenance.
+
 ## B pilot submitted: job62638433 (23 November11:43:39)
 
 User extracted09_B_n1m_genotyped_20261123 and submitted pilot. Last pasted qstat:qw,not yet running. Do not resubmit. macOS LIBARCHIVE.xattr.com.apple.provenance tar warnings did not prevent extraction/checksum verification/submission. Job log B_genotyped.o62638433 under09 root. First preparation computes and saves fullLi if no valid shared cache exists; known inbreeding cost can take hours. Pilot B4:n1m/g10k/m50k,reference versus prepared genomic,both reduced solver. Check study/pilot/PASSED,summary.csv,checks.csv and study/preparation/timings.csv after completion. Full B1-B4 phase not submitted; gate on pilot success. Submission record reports/B_preparation_20261123/submission.json.

@@ -1,0 +1,5 @@
+entry_date,event,input_or_scope,source_version,job_id,status,evidence,paper_action
+2026-11-23,Create audited methodology draft,ImplicitH/randomizedPCA/Hutch++/sparsefactor/genotypecache,pedigreeTools3f1fbc4;RPG44af2a2,,draft,paper/methods.tex;paper/source_audit.md,Review definitions and scope with supervisor
+2026-11-23,Register completed OPT003 Eddie evidence,n20k/g10k/m50k,workflow65754e8,62620969,completed;transcribed,reports/OPT003_eddie_results_20261123/,Use controlled table;collect original CSV/session files
+2026-11-23,Register B pilot submission,n1m/g10k/m50k,workflow012e04f,62638433,lastobservedqw,reports/B_preparation_20261123/submission.json,Protocol only;await output before Results
+2026-11-23,Record remaining accuracy study,Hutch++ versus exact smallH trace,,,notcompleted,paper/decisions_and_missing_evidence.md,Separate accuracy from runtime repetitions

@@ -1,0 +1,28 @@
+{
+  "draft_date": "2026-11-23",
+  "status": "working manuscript excerpt, not submission-ready",
+  "source_audit": "paper/source_audit.md",
+  "candidate_commits": {
+    "pedigreeTools": "3f1fbc45cb3413ba4f446e17846c6962eaeed40e",
+    "randPedGenPCA": "44af2a2718fd2517f19eed13c8d7c7ad0edcce7a"
+  },
+  "B_last_known_status": "pilot62638433 queued;no results",
+  "evidence_quality_note": "Recent Eddie summaries/checks are user-pasted transcriptions until original exports are collected",
+  "latex_compilation": "passed with bibliography and resolved citations;6pages",
+  "scientific_code_changed": false,
+  "sha256": {
+    "paper/methods.tex": "c611e8a41326ebba96a5e8dc09c10a94fb5fa711365fe3bf3dbced3e0a0c4c55",
+    "paper/results_verified.tex": "f706113b7a5b6a4769078fcf13b04d4e88ab1abf24841de4ac78cc267322153c",
+    "paper/references.bib": "a98d493053a0f32afa8d40a703f2b8dc7f56d0166e988a7e9d2caca7fe5cdfdd",
+    "paper/main_draft.tex": "4fe952be5edbf56615fdef1d9b8e31d5459e6c781c3b7aef90502a58102762e5",
+    "paper/methodology_working_draft.pdf": "be52bd189fb0fa2f4491e8ae143756df01d23402ffe34589fdb569a61081b68a"
+  },
+  "checks": [
+    "LaTeX and bibliography compiled",
+    "all citation keys resolved",
+    "six OPT003 table cells match source CSV",
+    "six-page PDF",
+    "no overfull text boxes",
+    "results page visually inspected"
+  ]
+}

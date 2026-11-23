@@ -1,0 +1,75 @@
+% Working Results excerpt: verified evidence available by 23 November 2026.
+\section{Results available at the current draft date}
+
+\subsection{Matched genomic implementation comparison}
+On Eddie, all 18 OPT003 workers and 12 paired numerical comparisons completed
+successfully for 20,000 pedigree individuals, 10,000 genotyped individuals and
+50,000 markers. Table~\ref{tab:opt003} reports medians of three fresh-process
+measurements per cell. Algorithm times include genotype preparation, auxiliary
+preparation, Hutch++ and randomized PCA, but exclude shared full-$L_i$ construction.
+
+\begin{table}[ht]
+\centering
+\caption{Matched genomic implementations. RSS is median peak process memory,
+not the size of the genotype cache. The reference is previous genomic handling
+with the named cached solver, not the historical repeated-solve implementation.}
+\label{tab:opt003}
+\begin{tabular}{llrrr}
+\hline
+Auxiliary solver & Genomic implementation & Time (s) & RSS (GiB) & Speedup \\
+\hline
+Cached full & Reference & 575.163 & 19.14 & 1.00 \\
+Cached full & Raw blocks & 518.796 & 3.72 & 1.11 \\
+Cached full & Prepared blocks & 91.158 & 8.36 & 6.31 \\
+Reduced cached & Reference & 572.154 & 15.39 & 1.00 \\
+Reduced cached & Raw blocks & 525.277 & 3.73 & 1.09 \\
+Reduced cached & Prepared blocks & 90.683 & 8.37 & 6.31 \\
+\hline
+\end{tabular}
+\end{table}
+
+Prepared blocks reduced measured total time by approximately 84.15\% relative
+to the corresponding frozen reference. The prepared-block time includes
+55--56 s of initial genotype preparation. Raw blocking minimized peak RSS;
+prepared blocks traded additional memory relative to raw blocking for faster
+repeated products, while still using less memory than the reference. In the
+reduced configuration, Hutch++ decreased from 189.363 to 9.921 s and the
+randomized-PCA stage from 377.648 to 19.751 s. These component medians need not
+sum exactly to the independently aggregated total median.
+
+Maximum paired relative errors were approximately $4.48\times10^{-16}$ for
+$GX$, $5.82\times10^{-16}$ for $HX$, $3.13\times10^{-16}$ for eigenvalues,
+and $4.27\times10^{-15}$ for sign-aligned coordinates. The largest subspace
+residual was $2.53\times10^{-14}$. Identifier order, final random-number
+states, auxiliary dimensions and factor classes matched. Score-scaling error
+was zero. These results demonstrate numerical agreement on the tested input;
+they do not establish exact-PCA accuracy or bitwise identity of all outputs.
+
+Prepared-block totals were 91.158 s with the full cached solver and 90.683 s
+with reduction. Their difference of 0.475 s is small relative to total-time
+IQRs of 0.964 and 1.183 s, respectively. This case therefore does not support
+a strong additional speed claim for reduction after genomic optimization.
+Separate large-pedigree evidence motivates reduction of the auxiliary system.
+
+\subsection{Scope of the current scalability evidence}
+Before OPT003, reduced-solver analyses with 10,000 genotyped animals and 50,000
+markers completed five runs at each of 250,000, 500,000, 750,000 and 1,000,000
+pedigree individuals. Median elapsed times for the full pedigree-input PCA
+call were 674.398, 1566.971, 5388.628 and 10825.156 s, respectively. These calls
+included full-$L_i$ construction, unlike the OPT003 totals in
+Table~\ref{tab:opt003}. Their reported median Masuda preparation times were
+6.129, 6.596, 7.716 and 8.642 s; this component excludes full-$L_i$ construction.
+The auxiliary retained count was 18,208 and the non-genotyped system dimension
+8,208 in all four cases. Full output dimension nevertheless increased with
+pedigree size, and pedigree depth also increased.
+
+A subsequent single profiled million-individual run attributed 9963.004 s of
+elapsed time to full-$L_i$ construction; sampling attributed approximately
+99.99\% of that stage's sampled time to inbreeding calculation. These are
+profiling observations, not additional unprofiled benchmark repetitions.
+They explain why caching genomic preparation does not, by itself, remove the
+initial full-pedigree preparation cost.
+
+Experiment B pilot job 62638433 had been submitted on 23 November 2026. Its
+last observed state was queued, and no B pilot or full-series results were
+available for this draft. No genotype-count scaling result is claimed here.
