@@ -1,0 +1,20 @@
+{
+  "source": "User-pasted submission and qstat output",
+  "job_id": 62660508,
+  "phase": "full",
+  "state_at_last_observation": "qw",
+  "submitted": "2026-11-23 14:31:55",
+  "bundle": "09_B_n1m_genotyped_20261123",
+  "n": 1000000,
+  "markers": 50000,
+  "genotyped_counts": [
+    500,
+    2000,
+    5000,
+    10000
+  ],
+  "repetitions_per_scenario": 5,
+  "worker_count": 20,
+  "execution": "Sequential workers in one scheduler job;prepared genotypes and reduced cached Cholesky;reuse saved Li",
+  "higher_genotyped_sizes_submitted": false
+}

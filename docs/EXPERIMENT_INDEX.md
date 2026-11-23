@@ -4,6 +4,16 @@ Updated: **23 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
 
 
+## Full B1-B4 submitted (23 November 14:31:55)
+
+Job62660508, last user-pasted qstat state qw (queued). Twenty sequential
+prepared/reduced workers: g500/2000/5000/10000 times five same-seed repetitions,
+n1m/m50k fixed, saved Li reused. No higher g sizes submitted. Do not resubmit.
+Root09_B_n1m_genotyped_20261123, logB_genotyped.o62660508.
+Completion outputs: study/full/PASSED, summary.csv, measurements.csv,
+repeat_checks.csv. Record reports/B_preparation_20261123/full_submission.json.
+This supersedes earlier statements that the full phase was unsubmitted.
+
 ## B4 pilot scientifically passed (23 November)
 
 User supplied PASSED, summary, checks and preparation times for job62638433.
