@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-23",
+  "status": "Ready; NOT submitted to Eddie",
+  "workflow_commit": "012e04f",
+  "artifact": "output/09_B_n1m_genotyped_20261123.tar.gz",
+  "sha256": "159a42d1d9d9ce0eb3d8fb7b7a4f5a2fdb819cf7e2ea2cd8c2bebdf965c90898",
+  "pilot_workers": 2,
+  "full_phase_workers": 20,
+  "same_scenario_repeat_checks": 20,
+  "local_fixture": {
+    "n": 1000,
+    "g": [
+      5,
+      20,
+      50,
+      100
+    ],
+    "markers": 80
+  },
+  "test_purpose": "workflow and correctness; not a large performance prediction",
+  "full_Li_creation_test_passed": true,
+  "full_Li_saved_reuse_test_passed": true,
+  "nested_IDs_and_exact_genotype_values_passed": true,
+  "submission_guard_tests_passed": 4,
+  "planned_production_pilot": {
+    "n": 1000000,
+    "g": 10000,
+    "markers": 50000,
+    "methods": "reference genomic and prepared genomic, both reduced solver"
+  },
+  "planned_production_full": {
+    "n": 1000000,
+    "g": [
+      500,
+      2000,
+      5000,
+      10000
+    ],
+    "markers": 50000,
+    "repetitions_per_g": 5,
+    "method": "OPT003 prepared/reduced"
+  },
+  "higher_g_not_yet_submitted": [
+    25000,
+    50000,
+    100000,
+    200000
+  ],
+  "scientific_package_commits": [
+    "3f1fbc4",
+    "44af2a2"
+  ],
+  "scientific_packages_reused_without_installation": true,
+  "worker_and_pairchecker_commit": "65754e8",
+  "persistent_cache": "shared_inputs/B_n1m_A_20261117",
+  "resources_per_phase": {
+    "h_rss": "64G",
+    "h_rt": "08:00:00"
+  },
+  "email": "s2745345@ed.ac.uk"
+}
