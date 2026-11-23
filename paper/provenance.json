@@ -8,21 +8,29 @@
   },
   "B_last_known_status": "pilot62638433 queued;no results",
   "evidence_quality_note": "Recent Eddie summaries/checks are user-pasted transcriptions until original exports are collected",
-  "latex_compilation": "passed with bibliography and resolved citations;6pages",
+  "latex_compilation": "passed with resolved bibliography: methods-only 7 pages; combined working draft 8 pages",
   "scientific_code_changed": false,
   "sha256": {
-    "paper/methods.tex": "c611e8a41326ebba96a5e8dc09c10a94fb5fa711365fe3bf3dbced3e0a0c4c55",
+    "paper/methods.tex": "2a768148d3719924c0349cdad0f7f69ca1fbf427bff3cdd765b89686ef3c3ea2",
     "paper/results_verified.tex": "f706113b7a5b6a4769078fcf13b04d4e88ab1abf24841de4ac78cc267322153c",
-    "paper/references.bib": "a98d493053a0f32afa8d40a703f2b8dc7f56d0166e988a7e9d2caca7fe5cdfdd",
-    "paper/main_draft.tex": "4fe952be5edbf56615fdef1d9b8e31d5459e6c781c3b7aef90502a58102762e5",
-    "paper/methodology_working_draft.pdf": "be52bd189fb0fa2f4491e8ae143756df01d23402ffe34589fdb569a61081b68a"
+    "paper/references.bib": "fdc9ec81921aede566f1106536abcb236224d913089897f63682ea88fcdab716",
+    "paper/main_draft.tex": "5aba177d6e83af4dfafbf36b70685a587e9d5233c5afca9456f47b37c46f14bc",
+    "paper/methodology_working_draft.pdf": "635c34ddc54680712b5c2815712a771b52149a519649a0a8432aa3076e86217b",
+    "paper/archive/user_methods_original_20261123.tex": "1cb8652153b7e354fc4f7312d3680785737417b13457994208b628eac838745d",
+    "paper/materials_methods_revised.pdf": "e2f0e5a566a01c3d9f54198e1a3c89e04f37361f6b37c9c3c95e4293b5283fa0",
+    "paper/materials_methods_revised_main.tex": "92d59b90955c3eb0ac62d8fa7e6d08e32c53c528e8c517867242262b9d0afa97",
+    "paper/check_factor_identities.R": "7f1cac5b09113123ae0688dca3bedab17d423726094712e6a8738fd40a238afa",
+    "paper/revision_factor_checks.csv": "6ad90f87fe427cabe10c62fe6b0e07e6e3f686778445399e9f1e736f0dbdc017",
+    "paper/materials_methods_revision_20261123.md": "942381d3664d350ab0c8683518c162ecbe18845564afe0f1d4719b90c128d37b"
   },
   "checks": [
-    "LaTeX and bibliography compiled",
-    "all citation keys resolved",
-    "six OPT003 table cells match source CSV",
-    "six-page PDF",
-    "no overfull text boxes",
-    "results page visually inspected"
-  ]
+    "Both LaTeX previews compiled with resolved citations",
+    "No overfull text boxes or undefined references in final build logs",
+    "Methods algorithm page visually inspected",
+    "Small ordinary and correlated-metafounder factor checks passed: relative errors below 3e-16",
+    "Scientific package code and remote experiments unchanged"
+  ],
+  "revision": "Supplied Methods text integrated on 2026-11-23",
+  "supplied_input_archive": "paper/archive/user_methods_original_20261123.tex",
+  "bibliography_entries": 12
 }

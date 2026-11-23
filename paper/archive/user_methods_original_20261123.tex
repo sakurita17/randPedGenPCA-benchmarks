@@ -1,0 +1,141 @@
+ection{Methods}\label{sec-methods}
+
+\subsection{Constructing the $\mathbf{H}\mathbf{x}$ oracle}\label{subsec-hx} 
+We implemented \texttt{randPedGenPCA} in R \citep{RCoreTeam2026} to efficiently approximate the leading principal components of the hybrid relationship matrix $\mathbf{H}$.
+The implementation combines efficient matrix-vector multiplication methods for relationship matrices \citep{colleau2017, masuda2017} with randomised PCA \citep{lee2025}.
+Specifically, the method evaluates matrix-vector products of the form $\mathbf{H}\mathbf{x}$ indirectly, exploiting the algebraic structure of $\mathbf{H}^{-1}$:
+%
+\begin{equation}
+    \mathbf{H}^{-1}  = \mathbf{A}^{-1} + 
+    \begin{pmatrix}
+    \mathbf{0}&\mathbf{0}\\
+    \mathbf{0}&\mathbf{G}^{-1} - \mathbf{A}^{-1}_{22}
+    \end{pmatrix},
+    \label{eq:Hinv}
+\end{equation}
+%
+where $\mathbf{A}$ is the pedigree-based additive relationship matrix, $\mathbf{G}$ is the genomic relationship matrix, and $\mathbf{A}_{22}$ is the submatrix of $\mathbf{A}$ corresponding to genotyped individuals.
+
+% Colleau indirect method
+Following the indirect algorithm proposed by \citet{colleau2017}, we implemented an operator to compute products of the form $\mathbf{H}\mathbf{x}$ without explicitly constructing $\mathbf{H}$, $\mathbf{G}$, or $\mathbf{A}_{22}$. 
+The method obtains $\mathbf{y}=\mathbf{H}\mathbf{x}$ by solving the equivalent linear system $\mathbf{x}=\mathbf{H}^{-1}\mathbf{y}$, using the expression in Eq.~\ref{eq:Hinv}. 
+Instead of operating on $\mathbf{A}$, the function operates on the sparse triangular matrix $\mathbf{L}^{-1}$. 
+Computational efficiency is achieved by exploiting the sparsity of $\mathbf{L}^{-1}$ \citep{lee2025} and by evaluating genomic relationship products implicitly \citep{aguilar2011}.
+
+% L inverse
+The implementation allows the use of metafounders, which are a generalisation of unknown parent groups \citep{legarra2015} and provide a representation of the ancestral base population, allowing pedigree and genomic relationships to be placed on a common genetic base.
+Hence, thinking about of the inverse of the numerator relationship matrix, this can be decomposed as
+%
+\[
+\mathbf{A}^{-1}=\mathbf{T}^{-1}\mathbf{D}^{-1}\mathbf{T}^{-1'},
+\]
+%
+where $\mathbf{T}^{-1}$ is the direct gene-flow matrix from parents to offspring and $\mathbf{D}$ is a diagonal matrix containing Mendelian sampling variances. Hence, the corresponding inverse factor is
+%
+\[
+\mathbf{L}^{-1}=\mathbf{D}^{-1/2}\mathbf{T}^{-1}.
+\]
+%
+However, efficient algorithms for computing the diagonal Mendelian sampling variance matrix $\mathbf{D}$ follow the recursion of \citet{meuwissen1992}, which assumes an unrelated base population with founder inbreeding equal to zero. 
+With metafounders, this assumption no longer holds because founder relationships are described by the metafounder relationship matrix $\boldsymbol{\Gamma}$ \citep{legarra2015}. 
+For a single metafounder, the self-relationship is denoted by $\gamma$, with corresponding inbreeding coefficient $F=\gamma-1$. 
+More generally, for multiple metafounders, the diagonal elements of $\boldsymbol{\Gamma}$ define metafounder self-relationships, whereas the off-diagonal elements describe relationships among metafounders.
+
+Under this parameterisation, the covariance factor is extended to
+%
+\[
+\begin{bmatrix}
+\boldsymbol{\Gamma} & \mathbf{0}\\
+\mathbf{0} & \mathbf{D}
+\end{bmatrix},
+\]
+%
+where the lower-right block contains the Mendelian sampling variances of non-metafounder individuals. The corresponding inverse factor becomes
+%
+\[
+\mathbf{L}^{-1} =
+\begin{bmatrix}
+\mathrm{chol}\!\left(\boldsymbol{\Gamma}^{-1}\right) & \mathbf{0}\\
+\mathbf{0} & \mathbf{D}^{-1/2}
+\end{bmatrix}
+\mathbf{T}^{-1}.
+\]
+
+% Genomic relationship matrix
+The second key component of the implicit operator is the genomic relationship matrix $\mathbf{G}$. 
+This matrix is not explicitly constructed. Instead, genomic information is incorporated through products of the form $\mathbf{G}\mathbf{x}$ \citep{aguilar2011}, evaluated as
+%
+\[
+\mathbf{G}\mathbf{x}=
+\frac{\mathbf{Z}(\mathbf{Z}'\mathbf{x})}{k}+\epsilon\mathbf{x},
+\]
+%
+where $\mathbf{Z}$ is the centered genotype matrix, $k$ is the VanRaden scaling factor, and $\epsilon$ is a regularisation parameter. 
+The operator is evaluated through successive matrix-vector products involving $\mathbf{Z}$ and $\mathbf{Z}'$, avoiding the explicit construction of the dense genomic relationship matrix. 
+Allele frequencies can be fixed at $p=0.5$, estimated from the observed genotypes, or supplied externally. 
+Under the $p=0.5$ parameterisation, $\mathbf{Z}=\mathbf{M}-\mathbf{1}$ and $k=m/2$, where $m$ denotes the number of markers.
+
+% Hx
+The remaining computational challenge is how to perform these products without explicitly constructing $\mathbf{H}$. 
+Following the indirect algorithm proposed by \citet{colleau2017}. 
+The steps to build the operator $\mathbf{H}x$ are:
+
+\begin{enumerate}[label=\roman{enumi}.]
+    \item Indirect matrix-vector product of $\mathbf{A}$ with a vector \citep{lee2025},
+    \item Replacement of the pedigree-based product with the genomic product for genotyped individuals,
+    \item Identification of discrepancies between genomic and pedigree-based relationships,
+    \item Propagation of the genomic correction to non-genotyped individuals through pedigree links, and
+    \item Recovery of the full hybrid product by adding the correction to the pedigree baseline.
+\end{enumerate}
+%
+We use the sparse Cholesky decomposition of $\mathbf{A}^{-1}$ and the algorithm proposed by \citet{masuda} to solve systems where $\mathbf{A}_{22}^{-1}$ is involved.
+%
+The full algorithm is the follow: 
+
+\begin{algorithm}
+\caption{$\mathbf{H}\mathbf{x}$ oracle: implicit matrix--vector product 
+for the hybrid relationship matrix $\mathbf{H}$}
+\label{alg:colleau-Hx}
+\begin{algorithmic}[1]
+\Require $\mathbf{L}^{-1}$ (Cholesky factor of $\mathbf{A}^{-1}$),
+         genotype matrix $\mathbf{M}$,
+         input matrix $\mathbf{X} \in \mathbb{R}^{n \times l}$,
+         index sets $\mathcal{G}$ (genotyped) and $\mathcal{U}$ (non-genotyped),
+         allele frequencies $\mathbf{p}$
+\Ensure  $\mathbf{H}\mathbf{X} \in \mathbb{R}^{n \times l}$
+
+\State $\mathbf{A}\mathbf{X} \leftarrow \mathrm{oracleA}(\mathbf{L}^{-1},\, \mathbf{X})$
+       \Comment{implicit $\mathbf{A}\mathbf{x}$ via \citet{colleau2002}}
+\State $\mathbf{Z}_1 \leftarrow (\mathbf{A}\mathbf{X})_{\mathcal{U}}$,\quad
+       $\mathbf{Z}_2 \leftarrow (\mathbf{A}\mathbf{X})_{\mathcal{G}}$
+       \Comment{partition by genotyping status}
+
+\State $\mathbf{W} \leftarrow \mathbf{A}_{22}^{-1}\mathbf{Z}_2$
+       \Comment{implicit solve via \citet{masuda2016}}
+\State $\mathbf{Y}_2 \leftarrow \mathbf{G}\mathbf{W}$
+       \Comment{implicit $\mathbf{G}\mathbf{x}$ via $\mathbf{M}$, $\mathbf{p}$}
+\State $\mathbf{D}_2 \leftarrow \mathbf{Y}_2 - \mathbf{Z}_2$
+       \Comment{genomic correction: $(G - A_{22})A_{22}^{-1}A_{22}x$}
+
+\State $\mathbf{V} \leftarrow \mathbf{A}_{22}^{-1}\mathbf{D}_2$
+       \Comment{implicit solve via \citet{masuda2016}}
+\State Embed $\mathbf{V}$ into $\mathbb{R}^{n}$, zeroing $\mathcal{U}$ rows
+\State $\mathbf{A}\mathbf{V} \leftarrow \mathrm{oracleA}(\mathbf{L}^{-1},\, \mathbf{V})$
+       \Comment{propagate correction to non-genotyped}
+\State $\mathbf{D}_1 \leftarrow (\mathbf{A}\mathbf{V})_{\mathcal{U}}$
+
+\State Assemble output:
+\State \quad $(\mathbf{H}\mathbf{X})_{\mathcal{U}} \leftarrow \mathbf{Z}_1 + \mathbf{D}_1$
+\State \quad $(\mathbf{H}\mathbf{X})_{\mathcal{G}} \leftarrow \mathbf{Y}_2$
+\end{algorithmic}
+\end{algorithm}
+
+% Randomised principal component analysis of the hybrid relationship matrix
+\subsection{Randomised principal component analysis of the hybrid relationship matrix}
+
+To approximate the leading principal components of the hybrid relationship matrix $\mathbf{H}$, we implemented a randomised principal component analysis (PCA) approach based on singular value decomposition.
+The method combines implicit matrix-vector products computed using the $\mathbf{H}\mathbf{x}$ oracle, based on Colleau's approach \citep{colleau2002,colleau2017}, with randomised subspace iteration and Rayleigh-Ritz projection \citep{halko2011}.
+This approach avoids explicitly constructing the dense hybrid relationship matrix and approximates its dominant spectral components by solving a substantially smaller eigenvalue problem.
+
+% Implemettion
+Let $n$ denote the total number of individuals in the pedigree, including genotyped and non-genotyped individuals, and let $\rho$ denote the number of principal components to be retained.

@@ -4,6 +4,21 @@ Updated: **23 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
 
 
+## Manuscript Methods revised from the supplied text (23 November)
+
+Current readable Methods: `paper/materials_methods_revised.pdf` (7 pages).
+Combined preview: `paper/methodology_working_draft.pdf` (8 pages). Both use
+`paper/methods.tex`; the supplied original is preserved under `paper/archive/`.
+Revision notes: `paper/materials_methods_revision_20261123.md`.
+
+Corrections include inverse-factor order/orientation, the correlated-metafounder
+factor convention, and the dimensionally consistent implemented HX algorithm.
+Twelve references are recorded. Small ordinary/metafounder factor checks passed
+with errors below 3e-16. These are notation checks, not new scalability runs.
+Scientific package code and Eddie jobs were unchanged. B pilot62638433 remains
+last observed queued; no B results have been supplied. The older writing entry
+below describes the initial draft and is superseded by this revision.
+
 ## Manuscript writing workspace created (23 November)
 
 User requests ongoing paper/methodology writing. English folder paper/:methodology_working_draft.pdf(6pages),methods.tex,results_verified.tex,references.bib,main_draft.tex,README.md implementation map,evidence_register.csv,research_log.csv,decisions_and_missing_evidence.md,source_audit.md,provenance.json. LaTeX/bibliography compile passed;citationsresolved,OPT003tablecheckedagainstCSV,resultsPDFpagevisuallyinspected. It is a WORKING methods/results excerpt,not a finished paper;no experiments or scientific codechanged.

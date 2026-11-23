@@ -1,130 +1,237 @@
-% Working Methods draft, audited against code on 23 November 2026.
-% Candidate implementation: pedigreeTools 3f1fbc4; randPedGenPCA 44af2a2.
-% This file needs amsmath and amssymb. Citations use references.bib.
-\section{Materials and methods}
-\label{sec:methods}
+% Revised from the author's supplied Methods text, 23 November 2026.
+\section{Materials and methods}\label{sec-methods}
 
-\subsection{Target relationship operator and notation}
-Let $n$ denote the number of pedigree individuals, $g$ the number of genotyped
-individuals, and $m$ the number of markers. The genotype matrix
-$M\in\mathbb{R}^{g\times m}$ contains allele dosages coded as 0, 1, or 2.
-The pedigree relationship matrix is denoted by $A$, its lower relationship
-factor by $L$, and its inverse factor by $L_i=L^{-1}$, so that
+\subsection{\texorpdfstring{Constructing the $\mathbf{H}\mathbf{X}$ oracle}{Constructing the HX oracle}}\label{subsec-hx}
+We implemented \texttt{randPedGenPCA} in R to approximate the leading spectral
+components of the hybrid pedigree--genomic relationship matrix $\mathbf H$.
+The implementation combines implicit relationship-matrix products
+\citep{colleau2002,colleau2017,masuda2017} with randomized subspace iteration,
+building on the sparse-factor approach to pedigree PCA of
+\citet{lee2025} and the randomized decomposition framework of
+\citet{halko2011}. We describe products with a block of $r$ right-hand sides,
+$\mathbf X\in\mathbb R^{n\times r}$; a matrix--vector product is the case $r=1$.
+Here $n$ denotes all pedigree individuals, $g$ the genotyped individuals, and
+$m$ the markers. Individual identifiers align every matrix and index set.
+
+After conceptual reordering of non-genotyped individuals before genotyped
+individuals, the inverse hybrid relationship matrix is
 \begin{equation}
- A=LL^{\mathsf T},\qquad P=A^{-1}=L_i^{\mathsf T}L_i.
+\mathbf H^{-1}=\mathbf A^{-1}+
+\begin{pmatrix}
+\mathbf0&\mathbf0\\
+\mathbf0&\mathbf G^{-1}-(\mathbf A_{22})^{-1}
+\end{pmatrix},\label{eq:Hinv}
 \end{equation}
-All matrix rows were aligned using individual identifiers. In the large
-analyses, $A$, its genotyped block $A_{gg}$, and the hybrid matrix $H$ were
-accessed through products rather than constructed as dense matrices.
-The sparse full-pedigree inverse factor retained inbreeding information.
+where $\mathbf A$ is the pedigree additive relationship matrix,
+$\mathbf G$ is the genomic relationship matrix, and
+$\mathbf A_{22}=\mathbf A_{\mathcal G,\mathcal G}$ is the pedigree covariance
+block for genotyped individuals. We distinguish its inverse
+$(\mathbf A_{22})^{-1}$ from the principal precision block
+$(\mathbf A^{-1})_{22}$, which is generally different.
 
-Let $E\in\mathbb{R}^{n\times g}$ select genotyped individuals, so that
-$A_{gg}=E^{\mathsf T}AE$. We used the hybrid covariance operator
+Although $\mathbf Y=\mathbf H\mathbf X$ satisfies
+$\mathbf H^{-1}\mathbf Y=\mathbf X$, the implementation does not solve a
+generic full system with $\mathbf H^{-1}$. Instead, the indirect correction
+formulation \citep{colleau2017} evaluates the equivalent covariance operator
 \begin{equation}
- H=A+AE A_{gg}^{-1}(G-A_{gg})A_{gg}^{-1}E^{\mathsf T}A.
- \label{eq:hybrid}
+\mathbf H=\mathbf A+
+\mathbf A_{:,\mathcal G}(\mathbf A_{22})^{-1}
+(\mathbf G-\mathbf A_{22})(\mathbf A_{22})^{-1}
+\mathbf A_{\mathcal G,:}.\label{eq:Hcov}
 \end{equation}
-This expression specifies the target; the inverse matrices in
-Eq.~\eqref{eq:hybrid} were not formed explicitly. The analysis target was
-$K=H$ for uncentered runs, or $K=JHJ$ with
-$J=I_n-\mathbf{1}\mathbf{1}^{\mathsf T}/n$ for centered runs. Multiplication by
-$J$ was implemented by subtracting column means. Centering $H$ is distinct
-from centering marker dosages. The current large experiments used $K=H$.
+Neither $\mathbf H$, a dense $\mathbf A$, $\mathbf G$, nor
+$\mathbf A_{22}$ is constructed in the large analyses. The implementation
+retains a sparse inverse relationship factor and auxiliary sparse
+factorizations; implicit products do not mean that every matrix or factor is
+absent from memory.
 
-\subsection{Implicit genomic products and reusable preparation}
-For marker frequencies $p_j$, define $Z_{ij}=M_{ij}-2p_j$ and
-$c=2\sum_{j=1}^{m}p_j(1-p_j)$. The genomic operator followed a
-VanRaden-style scaling~\cite{vanraden2008} with a diagonal ridge:
+\subsubsection{Pedigree factor and metafounders}
+For an ordinary pedigree, let $\mathbf T$ denote the total transmission matrix
+and $\mathbf D$ the diagonal Mendelian sampling covariance matrix. With
+$\mathbf A=\mathbf T\mathbf D\mathbf T^{\mathsf T}$, the precision has the order
 \begin{equation}
- G=ZZ^{\mathsf T}/c+\epsilon I_g,\qquad
- GX=Z(Z^{\mathsf T}X)/c+\epsilon X.
- \label{eq:genomic}
+\mathbf A^{-1}=\mathbf T^{-\mathsf T}\mathbf D^{-1}\mathbf T^{-1},
+\qquad
+\mathbf F=\mathbf D^{-1/2}\mathbf T^{-1},
+\qquad
+\mathbf F^{\mathsf T}\mathbf F=\mathbf A^{-1}.\label{eq:precision-factor}
 \end{equation}
-The benchmark configuration fixed $p_j=0.5$, giving $Z=M-1$ and $c=m/2$,
-and used $\epsilon=0.01$. Thus the benchmarks did not estimate frequencies
-from the observed sample. The software also supports observed and supplied
-frequencies. When missing genotypes are allowed, their centered values are
-replaced by zero while retaining the global denominator. The simulated large
-benchmark inputs contained no missing genotypes; missingness was included in
-separate software validation cases.
+The matrix $\mathbf T^{-1}$ encodes direct parentage, with a unit diagonal
+and negative parental transmission coefficients. The inverse relationship
+factor $\mathbf F$, named \texttt{Li} in the code, equals the inverse of a
+lower covariance factor in the ordinary pedigree case. This orientation is
+important: $\mathbf F$ is not described as an arbitrary lower Cholesky factor
+satisfying $\mathbf F\mathbf F^{\mathsf T}=\mathbf A^{-1}$.
+Mendelian variances depend on pedigree inbreeding. The ordinary-pedigree
+routine in the current \texttt{pedigreeTools} source cites the direct algorithm
+comparison of \citet{sargolzaei2005}; we do not attribute that specific code
+path to a different inbreeding implementation.
 
-Markers were partitioned into column blocks $Z_b$, and products were accumulated as
+The software also supports metafounders, which represent finite ancestral
+populations with within- and across-population relationships
+\citep{legarra2015}. If the first $f$ entries are metafounders, their covariance
+is $\boldsymbol\Gamma$, with self-relationships $\Gamma_{kk}$ and pairwise
+relationships $\Gamma_{kj}$. Under the implemented parameterization,
+$F_k=\Gamma_{kk}-1$ denotes the corresponding diagonal inbreeding quantity.
+Writing $\mathbf D_N$ for non-metafounder Mendelian sampling variances gives
 \begin{equation}
- GX=\frac{1}{c}\sum_b Z_b(Z_b^{\mathsf T}X)+\epsilon X.
+\mathbf A=\mathbf T\widetilde{\mathbf D}\mathbf T^{\mathsf T},
+\qquad
+\widetilde{\mathbf D}=\begin{pmatrix}
+\boldsymbol\Gamma&\mathbf0\\\mathbf0&\mathbf D_N
+\end{pmatrix}.
 \end{equation}
-All blocks used the same frequencies and global scaling. Blocking was made
-independent of whether raw genotypes were ordinary, sparse, or supported
-file-backed matrices; only the extracted block was materialized as needed.
-No dense genomic relationship matrix was constructed in these large products.
-
-We distinguished three genomic implementations: a frozen reference that processed
-an ordinary matrix as one block; raw block processing that revalidated and
-recentered each block at every call; and a prepared representation that validated
-and centered blocks once and reused them across subsequent products. The prepared
-representation was shared between trace estimation and randomized PCA. It stored
-all centered blocks in memory, together with frequencies, scaling and identifiers;
-it was not a bounded-memory disk cache. Changing genotypes, identifiers, markers
-or centering required rebuilding the representation. Ridge regularization was
-applied at each product rather than stored in the genotype cache.
-
-For an $r$-column right-hand side, the genomic multiplication requires order
-$gmr$ arithmetic. A block of $b$ markers bounds genotype and inner-product
-temporaries to order $gb+br$, in addition to the $g\times r$ output.
-Retaining all prepared blocks requires order $gm$ persistent memory.
-Blocking therefore controls temporaries; caching avoids repeated preparation
-but does not eliminate the genomic matrix multiplications.
-
-\subsection{Implicit pedigree products and the genotyped inverse block}
-Products $AV$ were evaluated by solving
-$L_i^{\mathsf T}Y=V$ followed by $L_iW=Y$, giving $W=AV$.
-For genotyped ($g$) and non-genotyped ($u$) blocks of the precision matrix $P$,
+For admissible nonsingular covariance blocks, the implementation uses
 \begin{equation}
- A_{gg}^{-1}X=P_{gg}X-P_{gu}W,\qquad P_{uu}W=P_{ug}X.
- \label{eq:masuda}
+\mathbf F=
+\begin{pmatrix}
+\mathbf R_\Gamma&\mathbf0\\\mathbf0&\mathbf D_N^{-1/2}
+\end{pmatrix}\mathbf T^{-1},
+\qquad
+\mathbf R_\Gamma^{\mathsf T}\mathbf R_\Gamma=
+\boldsymbol\Gamma^{-1}.\label{eq:mf-factor}
 \end{equation}
-This Schur-complement formulation avoids constructing $A_{gg}$ or its inverse,
-consistent with indirect inverse-block strategies in quantitative genetics
-\cite{masuda2017,stranden2017}. In the implementation, \texttt{Ainv11}
-refers to $P_{uu}=(A^{-1})_{uu}$, not $A_{uu}$.
-For example, $P_{uu}$ can be obtained as
-$L_i[:,u]^{\mathsf T}L_i[:,u]$ without forming a dense $A$.
+Here $\mathbf R_\Gamma=\operatorname{chol}(\boldsymbol\Gamma^{-1})$ is the
+upper factor returned by the implementation. Thus
+$\mathbf F^{\mathsf T}\mathbf F=\mathbf A^{-1}$ still holds, although
+$\mathbf F$ need not be globally lower triangular when multiple metafounders
+are used. A small dense metafounder block is permitted; the avoided dense
+matrices are the large relationship matrices. Metafounder capability is
+separate from the current large scalability experiments, which used the
+ordinary pedigree model without a supplied $\boldsymbol\Gamma$.
 
-We compared repeated auxiliary preparation/solve requests with preparation
-of a sparse factor once and reuse for successive right-hand sides. The cached
-direct implementation requested \texttt{Matrix::Cholesky} with permutation
-enabled, \texttt{LDL=TRUE}, and \texttt{super=FALSE}. This requests a simplicial
-$LDL^{\mathsf T}$ factor through CHOLMOD~\cite{chen2008}; the study protocols
-required a CHOLMOD factor and recorded its class and reuse metadata. The
-implementation contains an LU fallback, but runs failing the study's CHOLMOD
-requirement were not accepted as successful Cholesky benchmarks. No explicit
-inverse of $P_{uu}$ was computed.
-
-\subsection{Exact dependency reduction for the auxiliary solve}
-Starting from genotyped individuals, we recursively retained all nonzero row
-dependencies in $L_i$. For an ordinary pedigree factor these dependencies are
-parental and ancestral. Let $R$ be this closure and $D$ its complement. After
-reordering, closure gives
+For both representations, the pedigree product
+$\operatorname{oracleA}(\mathbf F,\mathbf X)=\mathbf A\mathbf X$ is obtained
+from two sparse solves:
 \begin{equation}
- L_i=\begin{pmatrix}F_R&0\\F_{DR}&F_D\end{pmatrix}.
+\mathbf F^{\mathsf T}\mathbf U=\mathbf X,\qquad
+\mathbf F\mathbf V=\mathbf U.
 \end{equation}
-Consequently, for $L_i a=e$ with standardized independent innovations, the
-retained subsystem satisfies $F_Ra_R=e_R$ and has marginal covariance
-$A_{RR}=F_R^{-1}F_R^{-\mathsf T}$. Its marginal precision is therefore
-$F_R^{\mathsf T}F_R$. This identity allows the inverse genotyped-block product
-in Eq.~\eqref{eq:masuda} to use $L_i[R,R]$ while preserving the original
-$A_{gg}$. This is not equivalent to naively selecting the principal block
-$P_{RR}$ of the full precision, or dropping arbitrary non-genotyped animals.
-The existing factor entries, including inbreeding, are preserved.
+This returns $\mathbf V=\mathbf A\mathbf X$. In the ordinary case these are
+triangular solves. Inbreeding and full-factor construction are recorded
+separately when the same saved factor is reused across analyses.
 
-The reduced non-genotyped auxiliary system was factored once and reused.
-Full $AV$ products and all $n$ output rows were retained in the outer hybrid
-operator. Thus this reduction changes the internal cost of an inverse-block
-product, not the set of individuals included in PCA. Related implicit and
-sparse-factor strategies have prior literature~\cite{stranden2017}; we treat
-this as an implementation strategy and do not claim it as a new mathematical
-identity.
+\subsubsection{Genomic products and prepared marker blocks}
+The genomic relationship matrix is applied through genotype products, following
+standard genomic matrix formulations \citep{vanraden2008,aguilar2011} and
+indirect product methods \citep{colleau2017}. For
+$\mathbf Z_{ij}=\mathbf M_{ij}-2p_j$ and
+$k=2\sum_{j=1}^m p_j(1-p_j)$,
+\begin{equation}
+\mathbf G\mathbf W=
+\frac{\mathbf Z(\mathbf Z^{\mathsf T}\mathbf W)}{k}
++\epsilon\mathbf W.\label{eq:G-product}
+\end{equation}
+The software accepts fixed, observed, or supplied allele frequencies. The
+current benchmarks used $p_j=0.5$, giving $\mathbf Z=\mathbf M-1$ and $k=m/2$,
+with ridge $\epsilon=0.01$. This marker centering is not centering of
+$\mathbf H$. With missing genotypes enabled, missing centered entries are
+set to zero while retaining the same global denominator. Large simulated
+inputs were complete; missingness was examined in software validation.
 
-\subsection{Randomized spectral decomposition}
+For marker blocks $\mathbf Z_b$, Eq.~\eqref{eq:G-product} becomes
+\begin{equation}
+\mathbf G\mathbf W=\frac1k\sum_b
+\mathbf Z_b(\mathbf Z_b^{\mathsf T}\mathbf W)+\epsilon\mathbf W.
+\end{equation}
+The updated block iterator honors the requested marker count for ordinary,
+sparse and supported file-backed matrices. Raw processing validates and
+centers blocks on each call. The optional \texttt{prepareGx()} representation
+instead validates and centers them once and shares the resulting blocks
+between Hutch++ and PCA. All prepared blocks remain in RAM, so this cache
+is distinct from an out-of-core or bounded-memory strategy. Every block uses
+the same frequencies and global denominator. Changing the genotypes,
+identifiers, marker set or centering requires rebuilding the preparation.
+Ridge regularization is applied per product.
+
+For $r$ right-hand sides, the genomic products require order $gmr$ arithmetic.
+With block width $b$, genotype and inner-product temporaries are of order
+$gb+br$, alongside the $g\times r$ output. Prepared storage is of order $gm$.
+Blocking bounds temporaries; preparation reuse removes repeated validation
+and centering rather than the matrix multiplications.
+
+\subsubsection{Inverse genotyped-block products and cached sparse solves}
+Let $\mathbf P=\mathbf A^{-1}$ and partition it by non-genotyped and genotyped
+individuals. The inverse genotyped covariance product is
+\begin{equation}
+\mathcal R(\mathbf W)=(\mathbf A_{22})^{-1}\mathbf W
+=\mathbf P_{22}\mathbf W-\mathbf P_{21}\mathbf S,
+\qquad \mathbf P_{11}\mathbf S=\mathbf P_{12}\mathbf W.
+\label{eq:masuda}
+\end{equation}
+This indirect computation follows inverse-block strategies described by
+\citet{masuda2017} and \citet{stranden2017}. In code, \texttt{Ainv11} denotes
+$\mathbf P_{11}=(\mathbf A^{-1})_{11}$, not $\mathbf A_{11}$.
+We formed this sparse auxiliary block once and retained its factorization
+for all subsequent right-hand sides. The direct implementation requested
+\texttt{Matrix::Cholesky(perm=TRUE,LDL=TRUE,super=FALSE)}, using a simplicial
+CHOLMOD factorization \citep{chen2008}. Actual factor class and reuse metadata
+were checked; the study did not accept the implementation's LU fallback as
+a successful CHOLMOD run. No explicit inverse of the auxiliary block was formed.
+
+For the reduced strategy, we recursively retained every nonzero row dependency
+of $\mathbf F$ needed by the genotyped set. If $R$ is this closure and $D$ its
+complement, reordering gives
+\begin{equation}
+\mathbf F=\begin{pmatrix}\mathbf F_R&\mathbf0\\
+\mathbf F_{DR}&\mathbf F_D\end{pmatrix}.
+\end{equation}
+The marginal retained covariance is
+$\mathbf A_{RR}=\mathbf F_R^{-1}\mathbf F_R^{-\mathsf T}$, so the smaller
+precision $\mathbf F_R^{\mathsf T}\mathbf F_R$ preserves
+$\mathbf A_{22}$. We therefore evaluated Eq.~\eqref{eq:masuda} with
+$\mathbf F[R,R]$ and reused its smaller auxiliary factor. This is a
+factor-based marginalization, not arbitrary deletion from the full precision.
+Correlated-founder factor dependencies are included where present. The
+original factor entries and inbreeding information are preserved. Full
+pedigree products and all $n$ output rows remain in the outer oracle.
+These algebraic identities and sparse-factor strategies have prior literature;
+no novelty of the Schur-complement identity is claimed.
+
+\subsubsection{Assembly of the hybrid product}
+The oracle starts from the full pedigree product, applies the inverse
+genotyped-block operator, replaces the genotyped pedigree contribution with
+its genomic counterpart, and propagates the correction through the pedigree.
+Algorithm~\ref{alg:colleau-Hx} follows the implemented \texttt{getHx()} sequence.
+Both calls to $\mathcal R$ share the same prepared auxiliary factor.
+
+\begin{algorithm}[htbp]
+\caption{Implicit hybrid product with reusable genomic and auxiliary operators}
+\label{alg:colleau-Hx}
+\begin{algorithmic}[1]
+\Require Inverse relationship factor $\mathbf F$ with
+$\mathbf F^{\mathsf T}\mathbf F=\mathbf A^{-1}$;
+input $\mathbf X\in\mathbb R^{n\times r}$; index sets $\mathcal G,\mathcal U$;
+genomic product operator $\mathcal O_G$; prepared operator
+$\mathcal R(\cdot)=(\mathbf A_{22})^{-1}(\cdot)$
+\Ensure $\mathbf Y=\mathbf H\mathbf X\in\mathbb R^{n\times r}$
+\State $\mathbf B\gets\operatorname{oracleA}(\mathbf F,\mathbf X)$
+\State $\mathbf B_1\gets\mathbf B[\mathcal U,:]$;
+       $\mathbf B_2\gets\mathbf B[\mathcal G,:]$
+\State $\mathbf W\gets\mathcal R(\mathbf B_2)$
+\State $\mathbf Y_2\gets\mathcal O_G(\mathbf W)$
+\State $\boldsymbol\Delta_2\gets\mathbf Y_2-\mathbf B_2$
+\State $\mathbf C_2\gets\mathcal R(\boldsymbol\Delta_2)$
+\State $\widetilde{\mathbf C}\gets\mathbf0_{n\times r}$
+\State $\widetilde{\mathbf C}[\mathcal G,:]\gets\mathbf C_2$
+\State $\mathbf P_C\gets\operatorname{oracleA}(\mathbf F,\widetilde{\mathbf C})$
+\State $\mathbf Y[\mathcal U,:]\gets\mathbf B_1+\mathbf P_C[\mathcal U,:]$
+\State $\mathbf Y[\mathcal G,:]\gets\mathbf Y_2$
+\State \Return $\mathbf Y$
+\end{algorithmic}
+\end{algorithm}
+
+The same oracle operates on $\mathbf K=\mathbf H$ or
+$\mathbf K=\mathbf J\mathbf H\mathbf J$, where
+$\mathbf J=\mathbf I_n-\mathbf1\mathbf1^{\mathsf T}/n$.
+Centering subtracts column means before and after the hybrid product; no dense
+centering matrix is stored. Current large benchmarks used uncentered $\mathbf H$.
+In the following, $K,H$ and $L_i$ denote the same operators and factor as
+$\mathbf K,\mathbf H$ and \texttt{Li}, respectively.
+
+\subsection{Randomised principal component analysis of the hybrid relationship matrix}
+Let $\rho$ denote the number of retained components, $l\geq\rho$ the sketch
+width, and $q\geq0$ the number of single-operator subspace iterations.
 Using the operator $V\mapsto KV$, we implemented a randomized range finder
 and reduced decomposition~\cite{halko2011}. We drew
 $\Omega\in\mathbb{R}^{n\times l}$ with independent standard normal entries and

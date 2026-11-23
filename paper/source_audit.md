@@ -42,3 +42,18 @@ review.
 
 No scientific source or benchmark parameters were changed during this writing
 step. The working draft captures the implementation as it exists.
+
+## Additional references for the supplied manuscript revision
+
+- Colleau2002:[publisher DOI](https://doi.org/10.1186/1297-9686-34-4-409),indirect relationship products.
+- Colleau2017:[publisher text](https://doi.org/10.1186/s12711-017-0363-9),indirect hybrid products.
+- Lee2025:[publisher text](https://doi.org/10.1186/s12711-025-00994-y),sparse-factor pedigree PCA;not itself a claim that the current hybrid implementation was in that paper.
+- Legarra2015:[article](https://pmc.ncbi.nlm.nih.gov/articles/PMC4492372/),metafounder background.
+- Sargolzaei/Iwaisaki2005:[publisher record](https://doi.org/10.1111/j.1740-0929.2005.00282.x),the ordinary inbreeding source citation in pedigreeTools.
+- Aguilar2011:[publisher record](https://doi.org/10.1111/j.1439-0388.2010.00912.x),genomic matrix-computation background.
+
+The revision adds metafounder factor conventions and a block HX algorithm.
+Small direct checks confirm F'F=Ainv and AX=solve(F,solve(F',X)) for the two
+explicit test cases. Source code was not modified. The original citation
+RCoreTeam2026 was not retained as a verified analysis-year citation;use the
+actual Eddie citation/session record before final publication.
