@@ -6,9 +6,12 @@ Remote status means the last output pasted by Jaime, not live monitoring.
 
 ## Manuscript Methods revised from the supplied text (23 November)
 
-Current readable Methods: `paper/materials_methods_revised.pdf` (7 pages).
-Combined preview: `paper/methodology_working_draft.pdf` (8 pages). Both use
-`paper/methods.tex`; the supplied original is preserved under `paper/archive/`.
+Single current paper document: `paper/methodology_working_draft.pdf`.
+It includes revised Methods and verified results up to one million pedigree animals.
+The superseded methods-only PDF is archived at
+`paper/archive/materials_methods_revised_20261123.pdf`; do not present it as
+an alternative current document. Sources: `paper/main_draft.tex`,
+`paper/methods.tex`, and `paper/results_verified.tex`.
 Revision notes: `paper/materials_methods_revision_20261123.md`.
 
 Corrections include inverse-factor order/orientation, the correlated-metafounder

@@ -8,29 +8,29 @@
   },
   "B_last_known_status": "pilot62638433 queued;no results",
   "evidence_quality_note": "Recent Eddie summaries/checks are user-pasted transcriptions until original exports are collected",
-  "latex_compilation": "passed with resolved bibliography: methods-only 7 pages; combined working draft 8 pages",
+  "latex_compilation": "Consolidated eight-page PDF compiled; final pass has no unresolved citations, warnings or overfull boxes",
   "scientific_code_changed": false,
   "sha256": {
-    "paper/methods.tex": "2a768148d3719924c0349cdad0f7f69ca1fbf427bff3cdd765b89686ef3c3ea2",
-    "paper/results_verified.tex": "f706113b7a5b6a4769078fcf13b04d4e88ab1abf24841de4ac78cc267322153c",
+    "paper/methods.tex": "cc79ecee7f815de21a842d887e86157c3a5050b23a89124e1bb26b07e9267d94",
+    "paper/results_verified.tex": "14ef36a2905d149b06e740ad9d2e03f2b028edb6e9ed8ef08aeb37f4fe2981db",
     "paper/references.bib": "fdc9ec81921aede566f1106536abcb236224d913089897f63682ea88fcdab716",
     "paper/main_draft.tex": "5aba177d6e83af4dfafbf36b70685a587e9d5233c5afca9456f47b37c46f14bc",
-    "paper/methodology_working_draft.pdf": "635c34ddc54680712b5c2815712a771b52149a519649a0a8432aa3076e86217b",
+    "paper/methodology_working_draft.pdf": "0e79047a962ce963128893a7247ebb55ee60f686408fff114f9a4c84029a4c58",
     "paper/archive/user_methods_original_20261123.tex": "1cb8652153b7e354fc4f7312d3680785737417b13457994208b628eac838745d",
-    "paper/materials_methods_revised.pdf": "e2f0e5a566a01c3d9f54198e1a3c89e04f37361f6b37c9c3c95e4293b5283fa0",
-    "paper/materials_methods_revised_main.tex": "92d59b90955c3eb0ac62d8fa7e6d08e32c53c528e8c517867242262b9d0afa97",
+    "paper/archive/materials_methods_revised_20261123.pdf": "e2f0e5a566a01c3d9f54198e1a3c89e04f37361f6b37c9c3c95e4293b5283fa0",
+    "paper/archive/materials_methods_revised_main_20261123.tex": "92d59b90955c3eb0ac62d8fa7e6d08e32c53c528e8c517867242262b9d0afa97",
     "paper/check_factor_identities.R": "7f1cac5b09113123ae0688dca3bedab17d423726094712e6a8738fd40a238afa",
     "paper/revision_factor_checks.csv": "6ad90f87fe427cabe10c62fe6b0e07e6e3f686778445399e9f1e736f0dbdc017",
-    "paper/materials_methods_revision_20261123.md": "942381d3664d350ab0c8683518c162ecbe18845564afe0f1d4719b90c128d37b"
+    "paper/materials_methods_revision_20261123.md": "97e646bec8d44b47b87f67bea6e15c35535f6be991321cbd187e1a50959256e0"
   },
   "checks": [
-    "Both LaTeX previews compiled with resolved citations",
-    "No overfull text boxes or undefined references in final build logs",
-    "Methods algorithm page visually inspected",
-    "Small ordinary and correlated-metafounder factor checks passed: relative errors below 3e-16",
-    "Scientific package code and remote experiments unchanged"
+    "Consolidated PDF compiled with resolved bibliography and clean final log",
+    "Large-pedigree table values checked against reports/reduced_only_results_20261120/summary.csv",
+    "PDF text confirms one-million-animal scenario and separate n20k genomic comparison",
+    "Earlier factor identity checks retained;scientific code and remote jobs unchanged"
   ],
-  "revision": "Supplied Methods text integrated on 2026-11-23",
+  "revision": "Consolidated revised Methods and verified results into one current PDF on 2026-11-23",
   "supplied_input_archive": "paper/archive/user_methods_original_20261123.tex",
-  "bibliography_entries": 12
+  "bibliography_entries": 12,
+  "primary_document": "paper/methodology_working_draft.pdf"
 }

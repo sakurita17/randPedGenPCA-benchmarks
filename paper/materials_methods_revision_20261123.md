@@ -1,8 +1,9 @@
 # Revision of the supplied Materials and Methods
 
-23November2026. Canonical manuscript source:methods.tex. Readable methods-only
-PDF:materials_methods_revised.pdf. The complete methods/results working draft
-also uses the same methods.tex; there are not two independent active method texts.
+23November2026. Canonical manuscript source:methods.tex. The single current document is methodology_working_draft.pdf, containing both
+Materials and Methods and verified results. The superseded methods-only preview
+is preserved in archive/materials_methods_revised_20261123.pdf. Both sections
+are compiled through main_draft.tex; methods.tex remains the methodology source.
 
 ## Input and preservation
 

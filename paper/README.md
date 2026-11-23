@@ -6,8 +6,8 @@ scientific package or benchmark input was changed to produce it.
 
 ## Start here
 
-- materials_methods_revised.pdf:revised Materials and Methods only,including the HX algorithm.
-- methodology_working_draft.pdf:complete current methods/verified-results preview.
+- methodology_working_draft.pdf:the single current document, containing revised Materials and Methods and verified results, including the pedigree series up to one million animals.
+- archive/:historical inputs and the superseded methods-only PDF; use the main document above for review.
 - materials_methods_revision_20261123.md:exact changes from the supplied text and their reasons.
 - methods.tex:copy/adapt the methodology into the manuscript.
 - results_verified.tex:available numerical findings, with timing boundaries.
@@ -104,8 +104,6 @@ Run from this directory with a local LaTeX installation:
 ```bash
 latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build_revised main_draft.tex
 cp build_revised/main_draft.pdf methodology_working_draft.pdf
-latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build_methods materials_methods_revised_main.tex
-cp build_methods/materials_methods_revised_main.pdf materials_methods_revised.pdf
 ```
 
 Compile after editing the source. The preview uses a generic article style; the
