@@ -5,6 +5,14 @@ This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
 
 
+## Full B1-B4 scheduler completion (23 November 15:16)
+
+Job62660508 finished exit0 on node1i25. Whole-job wallclock00:44:03,
+maxRSS11.979G. Await study/full/PASSED,summary.csv,measurements.csv and
+repeat_checks.csv before reporting scenario medians or scientific acceptance.
+Record reports/B_preparation_20261123/full_completion.json.
+This supersedes queued status below. No new submission is needed.
+
 ## Full B1-B4 submitted (23 November 14:31:55)
 
 Job62660508, last user-pasted qstat state qw (queued). Twenty sequential

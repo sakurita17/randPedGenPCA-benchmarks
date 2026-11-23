@@ -1,0 +1,15 @@
+{
+  "source": "User-pasted scheduler completion email",
+  "job_id": 62660508,
+  "phase": "full",
+  "host": "node1i25.ecdf.ed.ac.uk",
+  "start_time": "2026-11-23 14:32:10.991",
+  "end_time": "2026-11-23 15:16:14.884",
+  "wallclock": "00:44:03",
+  "cpu": "00:43:30",
+  "max_vmem_G": 12.507,
+  "max_rss_G": 11.979,
+  "exit_status": 0,
+  "scientific_validation": "Await study/full/PASSED,summary.csv,measurements.csv,repeat_checks.csv",
+  "timing_note": "Whole-job elapsed time for full phase;not an individual PCA runtime"
+}
