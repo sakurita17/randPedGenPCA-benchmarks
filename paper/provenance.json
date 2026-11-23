@@ -11,11 +11,11 @@
   "latex_compilation": "Consolidated 9-page PDF compiled after full B1-B4 update",
   "scientific_code_changed": false,
   "sha256": {
-    "paper/methods.tex": "c041d26fb87de799b84a8c24a6aaf3b1c2f87b73806ae23d01f34b25c52601ed",
+    "paper/methods.tex": "46ae14f1e79b1c5cb2f3dd3db7a6ccdc1cce1008099ac3194ad9aa249107ff77",
     "paper/results_verified.tex": "284b592f88fff063d84071069bd10f118142df44cbb7713f46050eacbb3d321e",
     "paper/references.bib": "fdc9ec81921aede566f1106536abcb236224d913089897f63682ea88fcdab716",
     "paper/main_draft.tex": "5aba177d6e83af4dfafbf36b70685a587e9d5233c5afca9456f47b37c46f14bc",
-    "paper/methodology_working_draft.pdf": "e8ac8ba1d0090f5fc7753f7cf348a76bce0253c16dfe46a503e75e1679c980ad",
+    "paper/methodology_working_draft.pdf": "e1057e89e5082cfe5e5aba29ca4f2f91f341eab979fa35b1699b975a46b36e51",
     "paper/archive/user_methods_original_20261123.tex": "1cb8652153b7e354fc4f7312d3680785737417b13457994208b628eac838745d",
     "paper/archive/materials_methods_revised_20261123.pdf": "e2f0e5a566a01c3d9f54198e1a3c89e04f37361f6b37c9c3c95e4293b5283fa0",
     "paper/archive/materials_methods_revised_main_20261123.tex": "92d59b90955c3eb0ac62d8fa7e6d08e32c53c528e8c517867242262b9d0afa97",
@@ -31,7 +31,7 @@
     "B4 pilot figures checked against user-transcribed reports/B_pilot_results_20261123/summary.csv",
     "Full B1-B4 table checked against user-transcribed summary.csv;20 repeat checks archived"
   ],
-  "revision": "Consolidated revised Methods and verified results into one current PDF on 2026-11-23",
+  "revision": "Clarified reduced cached Cholesky as the analysis solver; full cached solver retained as comparison reference (2026-11-23)",
   "supplied_input_archive": "paper/archive/user_methods_original_20261123.tex",
   "bibliography_entries": 12,
   "primary_document": "paper/methodology_working_draft.pdf"

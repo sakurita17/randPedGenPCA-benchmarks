@@ -112,81 +112,105 @@ triangular solves. Inbreeding and full-factor construction are recorded
 separately when the same saved factor is reused across analyses.
 
 \subsubsection{Genomic products and prepared marker blocks}
-The genomic relationship matrix is applied through genotype products, following
-standard genomic matrix formulations \citep{vanraden2008,aguilar2011} and
-indirect product methods \citep{colleau2017}. For
-$\mathbf Z_{ij}=\mathbf M_{ij}-2p_j$ and
-$k=2\sum_{j=1}^m p_j(1-p_j)$,
+This section describes how the program computes $\mathbf G\mathbf X$ for an
+input matrix $\mathbf X$. Here $\mathbf X$ is the input to the genomic
+relationship operator; it is not the genotype matrix. Let $\mathbf M$ contain
+genotypes (rows are genotyped animals and columns are markers), and define the
+centered genotype matrix by $Z_{ij}=M_{ij}-2p_j$. The genomic relationship
+matrix need not be constructed. Its action on $\mathbf X$ is computed as
 \begin{equation}
-\mathbf G\mathbf W=
-\frac{\mathbf Z(\mathbf Z^{\mathsf T}\mathbf W)}{k}
-+\epsilon\mathbf W.\label{eq:G-product}
+\boxed{\mathbf G\mathbf X=
+\frac{\mathbf Z(\mathbf Z^{\mathsf T}\mathbf X)}{k}
++\epsilon\mathbf X},\qquad
+k=2\sum_{j=1}^m p_j(1-p_j).
+\label{eq:G-product}
 \end{equation}
-The software accepts fixed, observed, or supplied allele frequencies. The
-current benchmarks used $p_j=0.5$, giving $\mathbf Z=\mathbf M-1$ and $k=m/2$,
-with ridge $\epsilon=0.01$. This marker centering is not centering of
-$\mathbf H$. With missing genotypes enabled, missing centered entries are
-set to zero while retaining the same global denominator. Large simulated
-inputs were complete; missingness was examined in software validation.
+The intermediate product $\mathbf Z^{\mathsf T}\mathbf X$ is temporary; the
+input remains $\mathbf X$ throughout. This indirect genomic matrix product
+follows standard genomic relationship formulations
+\citep{vanraden2008,aguilar2011,colleau2017}.
 
-For marker blocks $\mathbf Z_b$, Eq.~\eqref{eq:G-product} becomes
+In the benchmarks, $p_j=0.5$, so $Z_{ij}=M_{ij}-1$ and $k=m/2$; the ridge
+was $\epsilon=0.01$. This marker centering is separate from centering the
+hybrid relationship matrix $\mathbf H$. The software also accepts observed or
+supplied allele frequencies. When missing genotypes are enabled, missing
+centered values are set to zero while retaining the global denominator. The
+large simulated inputs were complete; missingness was examined in software
+validation.
+
+For memory control, the program divides the marker columns of $\mathbf Z$ into
+blocks $\mathbf Z_1,\ldots,\mathbf Z_B$. It then computes the same $\mathbf G\mathbf X$
+by summing each block's contribution:
 \begin{equation}
-\mathbf G\mathbf W=\frac1k\sum_b
-\mathbf Z_b(\mathbf Z_b^{\mathsf T}\mathbf W)+\epsilon\mathbf W.
+\boxed{\mathbf G\mathbf X=\frac1k\sum_{b=1}^{B}
+\mathbf Z_b(\mathbf Z_b^{\mathsf T}\mathbf X)
++\epsilon\mathbf X.}
 \end{equation}
-The updated block iterator honors the requested marker count for ordinary,
-sparse and supported file-backed matrices. Raw processing validates and
-centers blocks on each call. The optional \texttt{prepareGx()} representation
-instead validates and centers them once and shares the resulting blocks
-between Hutch++ and PCA. All prepared blocks remain in RAM, so this cache
-is distinct from an out-of-core or bounded-memory strategy. Every block uses
-the same frequencies and global denominator. Changing the genotypes,
-identifiers, marker set or centering requires rebuilding the preparation.
-Ridge regularization is applied per product.
+The raw genotype input $\mathbf M$ may be an ordinary in-memory numeric
+matrix, a sparse matrix, or a supported file-backed object (including
+\texttt{big.matrix} and \texttt{BEDMatrix}). The block iterator reads the
+requested marker columns from each supported input and returns a numeric block
+for centering and multiplication. Thus, support for file-backed input does not
+mean that the entire genotype matrix is converted to an ordinary dense matrix.
+When \texttt{prepareGx()} is used, however, the centered blocks are materialized
+and retained in memory as described below.
 
-For $r$ right-hand sides, the genomic products require order $gmr$ arithmetic.
-With block width $b$, genotype and inner-product temporaries are of order
-$gb+br$, alongside the $g\times r$ output. Prepared storage is of order $gm$.
-Blocking bounds temporaries; preparation reuse removes repeated validation
-and centering rather than the matrix multiplications.
+Each $\mathbf Z_b$ contains all genotyped animals but only a subset of markers.
+The program processes one block at a time and adds its contribution to the
+output. It therefore avoids storing the full $\mathbf G$ matrix.
 
-\subsubsection{Inverse genotyped-block products and cached sparse solves}
-Let $\mathbf P=\mathbf A^{-1}$ and partition it by non-genotyped and genotyped
-individuals. The inverse genotyped covariance product is
-\begin{equation}
-\mathcal R(\mathbf W)=(\mathbf A_{22})^{-1}\mathbf W
-=\mathbf P_{22}\mathbf W-\mathbf P_{21}\mathbf S,
-\qquad \mathbf P_{11}\mathbf S=\mathbf P_{12}\mathbf W.
-\label{eq:masuda}
-\end{equation}
-This indirect computation follows inverse-block strategies described by
-\citet{masuda2017} and \citet{stranden2017}. In code, \texttt{Ainv11} denotes
-$\mathbf P_{11}=(\mathbf A^{-1})_{11}$, not $\mathbf A_{11}$.
-We formed this sparse auxiliary block once and retained its factorization
-for all subsequent right-hand sides. The direct implementation requested
-\texttt{Matrix::Cholesky(perm=TRUE,LDL=TRUE,super=FALSE)}, using a simplicial
-CHOLMOD factorization \citep{chen2008}. Actual factor class and reuse metadata
-were checked; the study did not accept the implementation's LU fallback as
-a successful CHOLMOD run. No explicit inverse of the auxiliary block was formed.
+The optional \texttt{prepareGx()} step reads, validates and centers these marker
+blocks once, then stores the centered blocks in memory. Later calls to
+\texttt{getGx()} reuse them with each new input $\mathbf X$; the multiplication
+is still performed for every input. This avoids rereading and recentering the
+raw genotypes repeatedly. The raw-block path instead reads and centers blocks
+on each call. Prepared storage is proportional to $gm$ and remains in RAM;
+blocking limits temporary memory, while preparation reuse saves repeated data
+preparation. Changing genotypes, animal IDs, marker order or centering requires
+preparing the blocks again.
 
-For the reduced strategy, we recursively retained every nonzero row dependency
-of $\mathbf F$ needed by the genotyped set. If $R$ is this closure and $D$ its
-complement, reordering gives
-\begin{equation}
-\mathbf F=\begin{pmatrix}\mathbf F_R&\mathbf0\\
-\mathbf F_{DR}&\mathbf F_D\end{pmatrix}.
-\end{equation}
-The marginal retained covariance is
-$\mathbf A_{RR}=\mathbf F_R^{-1}\mathbf F_R^{-\mathsf T}$, so the smaller
-precision $\mathbf F_R^{\mathsf T}\mathbf F_R$ preserves
-$\mathbf A_{22}$. We therefore evaluated Eq.~\eqref{eq:masuda} with
-$\mathbf F[R,R]$ and reused its smaller auxiliary factor. This is a
-factor-based marginalization, not arbitrary deletion from the full precision.
-Correlated-founder factor dependencies are included where present. The
-original factor entries and inbreeding information are preserved. Full
-pedigree products and all $n$ output rows remain in the outer oracle.
-These algebraic identities and sparse-factor strategies have prior literature;
-no novelty of the Schur-complement identity is claimed.
+\subsubsection{Masuda solve: reduced system and reused Cholesky factor}
+The hybrid product needs repeated calculations of
+$(\mathbf A_{22})^{-1}\mathbf X_g$, where $\mathbf X_g$ contains the rows of
+an input matrix for genotyped animals. Here $\mathbf A_{22}$ is the pedigree
+relationship matrix among genotyped animals. It can be dense, so the program
+does not construct it or calculate its inverse directly. Instead, it uses the
+sparse inverse pedigree information, following Masuda et al. (2017) and
+Strandén et al. (2017).
+
+The code calls the sparse inverse relationship factor \texttt{Li}. It is
+prepared from the pedigree and is used throughout the outer PCA to calculate
+pedigree products for all animals. The Masuda calculation also needs an
+auxiliary sparse system formed from the non-genotyped animals. We factor this
+system once with CHOLMOD and reuse that factor whenever a new right-hand side
+is processed. Cholesky here refers to this auxiliary system, not to a dense
+factorization of $\mathbf A_{22}$.
+
+The reduced strategy makes the auxiliary system smaller. Starting from the
+genotyped animals, the program follows the nonzero dependencies in \texttt{Li}
+and retains every animal needed to preserve the required $\mathbf A_{22}$
+products. It then factorizes this retained system once and reuses the factor.
+This reduction changes only the auxiliary Masuda solve:
+\texttt{Li} still represents the full pedigree, pedigree products still include
+all animals, and the PCA still returns rows for all $n$ animals.
+
+Thus, \texttt{reduced + cached Cholesky} means: (1) use \texttt{Li} to identify
+the exact pedigree dependencies needed by the genotyped block; (2) build and
+factor the smaller sparse auxiliary system once; and (3) reuse that factor for
+subsequent Masuda products. No explicit inverse of the auxiliary system is
+formed. The implementation checks the factor class and reuse count; runs that
+fall back to LU are not counted as successful CHOLMOD runs
+\citep{chen2008}. This factor reuse and dependency reduction follow established
+sparse inverse-block strategies; we do not claim the underlying identities as
+new.
+
+We used \texttt{reduced + cached Cholesky} as the analysis method for the
+million-animal B experiments because it preserves the required genotyped
+relationship products while reducing the auxiliary system. The full cached
+solver remains useful as a reference for method comparisons. In the B4 pilot,
+both reference and prepared-genotype runs used the reduced solver, so that
+comparison isolates genotype handling. The subsequent B1--B4 series used
+prepared genotype blocks and the same reduced solver throughout.
 
 \subsubsection{Assembly of the hybrid product}
 The oracle starts from the full pedigree product, applies the inverse
