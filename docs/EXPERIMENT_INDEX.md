@@ -1,8 +1,14 @@
 # Experiment index and traceability
 
-Updated: **20 November 2026 (Europe/London)**. This is the main navigation file.
+Updated: **23 November 2026 (Europe/London)**. This is the main navigation file.
 Remote status means the last output pasted by Jaime, not live monitoring.
 
+
+## OPT003 Eddie completed: matched A1 improvement (23 November)
+
+User pasted PASSED+summary+12checks from job62620969, exit0,node1i25,November21 12:32:33–15:03:03,wall2h30m30s,RSS19.565GiB. All18workers/12pairs passed. Saved transcription/provenance in reports/OPT003_eddie_results_20261123/. n20k/g10k/m50k,seed123,3freshprocessreps percell. Cached-full reference575.163s/19.14GiB,blocked518.796s/3.72GiB,prepared91.158s/8.36GiB. Reduced reference572.154s/15.39GiB,blocked525.277s/3.73GiB,prepared90.683s/8.37GiB. Prepared totals include55–56s genotype preparation; ~6.31x speedup (~84.15%less time) versus each reference. Cache RAM exceeds rawblocking but is below reference. Gx fixed7vectorprobe reduced62.23->2.502s; not cumulative PCA function time. Max pairerror2.529e-14(subspace),scores4.266e-15; IDs/RNG/solverclass/dimensions match. Prepared solverdifference0.475s is small relativeIQR; no strong additional reduction-speed claim atn20k.
+
+Raw per-worker measurements/session files and shared_setup.csv not yet collected locally; transcription is not a raw export. Li excluded from algorithm totals and recorded separately. Current prepared speedup is NOT an inbreeding optimization. Next recommended confirmation:n1m,reducedonly,matchedgenomicvariants,savedfullLi; avoid expensive fullCholesky. No new job submitted. Meeting PDFs still predate OPT003 and need updating before presentation. Earlier NOT SUBMITTED/deployed statements below are historical and superseded by this completion.
 
 ## Ready OPT003 Eddie analyses: bundle08 (21 November)
 
