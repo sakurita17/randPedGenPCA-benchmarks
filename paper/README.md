@@ -93,8 +93,9 @@ CSVs/session metadata before upgrading a user-transcribed result to archived raw
 evidence. Update results_verified.tex only when the required output/markers are
 available. Do not overwrite earlier algorithms or reinterpret old timing columns.
 
-Current B status:pilot62638433 submitted23November11:43:39,last observed queued.
-No B result or full B1-B4 submission is available yet. The completed OPT003 result
+Current B status:pilot62638433 passed numerical/memory gates on23November.
+Single-run reference/prepared totals620.266/134.197s;full B1-B4 not yet submitted.
+Transcribed evidence:reports/B_pilot_results_20261123/. The completed OPT003 result
 is the n20k/g10k/m50k matched comparison, not the new million-animal B pilot.
 
 ## Rebuild the readable draft

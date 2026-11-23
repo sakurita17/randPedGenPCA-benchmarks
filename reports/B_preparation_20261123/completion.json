@@ -12,7 +12,8 @@
   "max_vmem_G": 21.102,
   "max_rss_G": 20.564,
   "exit_status": 0,
-  "scientific_validation": "Await study/pilot/PASSED,summary.csv,checks.csv",
+  "scientific_validation": "PASSED marker,summary,checks and preparation timings supplied;one run per variant",
   "full_phase_submitted": false,
-  "timing_note": "Whole-job scheduler time;not a per-method PCA runtime or speedup"
+  "timing_note": "Whole-job scheduler time;not a per-method PCA runtime or speedup",
+  "results_record": "reports/B_pilot_results_20261123"
 }

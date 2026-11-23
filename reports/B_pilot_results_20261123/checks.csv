@@ -1,0 +1,2 @@
+solver_structure_equal,factor_class_equal,Gx_error,Hx_error,trace_error,eigenvalue_error,score_error,variance_error,subspace_error,score_scaling_error,row_ids_equal,rng_equal
+TRUE,TRUE,4.34136793957698e-16,2.49005228677271e-16,0,2.71764956608429e-16,4.18554270032684e-16,1.84055582074845e-16,2.77594456002378e-14,0,TRUE,TRUE

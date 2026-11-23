@@ -5,6 +5,20 @@ This is a recovery document for a future assistant/session. Remote job states
 below are the **last outputs pasted by Jaime**, not a live connection to Eddie.
 
 
+## B4 pilot scientifically passed (23 November)
+
+User supplied PASSED, summary, checks and preparation times for job62638433.
+Evidence: reports/B_pilot_results_20261123/ (transcriptions, not original downloads).
+Both variants reduced+CHOLMOD: reference620.266s, prepared134.197s (4.622x),
+including genotype preparation56.321s; one run per variant, not medians.
+PeakRSS21059.391/11352.336MiB; retained18208/internal8208, one dCHMsimpl factor.
+Gx/Hx errors4.341e-16/2.490e-16; subspace2.776e-14; IDs/RNG equal.
+Full Li preparation7159.086s, separate and saved for reuse.
+Next authorized manual command from09 root: bash validation/eddie_B/submit.sh full.
+B1-B4 g500/2000/5000/10000, five same-seed prepared/reduced runs each.
+Higher genotyped counts are not included. No full-phase job ID yet.
+This supersedes pending/queued entries below.
+
 ## B pilot scheduler completion received (23 November 14:00)
 
 Job62638433 completed with exit0 on node1i25, wallclock02:16:15,

@@ -1,0 +1,6 @@
+stage,sec
+load_saved_million_pedigree,0.0820000000000007
+build_full_Li_including_inbreeding_once,7159.086
+save_full_Li,0.386000000000422
+load_saved_genotypes,4.05299999999988
+save_nested_genotype_inputs,17.3290000000006
