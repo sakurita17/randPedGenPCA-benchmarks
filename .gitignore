@@ -1,4 +1,10 @@
 .DS_Store
 .Rhistory
+.RData
 __pycache__/
 *.py[cod]
+
+# Regenerated high-volume inputs and replicate-level objects stay out of Git.
+/results/*/scenario_inputs/
+/results/*/run_results/
+/results/*/software_provenance/

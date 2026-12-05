@@ -1,0 +1,8 @@
+A/B/C analysis generated from the 100 completed independent runs.
+The common baseline is reused for series comparisons but counted once in total-run counts.
+Core time is the recorded end-to-end stage sum through PCA; diagnostics and result saving are reported separately.
+getGx/getHx durations are diagnostic calls with eight right-hand sides, not isolated algorithmic constants.
+BEDMatrix opening time is separate from genotype access during Hutch++/PCA; physical disk reads were not inferred from zeros.
+Empirical log-log slopes describe the tested sizes and are not proofs of asymptotic Big-O complexity.
+PCA display uses replicate 1 and a population-stratified sample; raw scores for every replicate remain in runs/*/rep*/pca_result.rds.
+Theoretical storage estimates are distinct from measured process peak RSS.

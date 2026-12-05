@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='648.00pt' height='432.00pt' viewBox='0 0 648.00 432.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw2NDguMDB8MC4wMHw0MzIuMDA='>
+    <rect x='0.00' y='0.00' width='648.00' height='432.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw2NDguMDB8MC4wMHw0MzIuMDA=)'>
+<rect x='0.00' y='0.000000000000057' width='648.00' height='432.00' style='stroke-width: 1.07; stroke: none; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNDIuOTF8NjQyLjUyfDIzLjE4fDM2MS4zMQ=='>
+    <rect x='42.91' y='23.18' width='599.61' height='338.13' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDIuOTF8NjQyLjUyfDIzLjE4fDM2MS4zMQ==)'>
+<polyline points='42.91,280.79 642.52,280.79 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='42.91,185.57 642.52,185.57 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='42.91,81.22 642.52,81.22 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='169.77,361.31 169.77,23.18 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='459.91,361.31 459.91,23.18 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='594.82,361.31 594.82,23.18 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<circle cx='535.65' cy='272.70' r='3.02' style='stroke-width: 0.71; stroke: #0072B2; fill: #0072B2;' />
+<circle cx='202.49' cy='332.17' r='3.02' style='stroke-width: 0.71; stroke: #0072B2; fill: #0072B2;' />
+<circle cx='385.32' cy='303.11' r='3.02' style='stroke-width: 0.71; stroke: #0072B2; fill: #0072B2;' />
+<circle cx='354.38' cy='151.47' r='3.02' style='stroke-width: 0.71; stroke: #D55E00; fill: #D55E00;' />
+<circle cx='177.54' cy='277.90' r='3.02' style='stroke-width: 0.71; stroke: #D55E00; fill: #D55E00;' />
+<circle cx='239.22' cy='215.92' r='3.02' style='stroke-width: 0.71; stroke: #D55E00; fill: #D55E00;' />
+<circle cx='468.23' cy='107.74' r='3.02' style='stroke-width: 0.71; stroke: #009E73; fill: #009E73;' />
+<circle cx='615.27' cy='46.53' r='3.02' style='stroke-width: 0.71; stroke: #009E73; fill: #009E73;' />
+<circle cx='336.07' cy='167.40' r='3.02' style='stroke-width: 0.71; stroke: #009E73; fill: #009E73;' />
+<circle cx='70.16' cy='345.94' r='3.02' style='stroke-width: 0.71; stroke: #555555; fill: #555555;' />
+<text x='535.65' y='268.65' text-anchor='middle' style='font-size: 11.00px;fill: #0072B2; font-family: "Arial";' textLength='151.25px' lengthAdjust='spacingAndGlyphs'>A_n1000000_g10000_m50000</text>
+<text x='202.49' y='328.12' text-anchor='middle' style='font-size: 11.00px;fill: #0072B2; font-family: "Arial";' textLength='145.12px' lengthAdjust='spacingAndGlyphs'>A_n200000_g10000_m50000</text>
+<text x='385.32' y='299.06' text-anchor='middle' style='font-size: 11.00px;fill: #0072B2; font-family: "Arial";' textLength='145.12px' lengthAdjust='spacingAndGlyphs'>A_n500000_g10000_m50000</text>
+<text x='354.38' y='147.43' text-anchor='middle' style='font-size: 11.00px;fill: #D55E00; font-family: "Arial";' textLength='151.25px' lengthAdjust='spacingAndGlyphs'>B_n100000_g100000_m50000</text>
+<text x='177.54' y='273.86' text-anchor='middle' style='font-size: 11.00px;fill: #D55E00; font-family: "Arial";' textLength='145.12px' lengthAdjust='spacingAndGlyphs'>B_n100000_g25000_m50000</text>
+<text x='239.22' y='211.88' text-anchor='middle' style='font-size: 11.00px;fill: #D55E00; font-family: "Arial";' textLength='145.12px' lengthAdjust='spacingAndGlyphs'>B_n100000_g50000_m50000</text>
+<text x='468.23' y='103.70' text-anchor='middle' style='font-size: 11.00px;fill: #009E73; font-family: "Arial";' textLength='157.97px' lengthAdjust='spacingAndGlyphs'>C_n100000_g10000_m1000000</text>
+<text x='615.27' y='42.49' text-anchor='middle' style='font-size: 11.00px;fill: #009E73; font-family: "Arial";' textLength='157.97px' lengthAdjust='spacingAndGlyphs'>C_n100000_g10000_m2000000</text>
+<text x='336.07' y='163.36' text-anchor='middle' style='font-size: 11.00px;fill: #009E73; font-family: "Arial";' textLength='151.84px' lengthAdjust='spacingAndGlyphs'>C_n100000_g10000_m500000</text>
+<text x='70.16' y='341.89' text-anchor='middle' style='font-size: 11.00px;fill: #555555; font-family: "Arial";' textLength='178.78px' lengthAdjust='spacingAndGlyphs'>baseline_n100000_g10000_m50000</text>
+</g>
+<g clip-path='url(#cpMC4wMHw2NDguMDB8MC4wMHw0MzIuMDA=)'>
+<text x='37.98' y='283.94' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.67px' lengthAdjust='spacingAndGlyphs'>100</text>
+<text x='37.98' y='188.72' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.67px' lengthAdjust='spacingAndGlyphs'>300</text>
+<text x='37.98' y='84.37' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='19.56px' lengthAdjust='spacingAndGlyphs'>1000</text>
+<text x='169.77' y='372.54' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='4.89px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='459.91' y='372.54' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='4.89px' lengthAdjust='spacingAndGlyphs'>3</text>
+<text x='594.82' y='372.54' text-anchor='middle' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='4.89px' lengthAdjust='spacingAndGlyphs'>5</text>
+<text x='342.71' y='385.00' text-anchor='middle' style='font-size: 11.00px; font-family: "Arial";' textLength='117.44px' lengthAdjust='spacingAndGlyphs'>Median peak RSS (GiB)</text>
+<text transform='translate(13.36,192.24) rotate(-90)' text-anchor='middle' style='font-size: 11.00px; font-family: "Arial";' textLength='116.19px' lengthAdjust='spacingAndGlyphs'>Median core runtime (s)</text>
+<text x='244.71' y='416.34' style='font-size: 11.00px; font-family: "Arial";' textLength='31.19px' lengthAdjust='spacingAndGlyphs'>Series</text>
+<circle cx='290.02' cy='412.40' r='3.02' style='stroke-width: 0.71; stroke: #0072B2; fill: #0072B2;' />
+<text x='290.02' y='416.34' text-anchor='middle' style='font-size: 11.00px;fill: #0072B2; font-family: "Arial";' textLength='6.12px' lengthAdjust='spacingAndGlyphs'>a</text>
+<circle cx='324.13' cy='412.40' r='3.02' style='stroke-width: 0.71; stroke: #D55E00; fill: #D55E00;' />
+<text x='324.13' y='416.34' text-anchor='middle' style='font-size: 11.00px;fill: #D55E00; font-family: "Arial";' textLength='6.12px' lengthAdjust='spacingAndGlyphs'>a</text>
+<circle cx='358.25' cy='412.40' r='3.02' style='stroke-width: 0.71; stroke: #555555; fill: #555555;' />
+<text x='358.25' y='416.34' text-anchor='middle' style='font-size: 11.00px;fill: #555555; font-family: "Arial";' textLength='6.12px' lengthAdjust='spacingAndGlyphs'>a</text>
+<circle cx='420.24' cy='412.40' r='3.02' style='stroke-width: 0.71; stroke: #009E73; fill: #009E73;' />
+<text x='420.24' y='416.34' text-anchor='middle' style='font-size: 11.00px;fill: #009E73; font-family: "Arial";' textLength='6.12px' lengthAdjust='spacingAndGlyphs'>a</text>
+<text x='304.14' y='415.55' style='font-size: 8.80px; font-family: "Arial";' textLength='5.88px' lengthAdjust='spacingAndGlyphs'>A</text>
+<text x='338.25' y='415.55' style='font-size: 8.80px; font-family: "Arial";' textLength='5.88px' lengthAdjust='spacingAndGlyphs'>B</text>
+<text x='372.37' y='415.55' style='font-size: 8.80px; font-family: "Arial";' textLength='33.75px' lengthAdjust='spacingAndGlyphs'>Baseline</text>
+<text x='434.36' y='415.55' style='font-size: 8.80px; font-family: "Arial";' textLength='6.36px' lengthAdjust='spacingAndGlyphs'>C</text>
+<text x='42.91' y='14.93' style='font-size: 13.20px; font-family: "Arial";' textLength='153.58px' lengthAdjust='spacingAndGlyphs'>Runtime-memory trade-off</text>
+</g>
+</g>
+</svg>
