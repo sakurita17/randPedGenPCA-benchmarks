@@ -1,5 +1,5 @@
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 3L) stop("Step 5. Usage: R/05_run_abc_benchmark.R SCENARIO_DIR OUTPUT_DIR REP")
+if (length(args) != 3L) stop("Step 6. Usage: R/06_run_abc_benchmark.R SCENARIO_DIR OUTPUT_DIR REP")
 scenario_dir <- normalizePath(args[[1L]], mustWork = TRUE)
 out <- args[[2L]]
 replicate_id <- as.integer(args[[3L]])

@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 
-# Step 8: Generate detailed scalability, storage and PCA reports from the completed benchmark.
-# Usage: Rscript R/08_generate_abc_detailed_report.R EXPORT_DIR [OUTPUT_DIR]
+# Step 9: Generate detailed scalability, storage and PCA reports from the completed benchmark.
+# Usage: Rscript R/09_generate_abc_detailed_report.R EXPORT_DIR [OUTPUT_DIR]
 
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) %in% c(1L, 2L)) {
@@ -13,7 +13,7 @@ if (length(args) %in% c(1L, 2L)) {
   input <- normalizePath(getwd(), mustWork = TRUE)
   output <- input
 } else {
-  stop("Use Rscript R/08_generate_abc_detailed_report.R EXPORT_DIR [OUTPUT_DIR], or source it in RStudio from the bundle directory.")
+  stop("Use Rscript R/09_generate_abc_detailed_report.R EXPORT_DIR [OUTPUT_DIR], or source it in RStudio from the bundle directory.")
 }
 dir.create(file.path(output, "tables"), recursive = TRUE, showWarnings = FALSE)
 dir.create(file.path(output, "figures"), recursive = TRUE, showWarnings = FALSE)

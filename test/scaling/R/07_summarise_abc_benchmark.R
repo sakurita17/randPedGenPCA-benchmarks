@@ -1,4 +1,4 @@
-# Step 6: Put all benchmark runs together and summarise them by scenario.
+# Step 7: Put all benchmark runs together and summarise them by scenario.
 #
 # How to use it in RStudio:
 #   1. Session > Set Working Directory > choose the folder test/scaling

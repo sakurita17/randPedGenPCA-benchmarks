@@ -1,4 +1,4 @@
-# Step 7: Generate compact summary tables and plots from the completed benchmark.
+# Step 8: Generate compact summary tables and plots from the completed benchmark.
 #
 # How to use it in RStudio:
 #   1. Session > Set Working Directory > choose the folder test/scaling

@@ -1,5 +1,5 @@
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 3L) stop("Step 4. Usage: R/04_prepare_abc_scenarios.R CATTLE_DATA_ROOT EXISTING_INPUT_ROOT OUTPUT_ROOT")
+if (length(args) != 3L) stop("Step 5. Usage: R/05_prepare_abc_scenarios.R CATTLE_DATA_ROOT EXISTING_INPUT_ROOT OUTPUT_ROOT")
 data_root <- normalizePath(args[[1L]], mustWork = TRUE)
 existing_root <- normalizePath(args[[2L]], mustWork = TRUE)
 out_root <- args[[3L]]
