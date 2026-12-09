@@ -32,9 +32,9 @@ variance of 1 instead of Gamma.
 ## Software
 
 ```r
-remotes::install_github("sakurita17/pedigreeTools", ref = "optimization/opt002-masuda-solvers")
-remotes::install_github("sakurita17/RandPedGenPCA", subdir = "KinPCA", ref = "rename/kinpca")
-remotes::install_github("sakurita17/RandPedGenPCA", subdir = "randPedPCA", ref = "rename/kinpca")
+remotes::install_github("sakurita17/pedigreeTools", ref = "v0.3.0.9002")
+remotes::install_github("sakurita17/RandPedGenPCA", subdir = "KinPCA", ref = "KinPCA-0.0.0.9008")
+remotes::install_github("sakurita17/RandPedGenPCA", subdir = "randPedPCA", ref = "KinPCA-0.0.0.9008")
 install.packages(c("Matrix", "RSpectra", "spam"))
 ```
 

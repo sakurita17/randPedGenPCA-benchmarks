@@ -37,8 +37,8 @@ eigenvalues and scores to the frozen sources. Install either:
 
 ```r
 # Current packages
-remotes::install_github("sakurita17/pedigreeTools", ref = "optimization/opt002-masuda-solvers")
-remotes::install_github("sakurita17/RandPedGenPCA", subdir = "KinPCA", ref = "rename/kinpca")
+remotes::install_github("sakurita17/pedigreeTools", ref = "v0.3.0.9002")
+remotes::install_github("sakurita17/RandPedGenPCA", subdir = "KinPCA", ref = "KinPCA-0.0.0.9008")
 remotes::install_version("BEDMatrix", version = "2.0.4")
 ```
 
