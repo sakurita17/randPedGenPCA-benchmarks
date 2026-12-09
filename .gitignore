@@ -6,7 +6,6 @@ __pycache__/
 
 # Local archives, cluster-only files and regenerated run data stay out of Git.
 /archive/
-/Eddie/
 /validation/
 /tests/
 /reports/
@@ -21,9 +20,6 @@ __pycache__/
 
 # Manuscript: separate Git repository synced with Overleaf
 /jortiz_randpedgenpca_overleaf/
-
-# Large local input for the small examples (regenerated, ~22 MB)
-/test/small/data/*.rds
 
 # Working notes and design docs stay local
 /docs/

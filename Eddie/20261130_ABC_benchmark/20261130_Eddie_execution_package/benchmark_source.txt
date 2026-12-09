@@ -1,0 +1,4 @@
+A/B/C full-analysis benchmark bundle source ID: 20261130_abc_full_analysis_9712d3ffb6
+Frozen pedigreeTools and randPedGenPCA source snapshot: eddie_cattle_getgx_20261129_final3
+See package_source_manifest.txt for package HEADs and worktree state.
+The benchmark driver captures the exact package and BLAS versions in each run's session_info.txt.

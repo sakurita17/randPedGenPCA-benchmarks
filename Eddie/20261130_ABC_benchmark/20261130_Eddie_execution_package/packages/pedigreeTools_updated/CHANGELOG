@@ -1,0 +1,40 @@
+version 0.2.0.9003 (2026-11-05)
+OPT-002: use integer-indexed adjacency and a preallocated ancestor queue.
+Retained IDs are identical to 0.2.0.9002 on both saved 20000-animal inputs.
+Only traversal data structures change; solver mathematics is unchanged.
+
+version 0.2.0.9002 (2026-11-05)
+OPT-002: compare cached Cholesky, matrix-free Jacobi-PCG and exact dependency
+closure of the pedigree inverse factor followed by a reduced cached solve.
+Record PCG true residuals/iterations and reject non-convergence without fallback.
+Add plain solver diagnostics. Correct the oraculumLi A-product comment; its
+numerical implementation is unchanged. No explicit inverse is formed.
+
+version 0.2.0.9001 (2026-11-05)
+OPT-001: prepare and reuse the non-genotyped A-inverse block factorization.
+Add prepareMasuda() and an optional bound cache argument to getHx().
+Keep the Schur-complement mathematics and dense block right-hand sides.
+Reject a cache reused with different Li values or genotyped IDs/order.
+
+version 0.1 (2018-11-14)
+Initial version of the software
+
+version 0.2 (2019-03-06)
+Bug fixes, 
+The rchk tool (https://github.com/kalibera/rchk) detected 
+a memory protection bug in the file pedigree.c (line 46) that 
+was fixed in this version. Only three lines of code were modified:
+
+before:
+
+setAttrib(ans, install("F"), allocVector(REALSXP, n));
+
+now has ben replaced with:
+
+SEXP tmp2 = PROTECT(allocVector(REALSXP, n));
+setAttrib(ans, install("F"), tmp2);
+
+and a call to the UNPROTECT() macro was added at the end of the function:
+
+UNPROTECT(1);
+return ans;

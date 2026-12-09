@@ -1,0 +1,30 @@
+bundle_tag: 20261129_final3
+bundle_source_id: 20261129_final3_9712d3ffb6
+reference_commit: 3f1fbc45cb3413ba4f446e17846c6962eaeed40e
+pedigreeTools_HEAD: 3f1fbc45cb3413ba4f446e17846c6962eaeed40e
+pedigreeTools_worktree_status:
+ M DESCRIPTION
+ M R/genomic.R
+ M R/prepared-genotypes.R
+ M R/utils.R
+ M man/getGx.Rd
+ M man/getHx.Rd
+ M man/prepareGx.Rd
+ M src/init.c
+ M tests/testthat/test-genomic.R
+ M tests/testthat/test-masuda-cache.R
+ M tests/testthat/test-prepared-genotypes.R
+?? R/genomic-blocks.R
+?? R/getGx-reference.R
+?? src/genomic_blocks.c
+randPedGenPCA_HEAD: 44af2a2718fd2517f19eed13c8d7c7ad0edcce7a
+randPedGenPCA_worktree_status:
+ M .DS_Store
+ M R/.DS_Store
+ D data/.DS_Store
+ D test/.DS_Store
+ D vignettes/.DS_Store
+?? plots/.DS_Store
+Current package sources include the complete working trees at bundle creation.
+The reference package is archived from the declared commit.
+No population data are included. No Eddie jobs are submitted by this builder.
