@@ -1,3 +1,0 @@
-n,genotyped,markers,method,runs,median_pca_sec,pca_iqr_sec,median_preparation_sec,median_peak_rss_mib,retained_n,internal_dimension
-1000,100,80,reduced,5,0.047,0,0.005,282.6875,181,81
-600,100,80,reduced,5,0.0390000000000001,0.000999999999999897,0.004,272.359375,181,81

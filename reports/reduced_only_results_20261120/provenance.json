@@ -1,8 +1,0 @@
-{
-  "date": "2026-11-20",
-  "source": "Jaime pasted the four Eddie summary.csv tables and four SUMMARY_PASSED paths; these are transcribed values, not a download or local rerun.",
-  "remote_root": "~/HighlanderLab/jortiz/pca-benchmark/05_A_reduced_only_20261119",
-  "all_four_summary_passed_reported": true,
-  "raw_measurements_fits_logs_downloaded": false,
-  "populations": "Nested non-genotyped descendant expansion; identical original 10000 genotyped animals and 50000 markers; depth increases with n."
-}

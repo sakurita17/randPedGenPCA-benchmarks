@@ -1,0 +1,42 @@
+PCA figure with Gamma estimated by getGammaL() from 375 genotyped animals.
+Gamma, one metafounder = 1.2251005
+Gamma, two metafounders (11, 12, 22) = 1.25822992, 0.76358374, 1.29380476
+pedigreeTools = 0.2.0.9006
+randPedGenPCA = 0.0.0.9004
+PCA signs are aligned to the scores of the old figure.
+All new pedigree and genomic calculations use pedigreeTools and randPedGenPCA.
+Sampling seed = 123; hybrid PCA seed = 42; rho = 5; q = 10; l = 50.
+SHA-256 figure = c34e4a9863fe11345c49721058cd8888e1e57f08911b15f81d247c8a95021f81
+SHA-256 package files = aef6eebb350cfc82887735673408740c4d9c78f4bfc16936cf309d5e359cea19 pedigreeTools.rdb
+b00352c11f7043d9f6b8f5a3b56155df1ab727322cc09f3ac487bbfc1acdf130 pedigreeTools.so
+7c52df867121c5f491e1d54b64d2afc3b28544f1cb74256385bc0623f355fe69 randPedGenPCA.rdb
+0f7c26e1c9c80181887541595ccbf273a8e81505e264cda8f9b17434e2ff13bb randPedPCA.rdb
+95a067102adeef40b6875b45dc86f1aaeb4cafc418a43115c981e38a3a69689c RSpectra.rdb
+cf830d59c6ea5d39bb884db353bf51f670fa15724ec37e46c3d7b58c22160343 RSpectra.so
+698b13d75517b68ac2157b9329a1e38646848a28592d400def40218751b14d0c Matrix.rdb
+e4d659c21b7387735535cbd3f0c34c79c65d7d9738e83650ca8cfb07dc10d0a0 Matrix.so
+
+R version 4.4.2 (2024-10-31)
+Platform: aarch64-apple-darwin20
+Running under: macOS 26.7.3
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: Europe/London
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] randPedGenPCA_0.0.0.9004 randPedPCA_1.1.3         RSpectra_0.16-2         
+[4] pedigreeTools_0.2.0.9006 spam_2.11-1              Matrix_1.7-1            
+
+loaded via a namespace (and not attached):
+[1] MASS_7.3-61    compiler_4.4.2 tools_4.4.2    dotCall64_1.2  Rcpp_1.1.1    
+[6] grid_4.4.2     digest_0.6.37  lattice_0.22-6

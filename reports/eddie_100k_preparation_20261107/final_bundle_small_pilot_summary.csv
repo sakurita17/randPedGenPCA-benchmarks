@@ -1,5 +1,0 @@
-"n","genotyped","pedigree_percent","method","runs","median_pca_sec","median_peak_rss_mib","retained_n","internal_dimension","factor_class","speedup_vs_cached_full"
-400,2,0.5,"cholesky",1,0.192,278.21875,400,398,"dCHMsimpl",1
-400,2,0.5,"reduced",1,0.193,272.6875,176,174,"dCHMsimpl",0.994818652849741
-400,240,60,"cholesky",1,0.194,278.90625,400,160,"dCHMsimpl",1
-400,240,60,"reduced",1,0.198,292.890625,377,137,"dCHMsimpl",0.97979797979798

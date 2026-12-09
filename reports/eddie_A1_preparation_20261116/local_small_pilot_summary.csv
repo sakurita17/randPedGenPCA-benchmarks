@@ -1,3 +1,0 @@
-"n","genotyped","markers","method","runs","median_pca_sec","pca_q25_sec","pca_q75_sec","pca_iqr_sec","median_preparation_sec","median_peak_rss_mib","peak_rss_iqr_mib","retained_n","internal_dimension","factor_class","speedup_vs_cached_full"
-200,100,80,"cholesky",1,0.032,0.032,0.032,0,0.002,269.90625,0,200,100,"dCHMsimpl",1
-200,100,80,"reduced",1,0.035,0.035,0.035,0,0.004,280.078125,0,181,81,"dCHMsimpl",0.914285714285714

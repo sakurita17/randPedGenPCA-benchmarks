@@ -1,5 +1,0 @@
-"variant","solver","centredH","preparation_sec","trace_sec","pca_sec","total_sec","peak_rss_mib"
-"existing","cholesky",FALSE,0.004,0.787,1.173,2.005,547.828125
-"prepared","cholesky",FALSE,0.125,0.455,0.62,1.202,384.5625
-"existing","reduced",FALSE,0.00800000000000001,0.776,1.171,1.952,549.71875
-"prepared","reduced",FALSE,0.131,0.466,0.622,1.212,389.890625

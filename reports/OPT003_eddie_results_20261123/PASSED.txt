@@ -1,1 +1,0 @@
-18 workers and 12 paired comparisons passed; results may be interpreted.

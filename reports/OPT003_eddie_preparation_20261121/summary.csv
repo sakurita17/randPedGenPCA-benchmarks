@@ -1,7 +1,0 @@
-"variant","solver","genotype_preparation_sec","solver_preparation_sec","trace_sec","pca_sec","Gx_probe_sec","Hx_probe_sec","total_sec","peak_rss_mib","total_iqr_sec","peak_rss_iqr_mib","runs","speedup_vs_reference"
-"blocked","cholesky",0,0.003,0.016,0.017,0,0.005,0.036,275.484375,0,4.59375,3,1.02777777777778
-"blocked","reduced",0,0.005,0.016,0.017,0.001,0.002,0.038,284.796875,5e-04,6.1171875,3,1
-"prepared","cholesky",0.001,0.003,0.015,0.014,0.001,0.001,0.033,265.5625,5e-04,3.546875,3,1.12121212121212
-"prepared","reduced",0.001,0.005,0.013,0.014,0,0.002,0.034,268.203125,0.001,4.28125,3,1.11764705882353
-"reference","cholesky",0,0.003,0.016,0.017,0.001,0.005,0.037,276.703125,5e-04,3.6484375,3,1
-"reference","reduced",0,0.005,0.016,0.017,0.001,0.002,0.038,286.859375,5e-04,4.7734375,3,1

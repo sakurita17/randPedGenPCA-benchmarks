@@ -1,8 +1,0 @@
-{
-  "physical_ram_bytes": 25769803776,
-  "physical_ram_gib": 24,
-  "scope": "Mac used in these measurements; available memory varies",
-  "thread_count": 1,
-  "pedigreeTools_version": "0.2.0.9003",
-  "randPedGenPCA_version": "0.0.0.9002"
-}

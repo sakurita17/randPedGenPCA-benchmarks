@@ -1,2 +1,0 @@
-"method","status","error","warnings","n","n_genotyped","markers","centredH","rho","q","l","trace_vectors","seed","pcg_tolerance","pcg_maxiter","preconditioner","pca_elapsed_sec","preparation_sec","retained_n","system_dimension","factorization_count","factor_mib","max_pcg_iterations","max_true_relative_residual","all_rhs_converged","input_md5","pedigreeTools_version"
-"pcg","ok","","",20000,500,1000,FALSE,5,4,20,50,123,1e-10,1000,"jacobi",20.738,0.00700000000000001,20000,19500,0,0,121,9.99501056834372e-11,TRUE,"295dc5f8ff461efd6493480c04650505","0.2.0.9002"

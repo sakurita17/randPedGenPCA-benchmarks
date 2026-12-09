@@ -1,5 +1,0 @@
-"n","n_genotyped","markers","centredH","rho","q","l","trace_vectors","seed","input_md5","pedigreeTools_version","pedigreeTools_library","pca_elapsed_sec","version","replicate","process_wall_sec","peak_process_rss_mib"
-1200,200,100,TRUE,5,4,20,50,123,"8735b702eb9722e3da0a0ac2869a19f3","0.2","/private/var/folders/yh/0bk27b457hb862b_2wsrctcr0000gr/T/RtmpUHqueV/OPT001_ad0821b68f40/reference/library/pedigreeTools",0.089,"reference",1,0.818,295.234375
-1200,200,100,TRUE,5,4,20,50,123,"8735b702eb9722e3da0a0ac2869a19f3","0.2.0.9001","/private/var/folders/yh/0bk27b457hb862b_2wsrctcr0000gr/T/RtmpUHqueV/OPT001_ad0821b68f40/candidate/library/pedigreeTools",0.064,"candidate",1,0.781,300.5625
-1200,200,100,TRUE,5,4,20,50,123,"8735b702eb9722e3da0a0ac2869a19f3","0.2.0.9001","/private/var/folders/yh/0bk27b457hb862b_2wsrctcr0000gr/T/RtmpUHqueV/OPT001_ad0821b68f40/candidate/library/pedigreeTools",0.066,"candidate",2,0.798,306.140625
-1200,200,100,TRUE,5,4,20,50,123,"8735b702eb9722e3da0a0ac2869a19f3","0.2","/private/var/folders/yh/0bk27b457hb862b_2wsrctcr0000gr/T/RtmpUHqueV/OPT001_ad0821b68f40/reference/library/pedigreeTools",0.089,"reference",2,0.81,281.5625

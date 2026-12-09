@@ -1,7 +1,0 @@
-"n","n_genotyped","markers","centredH","rho","q","l","trace_vectors","seed","input_md5","pedigreeTools_version","pedigreeTools_library","pca_elapsed_sec","version","replicate","process_wall_sec","peak_process_rss_mib"
-1200,200,100,FALSE,5,4,20,50,123,"8735b702eb9722e3da0a0ac2869a19f3","0.2","/private/tmp/masuda-cache-9jlgb6iq/reference-library/pedigreeTools",0.085,"reference",1,0.82,293.953125
-1200,200,100,FALSE,5,4,20,50,123,"8735b702eb9722e3da0a0ac2869a19f3","0.2.0.9001","/private/tmp/masuda-cache-9jlgb6iq/candidate-library/pedigreeTools",0.0599999999999999,"candidate",1,0.786,285.109375
-1200,200,100,FALSE,5,4,20,50,123,"8735b702eb9722e3da0a0ac2869a19f3","0.2.0.9001","/private/tmp/masuda-cache-9jlgb6iq/candidate-library/pedigreeTools",0.0579999999999999,"candidate",2,0.764,279.53125
-1200,200,100,FALSE,5,4,20,50,123,"8735b702eb9722e3da0a0ac2869a19f3","0.2","/private/tmp/masuda-cache-9jlgb6iq/reference-library/pedigreeTools",0.085,"reference",2,0.788,283.671875
-1200,200,100,FALSE,5,4,20,50,123,"8735b702eb9722e3da0a0ac2869a19f3","0.2","/private/tmp/masuda-cache-9jlgb6iq/reference-library/pedigreeTools",0.086,"reference",3,0.79,291.03125
-1200,200,100,FALSE,5,4,20,50,123,"8735b702eb9722e3da0a0ac2869a19f3","0.2.0.9001","/private/tmp/masuda-cache-9jlgb6iq/candidate-library/pedigreeTools",0.0599999999999999,"candidate",3,0.771,282.734375

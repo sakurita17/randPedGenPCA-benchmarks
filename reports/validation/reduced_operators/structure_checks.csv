@@ -1,7 +1,0 @@
-"case","n","genotyped","retained","dropped","factor_outside_closure_nnz","factor_upper_nnz","min_abs_factor_diagonal","all_genotyped_retained"
-"small_last_generation",80,12,58,22,0,0,1,TRUE
-"small_reordered",80,12,58,22,0,0,1,TRUE
-"small_founders",80,5,5,75,0,0,1,TRUE
-"small_all_genotyped",80,80,80,0,0,0,1,TRUE
-"n20000_g500",20000,500,12171,7829,0,0,1,TRUE
-"n20000_g4000",20000,4000,16954,3046,0,0,1,TRUE

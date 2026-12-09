@@ -1,3 +1,0 @@
-"version","pca_elapsed_sec","process_wall_sec","peak_process_rss_mib","speedup_vs_reference","peak_rss_reduction_pct"
-"candidate",0.065,0.7895,303.3515625,1.36923076923077,-5.18488419341732
-"reference",0.089,0.814,288.3984375,1,0

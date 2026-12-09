@@ -1,3 +1,0 @@
-variant,solver,seed,n,g,markers,host,input_loading_sec,genotype_preparation_sec,solver_preparation_sec,trace_sec,pca_sec,Gx_probe_sec,Hx_probe_sec,total_sec,cache_bytes,retained_n,internal_dimension,factor_class,factorization_count,genotyped_percent,peak_rss_mib
-reference,reduced,123,1000000,10000,50000,node1i25.ecdf.ed.ac.uk,4.983,0,7.196,207.333,405.737,62.5980000000001,64.298,620.266,0,18208,8208,dCHMsimpl,1,1,21059.390625
-prepared,reduced,123,1000000,10000,50000,node1i25.ecdf.ed.ac.uk,5.126,56.321,7.369,25.05,45.457,2.47499999999999,4.34299999999999,134.197,4067568808,18208,8208,dCHMsimpl,1,1,11352.3359375

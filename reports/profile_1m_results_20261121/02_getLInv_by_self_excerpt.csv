@@ -1,9 +1,0 @@
-function_name,self.time,self.pct,total.time,total.pct
-inbreeding,9934.15,99.99,9934.15,99.99
-as.double,0.5,0.01,0.5,0.01
-.nextMethod,0.2,0,0.2,0
-asMethod,0.1,0,0.4,0
-ifelse,0.1,0,0.15,0
-is,0.1,0,0.1,0
-getDInv,0.05,0,9934.35,99.99
-is.na,0.05,0,0.05,0

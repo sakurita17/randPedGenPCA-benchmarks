@@ -1,4 +1,30 @@
 .DS_Store
 .Rhistory
+.RData
 __pycache__/
 *.py[cod]
+
+# Local archives, cluster-only files and regenerated run data stay out of Git.
+/archive/
+/Eddie/
+/validation/
+/tests/
+/reports/
+/study/
+/population/
+/R-library/
+/test/scaling/results/*/scenario_inputs/
+/test/scaling/results/*/run_results/
+/test/scaling/results/*/eddie_job_records/
+/test/scaling/results/*/software_provenance/
+/test/scaling/results/*/file_checksums_sha256.txt
+
+# Manuscript: separate Git repository synced with Overleaf
+/jortiz_randpedgenpca_overleaf/
+
+# Large local input for the small examples (regenerated, ~22 MB)
+/test/small/data/*.rds
+
+# Working notes and design docs stay local
+/docs/
+/notes/
