@@ -1,4 +1,4 @@
-"type","operation","exact_PCA","randPedGenPCA"
+"type","operation","exact_PCA","KinPCA"
 "Time","Eigendecomposition of H","O(n^3)","Not needed"
 "Time","H times one vector","O(n^2)","O(n + g m + s)"
 "Time","Orthogonalisation of the sketch (QR)","Not needed","O(n l^2)"

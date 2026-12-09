@@ -4,5 +4,5 @@ Core time is the recorded end-to-end stage sum through PCA; diagnostics and resu
 getGx/getHx durations are diagnostic calls with eight right-hand sides, not isolated algorithmic constants.
 BEDMatrix opening time is separate from genotype access during Hutch++/PCA; physical disk reads were not inferred from zeros.
 Empirical log-log slopes describe the tested sizes and are not proofs of asymptotic Big-O complexity.
-PCA display uses replicate 1 and a population-stratified sample; raw scores for every replicate remain in runs/*/rep*/pca_result.rds.
+PCA display uses replicate 1 and a population-stratified sample; raw scores for every replicate remain in run_results/*/rep*/pca_result.rds.
 Theoretical storage estimates are distinct from measured process peak RSS.
