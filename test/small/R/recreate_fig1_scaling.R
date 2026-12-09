@@ -1,4 +1,6 @@
-# Recreate the fixed-gamma 3 x 5 PCA figure using the benchmark packages.
+# Recreate the historical fixed-gamma 3 x 5 PCA figure using the benchmark
+# packages. Gamma is fixed: 0.0286 for one metafounder and the typed-in values
+# for two metafounders, so the result does not depend on getGammaL().
 # The saved reference scores are used only to fix the arbitrary signs of PCs.
 # Requires current pedigreeTools, KinPCA, randPedPCA, RSpectra and Matrix.
 
@@ -68,11 +70,12 @@ ped_mf <- pedigree(
   dam = c("0", ifelse(ped_meta$mid == 0, "MF", ped_meta$mid)),
   label = c("MF", ped_meta$id)
 )
-gamma_fit <- pedigreeTools::getGammaL(
-  ped, M, nmf = 1, likelihood = "byMarker", epsilon = 0.01
-)
-gamma_one <- matrix(as.numeric(gamma_fit$gamma), 1, 1,
-                    dimnames = list("MF", "MF"))
+# Gamma for one metafounder is fixed at its historical value (0.0286). It was
+# estimated with the cubic equation as printed in Legarra et al. (2024), whose
+# e2 coefficient has a misprint. getGammaL() was corrected in pedigreeTools
+# 0.2.0.9006 and now gives 1.2251 for these data; the figure with the corrected
+# Gamma is recreate_fig1_estimated_gamma.R (the one used in the article).
+gamma_one <- matrix(0.02857410590139395, 1, 1, dimnames = list("MF", "MF"))
 Li_one <- pedigreeTools::getLInv(ped_mf, gamma = gamma_one)
 
 data_dir <- file.path(small_dir, "data/Legarra_metafounders")
@@ -260,6 +263,7 @@ writeLines(c(
   "PCA signs are aligned to the saved manual_reference scores; no manual solver is run.",
   "All new pedigree and genomic calculations use pedigreeTools and KinPCA.",
   "Sampling seed = 123; hybrid PCA seed = 42; rho = 5; q = 10; l = 50.",
+  "Gamma, one metafounder (fixed, historical) = 0.02857410590139395.",
   paste("SHA-256 figure =", file_hash(scaling_file)),
   paste("SHA-256 package files =", paste(vapply(package_files, file_hash, ""),
                                             basename(package_files), collapse = "\n")),

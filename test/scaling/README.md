@@ -126,9 +126,12 @@ published run:
 
 **Founders (step 2) are not reproducible from the seed.** With AlphaSimR
 2.1.0, two `runMacs()` calls after the same `set.seed()` return different
-founder genomes, even with one thread in the same R session. Running step 2
-again therefore gives a different, statistically equivalent population, and
-step 4 stops at its exact-size check (45,089 ancestors).
+founder genomes, even with one thread in the same R session: the seed drawn
+in R and passed to MaCS is the same, but MaCS output (even the number of
+segregating sites) is not. `R/check_runmacs_reproducibility.R` shows this in a
+few seconds. Running step 2 again therefore gives a different, statistically
+equivalent population, and step 4 stops at its exact-size check (45,089
+ancestors).
 
 To rebuild the published population, start from the founder checkpoint of
 the Eddie run (`founders.rds`, AlphaSimR job 63094223) instead of running
